@@ -7,10 +7,10 @@ export class NowPlaying {
         this.lastSong = null;
         this.refreshInterval = refreshInterval;
 
-        // Bind click event on wrap to toggle popup
+        // The vinyl opens the popup by click, Enter or Space
         const wrap = document.getElementById('wrap');
         if (wrap && this.popup) {
-            wrap.addEventListener('click', () => {
+            const toggle = () => {
                 this.fetchCurrentSong();
                 if (this.popup.classList.contains('show')) {
                     this.popup.classList.remove('show');
@@ -20,7 +20,12 @@ export class NowPlaying {
                     clearTimeout(this.hideTimeout);
                     this.hideTimeout = setTimeout(() => this.popup.classList.remove('show'), 5000);
                 }
-                console.log('Popup toggled');
+            };
+            wrap.addEventListener('click', toggle);
+            wrap.addEventListener('keydown', (event) => {
+                if (event.key !== 'Enter' && event.key !== ' ') return;
+                event.preventDefault();
+                toggle();
             });
         }
 
@@ -43,7 +48,7 @@ export class NowPlaying {
     }
 
     updateUI(song) {
-        const placeholder = './img/placeholder.png';
+        const placeholder = './img/placeholder.webp';
         const thumbnail = song && song.thumbnail ? song.thumbnail : placeholder;
         const title = song && song.title ? song.title : "Nothing Playing";
         const artist = song && song.artist ? song.artist : "—";
@@ -76,7 +81,6 @@ export class NowPlaying {
                 if (coverEl) coverEl.src = thumbnail;
             }
 
-            console.log("🎧 Now Playing:", title, "-", artist);
             this.lastSong = { title, artist };
         }
     }

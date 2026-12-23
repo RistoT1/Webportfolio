@@ -1,0 +1,407 @@
+/* About: four posters, one per theme. The stickers on them move in js/stickers.js */
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+
+/* A poster is 600 x 900 units. Pictures and stickers are placed by their centre (--x, --y) and width (--w) */
+.theme {
+    --width: 600;
+    --height: 900;
+    --unit: calc(100cqw / 600);
+    position: relative;
+    aspect-ratio: 600 / 900;
+    container-type: inline-size;
+    background: var(--paper);
+    color: #fff;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.3), 0 14px 34px rgb(0 0 0 / 0.3);
+}
+
+.farm { --paper: #f1e8d8; --ink: #b3322b; }
+.celica { --paper: #20232f; --ground: #343846; --ink: #ff7b2e; }
+.spain { --paper: #0b0809; --ink: #e2231a; }
+
+/* the floor the car stands on */
+.celica::before {
+    content: "";
+    position: absolute;
+    inset: 56% 0 0;
+    background: var(--ground);
+}
+
+.cutout,
+.print,
+.art {
+    position: absolute;
+    left: calc(var(--x) / var(--width) * 100%);
+    top: calc(var(--y) / var(--height) * 100%);
+    width: calc(var(--w) / var(--width) * 100%);
+    height: auto;
+    translate: -50% -50%;
+}
+
+.word {
+    position: absolute;
+    left: 3.67%;
+    top: 2.6%;
+    width: 92.67%;
+    fill: var(--ink);
+}
+
+/* creases and worn ink on top of everything printed */
+.theme::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: url('../img/posters/wear.webp') center / 100% 100%;
+    pointer-events: none;
+}
+
+.theme h4 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.theme p {
+    position: absolute;
+    margin: 0;
+    color: #fff;
+}
+
+.theme .script {
+    font: 400 calc(50 * var(--unit)) / 1 'Permanent Marker', cursive;
+    text-align: center;
+    white-space: nowrap;
+    rotate: -5deg;
+}
+
+.theme .label {
+    font: 800 calc(27 * var(--unit)) / 1.1 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', system-ui, sans-serif;
+    letter-spacing: 0.02em;
+}
+
+.print {
+    border: calc(5 * var(--unit)) solid #fff;
+    object-fit: cover;
+}
+
+.print { --x: 129.5; --y: 726.5; --w: 215; aspect-ratio: 215 / 303; }
+.print + .print { --x: 412.5; --y: 656; --w: 331; aspect-ratio: 331 / 162; }
+
+/* Japan: two framed photos the figures step out of. A frame and its figure share one photo scale */
+.japan { --paper: #0c0b10; --ink: #e0493d; }
+
+.layout {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: #fff;
+    pointer-events: none;
+}
+
+.layout .ink { fill: var(--ink); }
+.layout .line { fill: none; stroke: #fff; stroke-width: 4; }
+.ticket { fill: #2a1f1a; }
+.ticket text { font: 600 1px 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif; }
+.ticket .num { font-family: 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; }
+.ticket .mono { font-family: 'SF Mono', Menlo, Consolas, monospace; }
+.ticket .box { fill: none; stroke: #2a1f1a; stroke-width: 3.5; }
+
+.frame {
+    position: absolute;
+    left: calc(var(--x) * var(--unit));
+    top: calc(var(--y) * var(--unit));
+    width: calc(var(--w) * var(--unit));
+    height: auto;
+    border-radius: calc(14 * var(--unit));
+    box-shadow: 0 0 0 calc(5 * var(--unit)) #fff;
+}
+
+.night { --x: 168; --y: 28; --w: 394; }
+.gate { --x: 25; --y: 654; --w: 308; }
+.theme .skyline { --x: 303.4; --y: 221.9; --w: 270.9; }
+
+/* stickers graded down to match the night photo */
+.japan .art :is(canvas, img) {
+    filter: brightness(0.74) contrast(1.12) saturate(0.88) drop-shadow(0 2px 4px rgb(0 0 0 / 0.6));
+}
+.japan .art-train :is(canvas, img) { filter: url('#cut-train') brightness(0.88) contrast(1.1); }
+
+/* black and white like the prints next to it */
+.celica .art :is(canvas, img) {
+    filter: grayscale(1) brightness(0.88) contrast(1.35) drop-shadow(0 1px 2px rgb(0 0 0 / 0.4));
+}
+
+/* Farm: paper on top, the field below and through the letters, the calf in front */
+.farm { overflow: clip; }
+.farm .cutout { --x: 300; --y: 655; --w: 350; }
+.farm .layout .over { font: italic 300 50px 'Helvetica Neue', system-ui, sans-serif; fill: #1f2a24; }
+.farm .layout .brush { font: 400 184px 'Yellowtail', cursive; fill: var(--ink); }
+.farm .bit[style] { transform-box: view-box; }
+
+/* the words are drawn in the poster's own letters, this copy is for reading aloud */
+.farm .about-text { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.farm .hours { fill: #f1e8d8; }
+
+/* the tractor is out on the field: no sticker edge, the light of the photo */
+.farm .shade { fill: rgb(8 20 12 / 0.55); }
+.farm .art :is(canvas, img) { filter: url('#cut') url('#tone'); }
+.farm .art:has(.hit:hover) :is(canvas, img) { filter: url('#cut'); }
+
+/* Spain: the church stands up out of its photo, and a ball drags the club's name behind it */
+.church { --x: 24; --y: 322; --w: 366.6; }
+.spain .cutout { --x: 214.4; --y: 435.8; --w: 390.1; }
+.camp { --x: 36; --y: 649; --w: 147; }
+.terrace { --x: 195; --y: 649; --w: 147; }
+:is(.camp, .terrace) {
+    height: calc(104 * var(--unit));
+    object-fit: cover;
+    border-radius: calc(5 * var(--unit));
+    box-shadow: none;
+}
+
+/* hard black and white against the red */
+.spain .cutout { filter: grayscale(1) brightness(0.74) contrast(1.75); }
+.spain :is(.camp, .terrace) { filter: grayscale(1) brightness(1.15) contrast(1.4); }
+.spain .art :is(canvas, img) { filter: grayscale(1) contrast(1.5) brightness(0.95) drop-shadow(0 2px 3px rgb(0 0 0 / 0.5)); }
+.rough { filter: url(#rough); }
+.church.colour { opacity: 0; pointer-events: none; }
+
+.trail path { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.trail .last { fill: #fff; stroke: #fff; }
+.trail rect { fill: none; }
+.ball circle { fill: #fff; }
+.ball .patch { fill: var(--paper); }
+.ball .seam { fill: none; stroke: var(--paper); stroke-width: 2; }
+
+.spain .script {
+    left: calc(418 * var(--unit));
+    right: calc(20 * var(--unit));
+    top: calc(180 * var(--unit));
+    font-size: calc(42 * var(--unit));
+}
+
+.spain .label {
+    left: calc(24 * var(--unit));
+    top: calc(228 * var(--unit));
+    font: 600 calc(19 * var(--unit)) / 1.2 system-ui, sans-serif;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+}
+
+.spain .about-text {
+    left: calc(38 * var(--unit));
+    right: calc(252 * var(--unit));
+    top: calc(765 * var(--unit));
+    font-size: calc(18.5 * var(--unit));
+    line-height: 1.38;
+}
+
+.japan .column {
+    left: calc(22 * var(--unit));
+    top: calc(23 * var(--unit));
+    width: calc(124 * var(--unit));
+    height: calc(274 * var(--unit));
+    border: calc(4 * var(--unit)) solid #fff;
+    border-radius: calc(16 * var(--unit));
+    padding: calc(20 * var(--unit)) calc(14 * var(--unit));
+    font: 700 calc(32 * var(--unit)) / 1.5 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', system-ui, sans-serif;
+    writing-mode: vertical-rl;
+}
+
+.japan .label {
+    left: calc(110 * var(--unit));
+    top: calc(331 * var(--unit));
+    font-size: calc(110 * var(--unit));
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow: calc(4 * var(--unit)) calc(4 * var(--unit)) 0 var(--ink);
+}
+
+.japan .about-text {
+    left: calc(368 * var(--unit));
+    top: calc(650 * var(--unit));
+    font-family: 'Anton', 'Arial Narrow', sans-serif;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* every line is sized to fill the width of JAPAN above it */
+.japan .about-text span {
+    display: block;
+    font-size: calc(var(--s) * var(--unit));
+    line-height: 1.17;
+}
+
+.japan .about-text span:last-child { color: var(--ink); }
+
+.celica .cutout { --x: 300; --y: 438; --w: 580; }
+
+.celica .label {
+    left: 41.2%;
+    top: 83%;
+}
+.celica .script { left: 47%; right: 3%; top: calc(516 * var(--unit)); text-align: right; }
+
+.specs {
+    position: absolute;
+    left: 41.2%;
+    right: 3.67%;
+    top: 87.2%;
+    margin: 0;
+    font-size: calc(18.5 * var(--unit));
+    line-height: 1.3;
+}
+
+.specs div { display: grid; grid-template-columns: calc(88 * var(--unit)) 1fr; }
+.theme .specs :is(dt, dd) { margin: 0; color: #fff; font-size: inherit; line-height: inherit; }
+.theme .specs dt { color: var(--ink); }
+
+/* drawn figures on top of the posters: Rive files, or still pictures without it */
+.art {
+    z-index: 2;
+    aspect-ratio: var(--ratio);
+    pointer-events: none;
+}
+
+.art :is(canvas, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: top;
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.4));
+}
+
+.art:has(.hit:hover) { z-index: 3; }
+
+.hit {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.art-tractor { --x: 504; --y: 850; --w: 160; --ratio: 188 / 162; }
+.art-train { --x: 465; --y: 856; --w: 212; --ratio: 766 / 178; }
+.art-car { --x: 500; --y: 851; --w: 230; --ratio: 342 / 264; }
+.art-hotel { --x: 482; --y: 780; --w: 200; --ratio: 314 / 326; }
+.art-cherry { --x: 480; --y: 98; --w: 252; --ratio: 1660 / 1330; }
+
+.art-tractor .hit { clip-path: polygon(24% 20%, 46% 15%, 70% 25%, 87% 60%, 86% 82%, 64% 89%, 32% 78%, 19% 56%); }
+.art-train .hit { clip-path: polygon(4% 78%, 10% 45%, 22% 28%, 38% 14%, 62% 14%, 78% 28%, 92% 45%, 97% 80%, 92% 94%, 8% 94%); }
+.art-car .hit { clip-path: polygon(28% 52%, 72% 12%, 88% 20%, 88% 37%, 54% 63%, 46% 65%, 30% 59%); }
+.art-hotel .hit { clip-path: polygon(24% 5%, 45% 7%, 64% 24%, 78% 25%, 75% 36%, 71% 70%, 97% 82%, 97% 97%, 3% 97%, 3% 71%, 5% 56%, 24% 56%); }
+.art-cherry .hit { clip-path: polygon(6% 10%, 16% 2%, 45% 4%, 98% 2%, 95% 40%, 76% 60%, 60% 72%, 36% 71%, 20% 52%, 24% 28%, 8% 18%); }
+
+/* everything on a poster answers the pointer: it grows a little and lifts off the paper */
+@media (hover: hover) {
+    :is(.word path, .letters path, .bit) {
+        transform-box: fill-box;
+        transform-origin: center;
+        pointer-events: all;
+    }
+
+    .theme :is(.cutout, .print, .frame, .script, .label, .column, .bit, .word path, .letters path) {
+        transition: scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), rotate 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), filter 0.25s;
+    }
+
+    .theme .word { overflow: visible; }
+    .theme .label { transform-origin: left center; width: fit-content; }
+    .theme .cutout { transform-origin: 50% 90%; }
+    .theme .cutout:hover { scale: 1.05; filter: brightness(1.12); }
+
+    /* only the figure catches the pointer, not the empty corners of its picture */
+    .celica .cutout { clip-path: polygon(0 24%, 11% 0, 64% 0, 72% 12%, 84% 14%, 100% 14%, 100% 100%, 0 100%); }
+    .spain .cutout { clip-path: polygon(18% 0, 64% 0, 72% 30%, 84% 62%, 88% 85%, 100% 96%, 100% 98.4%, 0 98.4%, 0 85%, 10% 40%); }
+
+    .theme .print:hover { z-index: 1; scale: 1.07; rotate: -1.5deg; filter: brightness(1.12); }
+    .theme .print + .print:hover { rotate: 1deg; }
+    .theme .script:hover { scale: 1.06; rotate: -7deg; }
+    .theme .label:hover { scale: 1.05; }
+    .theme :is(.word path, .letters path):hover { scale: 1.07; rotate: -2deg; }
+    .theme .bit:hover { scale: 1.05; }
+    .theme .column:hover { scale: 1.04; rotate: -1deg; }
+    .theme :is(.gate, .camp, .terrace):hover { z-index: 1; scale: 1.05; }
+    .theme .gate:hover { filter: brightness(1.1); }
+
+    /* pointing at the church or the hotel brings their own colours back */
+    .theme .church.colour { transition: opacity 0.35s; }
+    .spain:has(.church:hover, .cutout:hover) .church.colour { opacity: 1; }
+    .spain .art :is(canvas, img) { transition: filter 0.35s; }
+    .spain .art:has(.hit:hover) :is(canvas, img) { filter: grayscale(0) contrast(1) brightness(1) drop-shadow(0 2px 3px rgb(0 0 0 / 0.5)); }
+    .spain:has(.church:hover, .cutout:hover) .cutout { scale: 1.06; filter: grayscale(0) brightness(1) contrast(1); }
+
+    /* pointing at a photo brings its own colours back */
+    .spain :is(.camp, .terrace):hover { filter: none; }
+
+    /* the names swing one after another and the ball rolls */
+    .trail rect { pointer-events: all; }
+    .trail path { pointer-events: none; transition: translate 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--n) * 25ms); }
+    .ball { pointer-events: all; }
+    .spin { transition: rotate 0.8s cubic-bezier(0.2, 0.9, 0.3, 1); }
+    .spain:has(.trail:hover, .ball:hover) .trail path { translate: calc((mod(var(--n), 2) * 2 - 1) * 9px) 0; }
+    .spain:has(.trail:hover, .ball:hover) .spin { rotate: 216deg; }
+
+    /* the Skyline drives out of its frame, wherever on the photo the pointer is */
+    .japan .skyline { transform-origin: 20% 40%; }
+    .japan:has(.night:hover, .skyline:hover) .night { filter: brightness(1.12); }
+    .japan:has(.night:hover, .skyline:hover) .skyline { scale: 1.11; filter: brightness(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme :is(.cutout, .print, .frame, .script, .label, .column, .bit, .word path, .letters path, .trail path, .spin) { transition: none; }
+}
+
+/* the poster is put together when it scrolls into view */
+@media (prefers-reduced-motion: no-preference) {
+    .theme.shown .word { animation: drop 0.6s cubic-bezier(0.2, 1, 0.3, 1) backwards; }
+    .theme.shown .cutout:not(.skyline) { animation: rise 0.7s 0.12s cubic-bezier(0.2, 1.1, 0.4, 1) backwards; }
+    .theme.shown .script { animation: place 0.4s 0.4s cubic-bezier(0.25, 1.3, 0.5, 1) backwards; }
+    .theme.shown .print { animation: place 0.4s 0.3s cubic-bezier(0.25, 1.3, 0.5, 1) backwards; }
+}
+
+@keyframes drop { from { opacity: 0; transform: translateY(-6%); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8%); } }
+@keyframes place { from { opacity: 0; scale: 1.14; } }
+
+/* side by side the posters start in line with the page and grow as the page scrolls. The full size is
+   the layout size, so nothing below them moves, and browsers without scroll timelines show it at once */
+@media (min-width: 1161px) {
+    .board {
+        --row: min(1520px, 100vw - 4rem);
+        width: var(--row);
+        margin-inline: calc((100% - var(--row)) / 2);
+        transform-origin: 50% 0;
+    }
+}
+
+@media (min-width: 1161px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .board {
+            animation: grow linear both;
+            animation-timeline: view();
+            animation-range: entry 45% cover 50%;
+        }
+    }
+}
+
+@keyframes grow {
+    from { scale: 0.8; }
+    to { scale: 1; }
+}
+
+@media (max-width: 1160px) {
+    .board { max-width: 760px; margin-inline: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+    .board { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}

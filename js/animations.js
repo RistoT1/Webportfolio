@@ -1,129 +1,42 @@
 export class Animations {
     constructor() {
-        this.init();
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        this.reveal();
+        this.typeSubtitle();
     }
 
-    init() {
-        // Smooth scroll for links
-        for (const anchor of document.querySelectorAll('a[href^="#"]')) {
-            anchor.addEventListener('click', e => {
-                e.preventDefault();
-                const href = anchor.getAttribute('href');
-                const target = document.querySelector(href);
-                if (!target) return;
+    // Content is visible by default; only blocks below the fold get hidden first
+    reveal() {
+        const blocks = document.querySelectorAll(
+            '.section h2, .jobs li, .feature, .card, .skills > div, .about, .theme, .contact-form'
+        );
 
-                if (target.id === "home") {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                } else {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        }
-
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px',
-        };
-
-        // fade-in animations
         const observer = new IntersectionObserver((entries) => {
             for (const entry of entries) {
                 if (!entry.isIntersecting) continue;
-
-                const element = entry.target;
-                element.style.opacity = '1';
-                element.style.transform = 'translateY(0)';
-
-                if (element.classList.contains('skill')) {
-                    const skills = element.parentElement.querySelectorAll('.skill');
-                    skills.forEach((skill, index) => {
-                        setTimeout(() => {
-                            skill.style.opacity = '1';
-                            skill.style.transform = 'translateY(0)';
-                        }, index * 50);
-                    });
-                }
+                entry.target.classList.add('shown');
+                observer.unobserve(entry.target);
             }
-        }, observerOptions);
+        }, { rootMargin: '0px 0px -40px 0px' });
 
-        // Initial hidden state
-        const elementsToAnimate = document.querySelectorAll(
-            '.about-text h2, .about-text p, .about-stats, .projects h2, .project-item, .contact h2, .contact-info, .contact-form, .skill'
-        );
-
-        for (const el of elementsToAnimate) {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(-60px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        for (const el of blocks) {
+            if (el.getBoundingClientRect().top < window.innerHeight) continue;
+            el.classList.add('reveal');
             observer.observe(el);
         }
+    }
 
-        // Typing effect 
-        const typeWriter = (element, text, speed = 100) => {
-            let i = 0;
-            element.textContent = '';
-            element.style.opacity = '1';
+    typeSubtitle() {
+        const el = document.querySelector('.hero-subtitle');
+        if (!el) return;
 
-            const step = (timestamp) => {
-                if (i < text.length) {
-                    element.textContent += text.charAt(i++);
-                    setTimeout(() => requestAnimationFrame(step), speed);
-                }
-            };
-
-            requestAnimationFrame(step);
+        const text = el.textContent;
+        el.setAttribute('aria-label', text);
+        let i = 0;
+        const step = () => {
+            el.textContent = text.slice(0, ++i);
+            if (i < text.length) setTimeout(step, 90);
         };
-
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                const subtitle = document.querySelector('.hero-subtitle');
-                if (subtitle) typeWriter(subtitle, subtitle.textContent, 150);
-            }, 1000);
-        });
-
-        /*Hover effects 
-        for (const item of document.querySelectorAll('.project-item')) {
-            item.addEventListener('mouseenter', () => {
-                item.style.transform = 'scale(1.05)';
-                item.style.paddingLeft = '2rem'; // Optional: remove if not needed
-            });
-            item.addEventListener('mouseleave', () => {
-                item.style.transform = 'scale(1)';
-                item.style.paddingLeft = '0';
-            });
-        }*/
-
-        // Counter animation
-        const animateCounter = (element, target) => {
-            let current = 0;
-            const increment = target / 100;
-            const step = () => {
-                current += increment;
-                if (current >= target) {
-                    current = target;
-                } else {
-                    requestAnimationFrame(step);
-                }
-                element.textContent = `${Math.floor(current)}${target === 100 ? '%' : '+'}`;
-            };
-            requestAnimationFrame(step);
-        };
-
-        const statsObserver = new IntersectionObserver(entries => {
-            for (const entry of entries) {
-                if (!entry.isIntersecting) continue;
-
-                for (const stat of entry.target.querySelectorAll('.stat-number')) {
-                    const number = parseInt(stat.textContent, 10);
-                    if (!isNaN(number)) animateCounter(stat, number);
-                }
-
-                statsObserver.unobserve(entry.target);
-            }
-        });
-
-
-        const aboutStats = document.querySelector('.about-stats');
-        if (aboutStats) statsObserver.observe(aboutStats);
+        setTimeout(step, 400);
     }
 }

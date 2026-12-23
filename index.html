@@ -32,8 +32,8 @@
     <meta property="og:title" content="Risto Toivanen - Software Developer">
     <meta property="og:description" content="Software developer from Kuopio specializing in full-stack web apps with React, Vue and the .NET / Microsoft ecosystem.">
     <meta property="og:image" content="https://ristotoivanen.com/img/myFace.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="1600">
     <meta property="og:url" content="https://ristotoivanen.com">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
@@ -46,23 +46,24 @@
     <link rel="icon" sizes="32x32" href="/img/favicon.ico">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="preload" as="image" href="img/frontpage_img.webp">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;text=%20%2C.ADEFGHIJKMNOPRSTUW&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&amp;family=Yellowtail&amp;text=%20EHPaceghjnoprsty%C3%B1&amp;display=swap">
     <link rel="stylesheet" href="style/main.css">
 </head>
 
 <body>
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main">
         <div class="nav-container">
             <a href="#home" class="logo">risto.rt</a>
 
             <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#projects" class="nav-link">Work</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="/readmore" class="nav-link">About me</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
-                <li><a href="/readmore" class="nav-link another-page">Read more</a></li>
-                <li><a href="/taitaja" class="nav-link another-page">Taitaja</a></li>
-                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
-                <li id="wrap">
+                <li><button class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark"><i class="fas fa-moon"></i></button></li>
+                <li id="wrap" role="button" tabindex="0" aria-label="Show the song I am playing">
                     <div id="album">
                         <div id="cover"></div>
                         <div id="vinyl">
@@ -75,369 +76,499 @@
             <!-- Song popup OUTSIDE ul -->
             <div class="song-popup" id="song-popup">
                 <h5>Currently Playing <i class="fas fa-music" style="color: rgb(213, 0, 246);"></i></h5>
-                <img id="popupCover" src="./img/placeholder.png" alt="Album Cover" loading="lazy">
+                <img id="popupCover" src="./img/placeholder.webp" alt="Album Cover" loading="lazy">
                 <div id="popupInfo">
                     <span id="popupTitle"></span> - <span id="popupArtist"></span>
                 </div>
             </div>
 
-            <div class="mobile-toggle" id="mobile-toggle">
+            <a href="https://drive.google.com/file/d/1HNokIxW33pqDkPE_8aDiDTU9VhhWn1jz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="nav-cv">CV</a>
+
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </nav>
 
+    <main>
     <section class="hero" id="home">
-        <img src="img/frontpage_img.webp" alt="Hero background" class="hero-bg" loading="lazy">
+        <img src="img/frontpage_img.webp" width="1500" height="2000" alt="" class="hero-bg" fetchpriority="high">
         <div class="hero-content">
-            <h1>
-                <span>Risto</span>
-                <span>Toivanen</span>
-                <span class="sr-only">Software Developer</span>
-            </h1>
-            <p class="hero-subtitle">SOFTWARE DEVELOPER</p>
-            <div class="hero-details">
-                <p>Third-year student at Sakky in Kuopio, studying software development. Developing practical skills in
-                    programming and software design.</p>
+            <div class="hero-text">
+                <h1>
+                    <span>Risto</span>
+                    <span>Toivanen</span>
+                </h1>
+                <p class="hero-subtitle">SOFTWARE DEVELOPER</p>
+                <p class="hero-details">I build data and web applications with .NET, Azure and JavaScript. Taitaja 2026 gold medalist from Finland.</p>
+                <div class="hero-actions">
+                    <a href="https://drive.google.com/file/d/1HNokIxW33pqDkPE_8aDiDTU9VhhWn1jz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View CV</a>
+                    <a href="#projects" class="btn">See projects</a>
+                    <a href="https://github.com/RistoT1" target="_blank" rel="noopener noreferrer" class="btn btn-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/risto-toivanen/" target="_blank" rel="noopener noreferrer" class="btn btn-icon" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.instagram.com/risto_toivanenn/" target="_blank" rel="noopener noreferrer" class="btn btn-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="hero-photos">
+                <span><img src="img/me/beach.jpg" width="600" height="800" alt="Risto on a beach with arms spread, waves behind"></span>
+                <span><img src="img/me/gym.jpg" width="600" height="800" alt="Risto taking a mirror photo at the gym"></span>
+                <span><img src="img/me/sagrada.jpg" width="600" height="800" alt="Risto in front of the Sagrada Família"></span>
+                <span><img src="img/me/portrait.jpg" width="600" height="800" alt="Risto with a hand behind his head"></span>
+                <span><img src="img/me/pond.jpg" width="600" height="800" alt="Risto leaning on a railing by a pond in Barcelona"></span>
+                <span><img src="img/me/beanie.jpg" width="600" height="800" alt="Risto in a beanie and a winter jacket"></span>
+                <span><img src="img/me/car.jpg" width="600" height="800" alt="Risto in a car in evening light"></span>
             </div>
         </div>
     </section>
 
-    <section class="about" id="about">
+    <section class="section" id="experience">
+        <div class="branch" aria-hidden="true"><img src="img/branch.svg" alt="" loading="lazy"></div>
         <div class="container">
-            <div class="branch-svg-container">
-                <img src="img/branch.svg" alt="" loading="lazy">
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <h2>about</h2>
-                    <p>
-                        I'm a third-year software development student at Sakky Kuopio.
-                    </p>
-                    <p>
-                        I work mainly with JavaScript and React / Vue, and I have hands-on experience with multiple different
-                        technologies that I have learned and worked with. I also learn very fast and I'm always trying
-                        to expand my skillset.
-                    </p>
-                    <p> Lately I've been learning .Net and Microsoft ecosystem technologies and done actual production work with it for TCD Consulting and Research Oy.</p>
-                    <p>When I'm not coding, I enjoy spending time with friends, going to the gym, and focusing on the
-                        things that really matter.
-                        <a href="/readmore" class="nav-link another-page">Read more</a>
-                    </p>
+            <h2>Experience</h2>
 
-                    <div id="skills" class="skills">
-
+            <ol class="jobs">
+                <li>
+                    <span class="job-when">Nov to Dec 2026</span>
+                    <div>
+                        <h3>Software Developer</h3>
+                        <p class="job-where"><a href="https://tcdcon.com/" target="_blank" rel="noopener noreferrer">TCD Consulting and Research</a></p>
+                        <p>Built a planning tool for Finnish education providers with C#, .NET, Azure and MS SQL. Worked closely with a specialist, turning customer needs into features through regular meetings. Progressed from intern to apprentice to developer within a year. The role ended because of military service from January 2027.</p>
                     </div>
+                </li>
+                <li>
+                    <span class="job-when">Jun to Oct 2026</span>
+                    <div>
+                        <h3>Software Developer Apprentice</h3>
+                        <p class="job-where"><a href="https://tcdcon.com/" target="_blank" rel="noopener noreferrer">TCD Consulting and Research</a></p>
+                        <p>Developed a <a href="https://vipunen.eduapp.fi/" target="_blank" rel="noopener noreferrer">reporting service for vocational education</a> with .NET, Azure and MS SQL. It combines open and private data from several sources, including Vipunen, the national education statistics service. The apprenticeship led directly to an employment contract.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="job-when">Jan to Mar 2026</span>
+                    <div>
+                        <h3>Software Developer Intern</h3>
+                        <p class="job-where"><a href="https://tcdcon.com/" target="_blank" rel="noopener noreferrer">TCD Consulting and Research</a></p>
+                        <p>Designed and built the Ostu comparison tool with React and Express. Integrated the Finnish National Agency for Education's ePerusteet API and mapped qualification requirements for side-by-side comparison.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="job-when">Summers 2023 to 2026</span>
+                    <div>
+                        <h3>Customer Service and Retail Associate</h3>
+                        <p class="job-where"><a href="https://www.s-kaupat.fi/myymala/s-market-nilsia/501844633" target="_blank" rel="noopener noreferrer">S-Market Nilsiä, S Group</a></p>
+                        <p>Customer service, point-of-sale operations and inventory replenishment across four consecutive summer seasons. In summer 2026, combined the role with my apprenticeship at TCD in roughly 10-hour days.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="job-when">Alongside it all</span>
+                    <div>
+                        <h3>Agricultural Worker</h3>
+                        <p class="job-where">Family farm</p>
+                        <p>Tractor and machinery operation, seasonal hay harvesting and livestock care, alongside studies and software work.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="gold" aria-labelledby="gold-title">
+        <div class="container">
+            <div class="gold-photos">
+                <div>
+                    <img src="img/Taitaja2026/Taitaja-RistoToivanen.webp" width="1440" height="951" style="--r: 1.514" alt="Risto holding the Taitaja 2026 gold medal" loading="lazy">
+                    <img src="img/Taitaja2026/Winners.jpeg" width="1600" height="808" style="--r: 1.980" alt="Risto in the middle with the gold medal, next to the silver and bronze medalists" loading="lazy">
                 </div>
-
-                <div class="about-stats">
-                    <div class="profile-image">
-                        <div class="profile-circle">
-                            <img src="img/myFace.jpg" alt="Risto Toivanen" loading="lazy">
-                        </div>
-                    </div>
-                    <div class="stats-container">
-                        <div class="stat-item">
-                            <div class="stat-number">4</div>
-                            <div class="stat-label">years experience</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">15+</div>
-                            <div class="stat-label">projects completed</div>
-                        </div>
-                    </div>
+                <div>
+                    <img src="img/Taitaja2026/nikolaos.jpeg" width="1280" height="720" style="--r: 1.778" alt="Selfie with a teammate during the competition trip" loading="lazy">
+                    <img src="img/Taitaja2026/flags.jpeg" width="1600" height="1200" style="--r: 1.333" alt="The crowd waving flags at the ceremony" loading="lazy">
+                    <img src="img/Taitaja2026/group-photo.jpeg" width="1024" height="768" style="--r: 1.333" alt="Web development competitors and judges together" loading="lazy">
+                </div>
+            </div>
+            <div class="gold-text">
+                <h2 id="gold-title">Finnish champion in web development</h2>
+                <p>I won gold at Taitaja 2026, the national skills competition for vocational students. Three days of planning, design, frontend and backend work, decided by 0.3 points.</p>
+                <div class="links gold-links">
+                    <a href="/taitaja" class="btn btn-primary">Read the story</a>
+                    <a href="https://www.linkedin.com/posts/risto-toivanen_taitaja2026-webdevelopment-webkehitys-ugcPost-7463489957970472960-bqhl/" target="_blank" rel="noopener noreferrer" class="text-link"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+                    <a href="https://github.com/webkehitys/taitaja2026" target="_blank" rel="noopener noreferrer" class="text-link"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="projects" id="projects">
+    <section class="section" id="projects">
         <div class="container">
-            <h2>Work experience</h2>
-            <div class="project-item" style="gap: 1rem;">
-                <img src="./img/TCD_Consulting_and_Research_Oy.png" alt="work-img" class="project-img"
-                    onclick="window.open('https://tcdcon.com/', '_blank')" loading="lazy">
-                <div class="project-info" style="margin-left: 2rem;">
-                    <div class="project-number">1.6 - 31.10.2026</div>
-                    <h3>TCD Consulting and Research Oy</h3>
-                    <h4>Apprenticeship</h4>
-                    <p class="project-description">Developed B2B data analytics solutions with .NET 
-                        and Microsoft ecosystem technologies like Azure and MS SQL and contributed 
-                        to various projects during the apprenticeship period.
-                    </p>
-                    <p class="project-tech">Azure • MS SQL • .NET</p>
-                </div>
-            </div>
-            <div class="project-item" style="gap: 1rem;">
-                <img src="./img/TCD_Consulting_and_Research_Oy.png" alt="work-img" class="project-img"
-                    onclick="window.open('https://tcdcon.com/', '_blank')" loading="lazy">
-                <div class="project-info" style="margin-left: 2rem;">
-                    <div class="project-number">8.1 - 13.3.2026</div>
-                    <h3>TCD Consulting and Research Oy</h3>
-                    <h4>Development Intern Project: Educational Qualification Comparison Tool</h4>
-                    <p class="project-description">Developed a web application that integrates with the Finnish National
-                        Agency for Education's (Opetushallitus) "ePerusteet" API. The primary goal of the application is
-                        to help users search for vocational qualifications and compare their structures to find
-                        overlapping
-                        modules. </p>
-                    <p class="project-tech">Express • JavaScript • React • JSON</p>
-                </div>
-            </div>
-            <div class="project-item" style="gap: 1rem;">
-                <img src="./img/taitaja-mastare-2026.png" alt="work-img" class="project-img"
-                    onclick="window.open('https://taitaja.fi/en/', '_blank')" loading="lazy">
-                <div class="project-info" style="margin-left: 2rem;">
-                    <div class="project-number">2026</div>
-                    <h3>Taitaja 2026 Gold Medalist</h3>
-                    <h4>Winner of Web Development Category</h4>
-                    <p class="project-description">
-                        Gold medal winner in Finland's Taitaja 2026 national skills competition. Demonstrated
-                        technical skills, problem-solving, and code development under pressure in direct competition
-                        against Finland's top vocational students.
-                    </p>
-                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <a href="https://www.linkedin.com/posts/risto-toivanen_taitaja2026-webdevelopment-webkehitys-ugcPost-7463489957970472960-bqhl/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEmaOacB23_-jutUNy9yqt5mHAuwXWBV41s/"
-                            target="_blank" rel="noopener noreferrer" class="project-link">
-                            <i class="fab fa-linkedin"></i>
-                            LinkedIn Post
-                        </a>
-                        <a href="https://github.com/webkehitys/taitaja2026" target="_blank" rel="noopener noreferrer"
-                            class="project-link">
-                            <i class="fab fa-github"></i>
-                            Competition Repository
-                        </a>
-                    </div>
-                </div>
-            </div>
-             <div class="project-item" style="gap: 1rem;">
-                <img src="./img/s-group.svg" alt="work-img" class="project-img" loading="lazy">
-                <div class="project-info" style="margin-left: 2rem;">
-                    <div class="project-number">8.1 - 13.3.2026</div>
-                    <h3>S-Market Nilsiä</h3>
-                    <h4>Retail worker (Non-tech background)</h4>
-                    <p class="project-description">Gained practical retail experience working multiple summers at S-Market Nilsiä, gaining customer service skills and understanding of point-of-sale systems and work ethic.</p>
-                    <p class="project-tech">Customer Service • Inventory Management • Sales Operations</p>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <h2>Selected work</h2>
-            <div class="projects-list">
-                    <div class="project-item">
-                    <div class="project-number">01</div>
-                        <img src="img/ostuDev.png" alt="project img" class="project-img" loading="lazy">
-                        <div class="project-info">
-                            <h3>OstuDev - TCD Consulting and Research Oy</h3>
-                            <p class="project-description">Project I built during my internship at TCD Consulting and Research Oy. Integrates with the Finnish National
-                                Agency for Education's (Opetushallitus) "ePerusteet" API. The primary goal of the application is
-                                to help users search for vocational qualifications and compare their structures to find
-                                overlapping modules. This is the only project I'm allowed to showcase publicly from my internship and apprenticeship due to confidentiality agreements.
-                            </p>
-                            <p class="project-tech">EperusteetApi</p>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://dev.ostu.fi" target="_blank" rel="noopener noreferrer"
-                            class="project-link">
-                                <i class="fas fa-external-link-alt"></i>
-                                live site
-                            </a>    
-                        </div>
-                    </div>
-                    <div class="project-item">
-                    <div class="project-number">02</div>
-                    <img src="img/varastoWlogo.png" alt="project img" class="project-img" loading="lazy">
-                    <div class="project-info">
-                        <h3>Varasto-app for School - Actual production usage</h3>
-                        <p class="project-description">Browser-based inventory management system that replaced a
-                            scattered physical inventory process in a school environment. Supports item reservations,
-                            role-based access control, and an interactive floor map editor.</p>
-                        <p class="project-tech">Vue.js, Node.js, Express, MariaDB, Docker</p>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/RistoT1/varasto-app" target="_blank" rel="noopener noreferrer"
-                            class="project-link">
-                            <i class="fab fa-github"></i>
-                            source code
-                        </a>
-                    </div>
-                </div>
+            <h2>Projects</h2>
 
-                <div class="project-item">
-                    <div class="project-number">02</div>
-                    <img src="./img/IotProject.png" alt="project img" class="project-img" loading="lazy">
-                    <div class="project-info">
-                        <h3>Electricity and waterflow monitoring app - Iot Project</h3>
-                        <p class="project-description">ESP32-based energy and heat monitoring system. 
-                            Measures electricity (LDR pulses), thermal energy (DS18B20 + flow meter), 
-                            and sends data to a .NET backend with a Vue dashboard.</p>
-                        <p class="project-tech">ESP32 • .NET • Vue.js • PostgreSQL • C++</p>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/RistoT1/iot-electricity-and-waterflow-telemetry-project" target="_blank" rel="noopener noreferrer"
-                            class="project-link">
-                            <i class="fab fa-github"></i>
-                            source code
-                        </a>
-                    </div>
+            <article class="feature">
+                <div class="feature-media feature-vipunen">
+                    <img src="img/projects/vipunen-start.jpg" width="1600" height="866" alt="Front page of the reporting service: vocational education data in one view" loading="lazy">
+                    <img src="img/projects/vipunen-features.jpg" width="1600" height="866" alt="The list of education providers sorted by funding, and the student feedback report" loading="lazy">
+                    <img src="img/projects/vipunen-compare.jpg" width="1200" height="650" alt="Funding, qualifications and student years of three education providers side by side" loading="lazy">
+                    <img src="img/projects/vipunen-map.jpg" width="1200" height="650" alt="Map of Finland showing completed qualifications by municipality" loading="lazy">
                 </div>
+                <div class="feature-text">
+                    <p class="made-at"><img src="img/projects/tcd-logo.jpg" width="96" height="96" alt="" loading="lazy">My work at TCD</p>
+                    <h3>Vocational education data in one view</h3>
+                    <p>A reporting service for education providers. It brings together open data from Vipunen, student feedback from Arvo, and population forecasts from Statistics Finland.</p>
+                    <p>Users can browse all providers, compare schools side by side over several years and see regional differences on a map. I worked on it as part of the TCD team.</p>
+                    <p class="tech">.NET, MS SQL, Azure</p>
+                    <div class="links"><a href="https://vipunen.eduapp.fi/" target="_blank" rel="noopener noreferrer" class="text-link"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>Live site</a></div>
+                </div>
+            </article>
 
-                <div class="project-item">
-                    <div class="project-number">03</div>
-                    <img src="./img/75hard2.jpg" alt="project img" class="project-img" loading="lazy">
-                    <div class="project-info">
-                        <h3>Routine app</h3>
-                        <p class="project-description">Routine app that I built during 75Hard-challenge</p>
-                        <p class="project-tech">React-native • ExpoSQL-lite • Expo</p>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/RistoT1/75Hard" target="_blank" rel="noopener noreferrer"
-                            class="project-link">
-                            <i class="fab fa-github"></i>
-                            source code
-                        </a>
-                    </div>
+            <article class="feature feature-flip">
+                <div class="feature-media feature-hack">
+                    <svg width="0" height="0" aria-hidden="true"><clipPath id="slant-left" clipPathUnits="objectBoundingBox"><path d="M0.0000 0.0450 Q0.0000 0.0000 0.0311 0.0000 L0.9689 0.0000 Q1.0000 0.0000 0.9893 0.0422 L0.7562 0.9578 Q0.7455 1.0000 0.7144 1.0000 L0.0311 1.0000 Q0.0000 1.0000 0.0000 0.9550 Z"/></clipPath><clipPath id="slant-right" clipPathUnits="objectBoundingBox"><path d="M0.2352 0.0422 Q0.2456 0.0000 0.2756 0.0000 L0.9700 0.0000 Q1.0000 0.0000 1.0000 0.0450 L1.0000 0.9550 Q1.0000 1.0000 0.9700 1.0000 L0.0300 1.0000 Q0.0000 1.0000 0.0104 0.9578 Z"/></clipPath></svg>
+                    <img src="img/projects/hackathon-team.jpg" width="720" height="900" alt="Our team of three at the SOTE AI Hackathon in Espoo" loading="lazy">
+                    <img src="img/projects/hackathon-queue.jpg" width="1248" height="800" alt="The nurse's view: a prioritised callback queue, shown with synthetic data" loading="lazy">
+                    <img src="img/projects/hackathon-desk.jpg" width="800" height="450" alt="Two of us coding at our table during the hackathon" loading="lazy">
                 </div>
+                <div class="feature-text">
+                    <h3>Hyvinvointikumppani, a voice agent for proactive care</h3>
+                    <p>Built with two classmates for the SOTE AI Hackathon in Espoo, October 2026. It looks for quiet signals in patient data, such as a prescription nobody renewed, and phones the person for a conversation in Finnish.</p>
+                    <p>The answers become a summary and a prioritised callback queue. A nurse always makes the care decision. Warning signs like chest pain are caught by fixed rules, and the language model runs locally. We didn't win, but the whole path from data to phone call to queue is in the repo.</p>
+                    <p class="tech">Python, FastAPI, PostgreSQL, Twilio, Ollama with Gemma 4 12B, Docker</p>
+                    <div class="links"><a href="https://github.com/RistoT1/HackathonEspoo" target="_blank" rel="noopener noreferrer" class="text-link"><i class="fab fa-github" aria-hidden="true"></i>Source code</a><a href="https://www.linkedin.com/posts/risto-toivanen_hackathon-terveysteknologia-sote-ugcPost-7517893835629383680-kpa-/" target="_blank" rel="noopener noreferrer" class="text-link"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn post</a></div>
+                </div>
+            </article>
 
-                <div class="project-item">
-                    <div class="project-number">04</div>
-                    <img src="https://raw.githubusercontent.com/RistoT1/NowPlayingAPI/main/readMeImg/ReadmeImg1.png"
-                        alt="project img" class="project-img" loading="lazy">
-                    <div class="project-info">
-                        <h3>Webservice for currently playing song, Youtube Music</h3>
-                        <p class="project-description">The vinyl you see on the nav</p>
-                        <p class="project-tech">Express.js • Node.js • HTML5 • CSS3 • Vanilla JavaScript</p>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/RistoT1/NowPlayingAPI" target="_blank" rel="noopener noreferrer"
-                            class="project-link">
-                            <i class="fab fa-github"></i>
-                            source code
-                        </a>
+            <article class="feature">
+                <div class="feature-media feature-frame">
+                    <img src="img/projects/frame-slideshow.jpg" width="1080" height="1018" alt="The photo frame showing a night view over Osaka, with the time and date" loading="lazy">
+                    <div>
+                        <img src="img/projects/frame-model.jpg" width="1280" height="800" alt="3D model of the frame body I designed, version 17" loading="lazy">
+                        <img src="img/projects/frame-device.jpg" width="730" height="1070" alt="The finished touch display on my desk, showing a photo of a steering wheel and the clock" loading="lazy">
                     </div>
                 </div>
+                <div class="feature-text">
+                    <h3>A hand-built IoT photo frame, made as a gift</h3>
+                    <p>A hardware project from start to finish. I 3D-modelled the body myself, refined it up to version 17 and printed it, then assembled everything by hand with a Raspberry Pi 4 and a touch display. It runs on the home network and needs no cloud account.</p>
+                    <p>The software is the open source project <a href="https://github.com/MateEke/picture-frame" target="_blank" rel="noopener noreferrer">picture-frame</a> by Máté Eke. I made small changes to the code: a touch menu in Finnish, and a QR code you scan with a phone to drop photos and files onto the frame.</p>
+                    <p class="tech">3D modelling, 3D printing, hardware assembly, Raspberry Pi, IoT</p>
+                    <div class="links"><a href="https://github.com/RistoT1/picture-frame/tree/feat/touch-ui" target="_blank" rel="noopener noreferrer" class="text-link"><i class="fab fa-github" aria-hidden="true"></i>Source code</a></div>
+                </div>
+            </article>
 
-                <div class="project-item">
-                    <div class="project-number">05</div>
-                    <img src="https://raw.githubusercontent.com/RistoT1/React-Projects/main/3d%20shoe/3D-Shoe/screenshots/shoeBlack.png"
-                        alt="Black Shoe" class="project-img" loading="lazy">
-                    <div class="project-info">
-                        <h3>3D-shoe designing app</h3>
-                        <p class="project-description">3D shoe coloring app. Experiment project for learning 3D object
-                            rendering in react.</p>
-                        <p class="project-tech">React • Three-Fiber • Blender</p>
+            <h3 class="more-title">More projects</h3>
+            <div class="cards">
+                <article class="card">
+                    <img src="img/projects/tauotus-stats.jpg" width="1280" height="800" alt="Break statistics in the Tauotus app" loading="lazy">
+                    <h3>Tauotus</h3>
+                    <p>A Mac menu bar app that tracks working time, reminds me to take breaks and guides neck and posture exercises.</p>
+                    <p class="tech">Swift, .NET, PostgreSQL, Docker</p>
+                </article>
+                <article class="card">
+                    <img src="img/ostuDev.webp" width="1600" height="1001" alt="The Ostu qualification comparison tool" loading="lazy">
+                    <h3>Ostu</h3>
+                    <p>TCD's service for recognising prior learning with the help of AI. Pictured is the comparison tool I built as an intern. I also made a demo site for customers.</p>
+                    <p class="tech">React, Express, JavaScript</p>
+                    <div class="links"><a href="https://ostu.fi/" target="_blank" rel="noopener noreferrer" class="text-link"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>Live site</a></div>
+                </article>
+                <article class="card">
+                    <img src="img/varastoWlogo.webp" width="1600" height="731" alt="Varasto-app inventory view" loading="lazy">
+                    <h3>Varasto-app</h3>
+                    <p>Inventory system that replaced a scattered manual process at school, and is in real use. Reservations, user roles, QR codes and a floor map editor.</p>
+                    <p class="tech">Vue, Node.js, Express, MariaDB, Docker</p>
+                    <div class="links"><a href="https://github.com/RistoT1/varasto-app" target="_blank" rel="noopener noreferrer" class="text-link"><i class="fab fa-github" aria-hidden="true"></i>Source code</a></div>
+                </article>
+                <article class="card">
+                    <div class="card-pair">
+                        <img src="img/IotProject.webp" width="1208" height="691" alt="Energy monitoring dashboard" loading="lazy">
+                        <img src="img/projects/iot-device.jpg" width="600" height="780" alt="The ESP32 and its sensor wiring in an open enclosure" loading="lazy">
                     </div>
-                    <div class="project-links">
-                        <a href="https://shoedesign.netlify.app/" target="_blank" rel="noopener noreferrer"
-                            class="project-link">
-                            <i class="fas fa-external-link-alt"></i>
-                            live site
-                        </a>
-                        <a href="https://github.com/RistoT1/React-Projects/tree/main/3d%20shoe/3D-Shoe" target="_blank"
-                            rel="noopener noreferrer" class="project-link">
-                            <i class="fab fa-github"></i>
-                            source code
-                        </a>
+                    <h3>Energy and water monitoring</h3>
+                    <p>An ESP32 measures electricity, heat and water flow and sends the readings to a .NET backend with a live dashboard.</p>
+                    <p class="tech">ESP32, C++, .NET, Vue, PostgreSQL</p>
+                    <div class="links"><a href="https://github.com/RistoT1/iot-electricity-and-waterflow-telemetry-project" target="_blank" rel="noopener noreferrer" class="text-link"><i class="fab fa-github" aria-hidden="true"></i>Source code</a></div>
+                </article>
+                <article class="card">
+                    <img src="img/75hard2.jpg" width="1080" height="1349" alt="Routine app on a phone" loading="lazy">
+                    <h3>Routine app</h3>
+                    <p>A mobile app for daily routines that I built while doing the 75 Hard challenge.</p>
+                    <p class="tech">React Native, Expo, SQLite</p>
+                    <div class="links"><a href="https://github.com/RistoT1/75Hard" target="_blank" rel="noopener noreferrer" class="text-link"><i class="fab fa-github" aria-hidden="true"></i>Source code</a></div>
+                </article>
+                <article class="card">
+                    <div class="card-trio">
+                        <span><img src="img/projects/now-playing.jpg" width="700" height="414" alt="Now playing service" loading="lazy"></span>
+                        <span><img src="img/projects/shoe.jpg" width="900" height="600" alt="Black 3D shoe in the designer" loading="lazy"></span>
+                        <span><i class="fab fa-github" aria-hidden="true"></i></span>
                     </div>
-                </div>
+                    <h3>More projects in GitHub</h3>
+                    <p>The service behind the vinyl in the menu, a 3D shoe designer and the rest of my public repositories.</p>
+                    <div class="links"><a href="https://github.com/RistoT1/NowPlayingAPI" target="_blank" rel="noopener noreferrer" class="text-link"><i class="fab fa-github" aria-hidden="true"></i>Vinyl</a><a href="https://shoedesign.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-link"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>3D shoe</a><a href="https://github.com/RistoT1" target="_blank" rel="noopener noreferrer" class="text-link"><i class="fab fa-github" aria-hidden="true"></i>All</a></div>
+                </article>
             </div>
-        </div>
-        <div class="container">
-            <a href="https://github.com/RistoT1" target="_blank" rel="noopener noreferrer" class="github-cta">
-                <i class="fab fa-github"></i>
-                <div class="github-cta-text">
-                    <strong>More on GitHub</strong>
-                    <span>Additional projects, experiments & open source work</span>
-                </div>
-            </a>
         </div>
     </section>
 
-
-    <section class="contact" id="contact">
+    <section class="section" id="skills">
         <div class="container">
-            <h2>let's work together</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <h3>email</h3>
-                        <a href="mailto:Ristotoiv.rt@gmail.com">Ristotoiv.rt@gmail.com</a>
-                    </div>
-                    <div class="contact-item">
-                        <h3>phone</h3>
-                        <p>+358 44 9787395</p>
-                    </div>
-                    <div class="contact-item">
-                        <h3>location</h3>
-                        <p>Kuopio, Finland</p>
-                    </div>
-                    <div class="contact-item">
-                        <h3>availability</h3>
-                        <p>open for new projects</p>
-                    </div>
+            <h2>Skills and tools</h2>
+            <dl class="skills">
+                <div>
+                    <dt>Backend</dt>
+                    <dd>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#csharp"></use></svg>C#</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#dotnet"></use></svg>.NET / ASP.NET</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#node"></use></svg>Node.js</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#express"></use></svg>Express</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#python"></use></svg>Python</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#fastapi"></use></svg>FastAPI</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#php"></use></svg>PHP</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#laravel"></use></svg>Laravel</span>
+                    </dd>
                 </div>
-                <form class="contact-form">
-                    <div class="form-group">
-                        <label for="name">name</label>
-                        <input type="text" id="name" name="name" placeholder="your name" required autocomplete="name">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">email</label>
-                        <input type="email" id="email" name="email" placeholder="your@email.com" required
-                            autocomplete="email">
-                    </div>
-                    <div class="form-group">
-                        <label for="project">project type</label>
-                        <input type="text" id="project" name="title" placeholder="web app, mobile app, etc."
-                            autocomplete="off">
-                    </div>
-                    <div class="form-group">
-                        <label for="message">message</label>
-                        <textarea id="message" name="message" rows="4" placeholder="tell me about your project..."
-                            required autocomplete="off"></textarea>
-                    </div>
-                    <button type="submit" class="submit-button">send message</button>
-                </form>
+                <div>
+                    <dt>Frontend</dt>
+                    <dd>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#js"></use></svg>JavaScript</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#ts"></use></svg>TypeScript</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#react"></use></svg>React</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#react"></use></svg>React Native</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#vue"></use></svg>Vue</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#tailwind"></use></svg>Tailwind CSS</span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Data</dt>
+                    <dd>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#mssql"></use></svg>MS SQL</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#postgres"></use></svg>PostgreSQL</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#mariadb"></use></svg>MySQL / MariaDB</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#sqlite"></use></svg>SQLite</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#mongo"></use></svg>MongoDB</span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Local AI and voice</dt>
+                    <dd>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#ollama"></use></svg>Ollama</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#google"></use></svg>Gemma 4 12B, run locally</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#console"></use></svg>llama.cpp</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#chat"></use></svg>Prompt and conversation testing</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#twilio"></use></svg>Twilio voice calls</span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>AI coding tools</dt>
+                    <dd>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#claude"></use></svg>Claude Code</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#openai"></use></svg>Codex</span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Cloud and DevOps</dt>
+                    <dd>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#azure"></use></svg>Azure</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#docker"></use></svg>Docker</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#actions"></use></svg>GitHub Actions</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#bitbucket"></use></svg>Bitbucket</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#jira"></use></svg>Jira</span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Hardware</dt>
+                    <dd>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#esp"></use></svg>ESP32</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#arduino"></use></svg>Arduino</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#rpi"></use></svg>Raspberry Pi</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#cpp"></use></svg>C++</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#pio"></use></svg>PlatformIO</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#chip"></use></svg>Basic electronics</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#cube"></use></svg>3D modelling and printing</span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Everyday tools</dt>
+                    <dd>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#rider"></use></svg>Rider</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#vscode"></use></svg>VS Code</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#bruno"></use></svg>Bruno</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#ngrok"></use></svg>ngrok</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#figma"></use></svg>Figma</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#canva"></use></svg>Canva</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#wordpress"></use></svg>WordPress</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#obsidian"></use></svg>Obsidian</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#photo"></use></svg>Photo editing</span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Used in a project</dt>
+                    <dd>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#go"></use></svg>Go</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#svelte"></use></svg>Svelte</span>
+                        <span><svg aria-hidden="true"><use href="img/skill-icons.svg#swift"></use></svg>Swift</span>
+                    </dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about">
+                <img src="img/me/about.jpg" width="1000" height="1000" alt="Risto Toivanen" loading="lazy">
+                <div>
+                    <h2>About me</h2>
+                    <p>I'm used to working. In summer 2026 I did close to 60 hours a week between my software job and retail, and helped on my parents' farm whenever I had time.</p>
+                    <p>I started coding with small games in 2022, moved to the web and trained as a software developer at Savon ammattiopisto. When I'm not coding I'm usually with my project car, editing photos, at the gym or out running. In April 2026 I went for a morning run and came back with a marathon.</p>
+                    <a href="/readmore" class="btn">More about me</a>
+                </div>
+            </div>
+            <h3 class="more-title">What I've been up to lately</h3>
+            <div class="board">
+                <section class="theme farm">
+                    <h4>Farm work</h4>
+                    <svg class="layout" viewBox="0 0 600 900" role="img" aria-label="A hay field with white bales in front of a pine forest">
+                        <clipPath id="ground"><path d="M0 400h600v500H0z"/></clipPath>
+                        <image href="img/posters/farm-field.jpg" y="120" width="600" height="780" clip-path="url(#ground)"/>
+                        <clipPath id="farm0"><path clip-rule="evenodd" d="M122.0 133.0Q122.0 124.0 131.0 124.0L204.4 124.0Q213.4 124.0 213.4 133.0L213.4 170.6Q213.4 179.6 204.4 179.6L174.7 179.6Q165.7 179.6 165.7 188.6L165.7 229.0Q165.7 238.0 174.7 238.0L198.4 238.0Q207.4 238.0 207.4 247.0L207.4 284.6Q207.4 293.6 198.4 293.6L174.7 293.6Q165.7 293.6 165.7 302.6L165.7 393.0Q165.7 402.0 156.7 402.0L131.0 402.0Q122.0 402.0 122.0 393.0z"/></clipPath><g class="bit" style="transform-origin: 168px 402px"><image href="img/posters/farm-field.jpg" y="120" width="600" height="780" clip-path="url(#farm0)"/></g><clipPath id="farm1"><path clip-rule="evenodd" d="M233.9 133.0Q234.3 124.0 243.3 124.0L300.7 124.0Q309.7 124.0 310.1 133.0L321.3 393.0Q321.6 402.0 312.6 402.0L290.9 402.0Q281.9 402.0 281.6 393.0L280.3 355.4Q279.9 346.4 272.0 346.4L272.0 346.4Q264.1 346.4 263.7 355.4L262.4 393.0Q262.1 402.0 253.1 402.0L231.4 402.0Q222.4 402.0 222.7 393.0zM267.0 182.6Q267.0 179.6 270.0 179.6L274.0 179.6Q277.0 179.6 277.0 182.6L278.9 287.8Q279.0 290.8 276.0 290.8L268.0 290.8Q265.0 290.8 265.1 287.8z"/></clipPath><g class="bit" style="transform-origin: 272px 402px"><image href="img/posters/farm-field.jpg" y="120" width="600" height="780" clip-path="url(#farm1)"/></g><clipPath id="farm2"><path clip-rule="evenodd" d="M330.6 133.0Q330.6 124.0 339.6 124.0L420.9 124.0Q429.9 124.0 429.9 133.0L429.9 254.0Q429.9 263.0 425.7 270.9L425.3 271.7Q421.0 279.7 425.3 287.6L425.7 288.4Q429.9 296.4 429.9 305.4L429.9 393.0Q429.9 402.0 420.9 402.0L395.3 402.0Q386.3 402.0 386.3 393.0L386.3 313.7Q386.3 304.7 380.8 304.7L380.8 304.7Q375.3 304.7 375.3 313.7L375.3 393.0Q375.3 402.0 366.3 402.0L339.6 402.0Q330.6 402.0 330.6 393.0zM375.3 182.6Q375.3 179.6 378.3 179.6L383.3 179.6Q386.3 179.6 386.3 182.6L386.3 248.9Q386.3 251.9 383.3 251.9L378.3 251.9Q375.3 251.9 375.3 248.9z"/></clipPath><g class="bit" style="transform-origin: 380px 402px"><image href="img/posters/farm-field.jpg" y="120" width="600" height="780" clip-path="url(#farm2)"/></g><clipPath id="farm3"><path clip-rule="evenodd" d="M438.9 133.0Q438.9 124.0 447.9 124.0L475.6 124.0Q484.6 124.0 486.0 132.9L504.1 254.1Q505.5 263.0 506.8 254.1L525.0 132.9Q526.3 124.0 535.3 124.0L563.0 124.0Q572.0 124.0 572.0 133.0L572.0 393.0Q572.0 402.0 563.0 402.0L539.3 402.0Q530.3 402.0 530.3 393.0L530.3 266.4Q530.3 257.4 529.1 266.4L515.6 370.8Q514.4 379.8 505.5 379.8L505.5 379.8Q496.5 379.8 495.4 370.8L481.8 266.4Q480.6 257.4 480.6 266.4L480.6 393.0Q480.6 402.0 471.6 402.0L447.9 402.0Q438.9 402.0 438.9 393.0z"/></clipPath><g class="bit" style="transform-origin: 505px 402px"><image href="img/posters/farm-field.jpg" y="120" width="600" height="780" clip-path="url(#farm3)"/></g>
+                        <text class="over" x="572" y="104" text-anchor="end">Summers on the</text>
+                        <g class="bit"><text class="brush" transform="translate(124 846) rotate(-90)">Hay season</text></g>
+                        <g class="bit"><path fill="none" d="M392 616h180v164H392z"/><path class="hours" fill-rule="evenodd" d="M0.0 2.6Q0.0 0.0 2.6 0.0L5.0 0.0Q7.6 0.0 7.6 2.6L7.6 20.4Q7.6 23.0 5.0 23.0L2.6 23.0Q0.0 23.0 0.0 20.4zM10.2 2.6Q10.2 0.0 12.8 0.0L14.6 0.0Q17.2 0.0 18.0 2.5L20.0 9.0Q20.8 11.5 20.8 8.9L20.8 2.6Q20.8 0.0 23.4 0.0L25.2 0.0Q27.8 0.0 27.8 2.6L27.8 20.4Q27.8 23.0 25.2 23.0L23.4 23.0Q20.8 23.0 20.0 20.5L18.0 14.0Q17.2 11.5 17.2 14.1L17.2 20.4Q17.2 23.0 14.6 23.0L12.8 23.0Q10.2 23.0 10.2 20.4zM38.9 2.6Q38.9 0.0 41.5 0.0L52.9 0.0Q55.5 0.0 55.5 2.6L55.5 5.2Q55.5 7.8 52.9 7.8L51.1 7.8Q48.5 7.8 48.5 6.2L48.5 6.2Q48.5 4.6 47.4 4.6L47.4 4.6Q46.2 4.6 46.2 6.9L46.2 6.9Q46.2 9.2 48.8 9.2L52.9 9.2Q55.5 9.2 55.5 11.8L55.5 20.4Q55.5 23.0 52.9 23.0L41.5 23.0Q38.9 23.0 38.9 20.4L38.9 17.8Q38.9 15.2 41.5 15.2L43.3 15.2Q45.9 15.2 45.9 16.8L45.9 16.8Q45.9 18.4 47.0 18.4L47.0 18.4Q48.2 18.4 48.2 16.1L48.2 16.1Q48.2 13.8 45.6 13.8L41.5 13.8Q38.9 13.8 38.9 11.2zM58.1 2.6Q58.1 0.0 60.7 0.0L62.8 0.0Q65.4 0.0 65.4 2.6L65.4 15.8Q65.4 18.4 66.4 18.4L66.4 18.4Q67.4 18.4 67.4 15.8L67.4 2.6Q67.4 0.0 70.0 0.0L72.0 0.0Q74.6 0.0 74.6 2.6L74.6 20.4Q74.6 23.0 72.0 23.0L60.7 23.0Q58.1 23.0 58.1 20.4zM77.2 2.6Q77.2 0.0 79.8 0.0L82.3 0.0Q84.9 0.0 85.6 2.5L87.6 9.0Q88.3 11.5 89.1 9.0L91.1 2.5Q91.8 0.0 94.4 0.0L96.8 0.0Q99.4 0.0 99.4 2.6L99.4 20.4Q99.4 23.0 96.8 23.0L95.1 23.0Q92.5 23.0 92.5 20.4L92.5 13.6Q92.5 11.0 91.8 13.6L90.5 18.6Q89.8 21.2 88.3 21.2L88.3 21.2Q86.9 21.2 86.2 18.6L84.9 13.6Q84.2 11.0 84.2 13.6L84.2 20.4Q84.2 23.0 81.6 23.0L79.8 23.0Q77.2 23.0 77.2 20.4zM102.0 2.6Q102.0 0.0 104.6 0.0L107.1 0.0Q109.7 0.0 110.4 2.5L112.4 9.0Q113.1 11.5 113.9 9.0L115.9 2.5Q116.6 0.0 119.2 0.0L121.6 0.0Q124.2 0.0 124.2 2.6L124.2 20.4Q124.2 23.0 121.6 23.0L119.9 23.0Q117.3 23.0 117.3 20.4L117.3 13.6Q117.3 11.0 116.6 13.6L115.3 18.6Q114.6 21.2 113.1 21.2L113.1 21.2Q111.6 21.2 111.0 18.6L109.7 13.6Q109.0 11.0 109.0 13.6L109.0 20.4Q109.0 23.0 106.4 23.0L104.6 23.0Q102.0 23.0 102.0 20.4zM126.8 2.6Q126.8 0.0 129.4 0.0L139.5 0.0Q142.1 0.0 142.1 2.3L142.1 2.3Q142.1 4.6 139.5 4.6L136.7 4.6Q134.1 4.6 134.1 6.9L134.1 6.9Q134.1 9.2 136.7 9.2L138.5 9.2Q141.1 9.2 141.1 11.5L141.1 11.5Q141.1 13.8 138.5 13.8L136.7 13.8Q134.1 13.8 134.1 16.1L134.1 16.1Q134.1 18.4 136.7 18.4L139.5 18.4Q142.1 18.4 142.1 20.7L142.1 20.7Q142.1 23.0 139.5 23.0L129.4 23.0Q126.8 23.0 126.8 20.4zM144.7 2.6Q144.7 0.0 147.3 0.0L158.6 0.0Q161.2 0.0 161.2 2.6L161.2 8.9Q161.2 11.5 160.5 12.2L160.5 12.2Q159.7 12.9 160.5 13.6L160.5 13.6Q161.2 14.3 161.2 16.9L161.2 20.4Q161.2 23.0 158.6 23.0L156.5 23.0Q153.9 23.0 153.9 20.4L153.9 17.6Q153.9 15.0 153.0 15.0L153.0 15.0Q152.1 15.0 152.1 17.6L152.1 20.4Q152.1 23.0 149.5 23.0L147.3 23.0Q144.7 23.0 144.7 20.4zM152.1 5.6Q152.1 4.6 153.0 4.6L153.0 4.6Q153.9 4.6 153.9 5.6L153.9 9.6Q153.9 10.6 153.0 10.6L153.0 10.6Q152.1 10.6 152.1 9.6zM172.4 2.6Q172.4 0.0 175.0 0.0L177.4 0.0Q180.0 0.0 180.0 2.6L180.0 20.4Q180.0 23.0 177.4 23.0L175.0 23.0Q172.4 23.0 172.4 20.4z" transform="translate(392 616)"/><path class="hours" fill-rule="evenodd" d="M0.0 2.6Q0.0 0.0 2.6 0.0L4.6 0.0Q7.2 0.0 7.2 2.6L7.2 6.6Q7.2 9.2 8.2 9.2L8.2 9.2Q9.2 9.2 9.2 6.6L9.2 2.6Q9.2 0.0 11.8 0.0L13.9 0.0Q16.5 0.0 16.5 2.6L16.5 20.4Q16.5 23.0 13.9 23.0L11.8 23.0Q9.2 23.0 9.2 20.4L9.2 16.4Q9.2 13.8 8.2 13.8L8.2 13.8Q7.2 13.8 7.2 16.4L7.2 20.4Q7.2 23.0 4.6 23.0L2.6 23.0Q0.0 23.0 0.0 20.4zM19.1 2.6Q19.1 0.0 21.7 0.0L31.6 0.0Q34.2 0.0 34.2 2.3L34.2 2.3Q34.2 4.6 31.6 4.6L28.9 4.6Q26.3 4.6 26.3 6.9L26.3 6.9Q26.3 9.2 28.9 9.2L30.6 9.2Q33.2 9.2 33.2 11.5L33.2 11.5Q33.2 13.8 30.6 13.8L28.9 13.8Q26.3 13.8 26.3 16.1L26.3 16.1Q26.3 18.4 28.9 18.4L31.6 18.4Q34.2 18.4 34.2 20.7L34.2 20.7Q34.2 23.0 31.6 23.0L21.7 23.0Q19.1 23.0 19.1 20.4zM36.8 2.6Q36.8 0.0 39.4 0.0L41.8 0.0Q44.4 0.0 44.4 2.6L44.4 15.8Q44.4 18.4 47.0 18.4L48.7 18.4Q51.3 18.4 51.3 20.7L51.3 20.7Q51.3 23.0 48.7 23.0L39.4 23.0Q36.8 23.0 36.8 20.4zM53.9 2.6Q53.9 0.0 56.5 0.0L67.7 0.0Q70.3 0.0 70.3 2.6L70.3 11.7Q70.3 14.3 67.7 14.3L63.9 14.3Q61.3 14.3 61.3 16.9L61.3 20.4Q61.3 23.0 58.7 23.0L56.5 23.0Q53.9 23.0 53.9 20.4zM61.3 5.6Q61.3 4.6 62.2 4.6L62.2 4.6Q63.1 4.6 63.1 5.6L63.1 8.9Q63.1 9.9 62.2 9.9L62.2 9.9Q61.3 9.9 61.3 8.9zM81.4 2.6Q81.4 0.0 84.0 0.0L95.3 0.0Q97.9 0.0 97.9 2.6L97.9 20.4Q97.9 23.0 95.3 23.0L84.0 23.0Q81.4 23.0 81.4 20.4zM88.7 5.6Q88.7 4.6 89.7 4.6L89.7 4.6Q90.7 4.6 90.7 5.6L90.7 17.4Q90.7 18.4 89.7 18.4L89.7 18.4Q88.7 18.4 88.7 17.4zM100.5 2.6Q100.5 0.0 103.1 0.0L105.1 0.0Q107.7 0.0 107.7 2.6L107.7 15.8Q107.7 18.4 108.7 18.4L108.7 18.4Q109.7 18.4 109.7 15.8L109.7 2.6Q109.7 0.0 112.3 0.0L114.4 0.0Q117.0 0.0 117.0 2.6L117.0 20.4Q117.0 23.0 114.4 23.0L103.1 23.0Q100.5 23.0 100.5 20.4zM119.6 2.3Q119.6 0.0 122.2 0.0L132.1 0.0Q134.7 0.0 134.7 2.3L134.7 2.3Q134.7 4.6 132.7 4.6L132.7 4.6Q130.7 4.6 130.7 7.2L130.7 20.4Q130.7 23.0 128.1 23.0L126.1 23.0Q123.5 23.0 123.5 20.4L123.5 7.2Q123.5 4.6 121.5 4.6L121.5 4.6Q119.6 4.6 119.6 2.3zM147.6 2.6Q147.8 0.0 150.4 0.0L157.7 0.0Q160.3 0.0 160.5 2.6L162.0 20.4Q162.3 23.0 159.7 23.0L158.3 23.0Q155.7 23.0 155.5 20.7L155.5 20.7Q155.4 18.4 154.0 18.4L154.0 18.4Q152.7 18.4 152.6 20.7L152.6 20.7Q152.4 23.0 149.8 23.0L148.4 23.0Q145.8 23.0 146.0 20.4zM153.2 5.6Q153.2 4.6 154.0 4.6L154.0 4.6Q154.9 4.6 154.9 5.6L155.2 12.8Q155.2 13.8 154.2 13.8L153.9 13.8Q152.9 13.8 152.9 12.8zM164.9 2.3Q164.9 0.0 167.5 0.0L177.4 0.0Q180.0 0.0 180.0 2.3L180.0 2.3Q180.0 4.6 178.0 4.6L178.0 4.6Q176.1 4.6 176.1 7.2L176.1 20.4Q176.1 23.0 173.5 23.0L171.4 23.0Q168.8 23.0 168.8 20.4L168.8 7.2Q168.8 4.6 166.8 4.6L166.8 4.6Q164.9 4.6 164.9 2.3z" transform="translate(392 644)"/><path class="hours" fill-rule="evenodd" d="M0.0 2.6Q0.0 0.0 2.6 0.0L4.5 0.0Q7.1 0.0 7.8 2.5L9.7 9.0Q10.4 11.5 11.1 9.0L12.9 2.5Q13.6 0.0 16.2 0.0L18.2 0.0Q20.8 0.0 20.8 2.6L20.8 20.4Q20.8 23.0 18.2 23.0L16.9 23.0Q14.3 23.0 14.3 20.4L14.3 13.6Q14.3 11.0 13.6 13.6L12.4 18.6Q11.8 21.2 10.4 21.2L10.4 21.2Q9.0 21.2 8.4 18.6L7.1 13.6Q6.5 11.0 6.5 13.6L6.5 20.4Q6.5 23.0 3.9 23.0L2.6 23.0Q0.0 23.0 0.0 20.4zM24.1 2.5Q23.4 0.0 26.0 0.0L27.3 0.0Q29.9 0.0 30.3 2.6L30.7 4.8Q31.1 7.4 31.5 4.8L31.9 2.6Q32.3 0.0 34.9 0.0L36.3 0.0Q38.9 0.0 38.1 2.5L35.4 11.3Q34.7 13.8 34.7 16.4L34.7 20.4Q34.7 23.0 32.1 23.0L30.1 23.0Q27.5 23.0 27.5 20.4L27.5 16.4Q27.5 13.8 26.8 11.3zM49.6 2.6Q49.6 0.0 52.2 0.0L62.5 0.0Q65.1 0.0 65.1 2.6L65.1 11.7Q65.1 14.3 62.5 14.3L59.2 14.3Q56.6 14.3 56.6 16.9L56.6 20.4Q56.6 23.0 54.0 23.0L52.2 23.0Q49.6 23.0 49.6 20.4zM56.6 5.6Q56.6 4.6 57.5 4.6L57.5 4.6Q58.3 4.6 58.3 5.6L58.3 8.9Q58.3 9.9 57.5 9.9L57.5 9.9Q56.6 9.9 56.6 8.9zM69.4 2.6Q69.6 0.0 72.2 0.0L78.8 0.0Q81.4 0.0 81.6 2.6L83.0 20.4Q83.2 23.0 80.6 23.0L79.6 23.0Q77.0 23.0 76.9 20.7L76.9 20.7Q76.7 18.4 75.5 18.4L75.5 18.4Q74.2 18.4 74.1 20.7L74.1 20.7Q73.9 23.0 71.3 23.0L70.3 23.0Q67.7 23.0 67.9 20.4zM74.7 5.6Q74.7 4.6 75.5 4.6L75.5 4.6Q76.2 4.6 76.3 5.6L76.5 12.8Q76.6 13.8 75.6 13.8L75.4 13.8Q74.4 13.8 74.4 12.8zM85.8 2.6Q85.8 0.0 88.4 0.0L98.7 0.0Q101.3 0.0 101.3 2.6L101.3 8.9Q101.3 11.5 100.6 12.2L100.6 12.2Q99.9 12.9 100.6 13.6L100.6 13.6Q101.3 14.3 101.3 16.9L101.3 20.4Q101.3 23.0 98.7 23.0L97.1 23.0Q94.5 23.0 94.5 20.4L94.5 17.6Q94.5 15.0 93.6 15.0L93.6 15.0Q92.8 15.0 92.8 17.6L92.8 20.4Q92.8 23.0 90.2 23.0L88.4 23.0Q85.8 23.0 85.8 20.4zM92.8 5.6Q92.8 4.6 93.6 4.6L93.6 4.6Q94.5 4.6 94.5 5.6L94.5 9.6Q94.5 10.6 93.6 10.6L93.6 10.6Q92.8 10.6 92.8 9.6zM103.9 2.6Q103.9 0.0 106.5 0.0L115.6 0.0Q118.2 0.0 118.2 2.3L118.2 2.3Q118.2 4.6 115.6 4.6L113.3 4.6Q110.7 4.6 110.7 6.9L110.7 6.9Q110.7 9.2 113.3 9.2L114.6 9.2Q117.2 9.2 117.2 11.5L117.2 11.5Q117.2 13.8 114.6 13.8L113.3 13.8Q110.7 13.8 110.7 16.1L110.7 16.1Q110.7 18.4 113.3 18.4L115.6 18.4Q118.2 18.4 118.2 20.7L118.2 20.7Q118.2 23.0 115.6 23.0L106.5 23.0Q103.9 23.0 103.9 20.4zM120.8 2.6Q120.8 0.0 123.4 0.0L124.7 0.0Q127.3 0.0 128.0 2.5L129.9 9.0Q130.7 11.5 130.7 8.9L130.7 2.6Q130.7 0.0 133.3 0.0L134.6 0.0Q137.2 0.0 137.2 2.6L137.2 20.4Q137.2 23.0 134.6 23.0L133.3 23.0Q130.7 23.0 129.9 20.5L128.0 14.0Q127.3 11.5 127.3 14.1L127.3 20.4Q127.3 23.0 124.7 23.0L123.4 23.0Q120.8 23.0 120.8 20.4zM139.8 2.3Q139.8 0.0 142.4 0.0L151.4 0.0Q154.0 0.0 154.0 2.3L154.0 2.3Q154.0 4.6 152.2 4.6L152.2 4.6Q150.3 4.6 150.3 7.2L150.3 20.4Q150.3 23.0 147.7 23.0L146.1 23.0Q143.5 23.0 143.5 20.4L143.5 7.2Q143.5 4.6 141.6 4.6L141.6 4.6Q139.8 4.6 139.8 2.3zM156.6 2.6Q156.6 0.0 159.2 0.0L169.5 0.0Q172.1 0.0 172.1 2.6L172.1 5.2Q172.1 7.8 169.5 7.8L168.2 7.8Q165.6 7.8 165.6 6.2L165.6 6.2Q165.6 4.6 164.5 4.6L164.5 4.6Q163.5 4.6 163.5 6.9L163.5 6.9Q163.5 9.2 166.1 9.2L169.5 9.2Q172.1 9.2 172.1 11.8L172.1 20.4Q172.1 23.0 169.5 23.0L159.2 23.0Q156.6 23.0 156.6 20.4L156.6 17.8Q156.6 15.2 159.2 15.2L160.5 15.2Q163.1 15.2 163.1 16.8L163.1 16.8Q163.1 18.4 164.2 18.4L164.2 18.4Q165.3 18.4 165.3 16.1L165.3 16.1Q165.3 13.8 162.7 13.8L159.2 13.8Q156.6 13.8 156.6 11.2zM174.7 2.6Q174.7 0.0 177.3 0.0L177.4 0.0Q180.0 0.0 180.0 2.6L180.0 2.9Q180.0 5.5 178.3 7.1L178.3 7.1Q176.6 8.7 175.7 8.7L175.7 8.7Q174.7 8.7 174.7 6.1z" transform="translate(392 672)"/><path class="hours" fill-rule="evenodd" d="M0.0 2.6Q0.0 0.0 2.6 0.0L8.7 0.0Q11.3 0.0 11.3 2.3L11.3 2.3Q11.3 4.6 8.7 4.6L8.0 4.6Q5.4 4.6 5.4 7.0L5.4 7.0Q5.4 9.4 8.0 9.4L8.0 9.4Q10.6 9.4 10.6 11.7L10.6 11.7Q10.6 14.0 8.0 14.0L8.0 14.0Q5.4 14.0 5.4 16.6L5.4 20.4Q5.4 23.0 2.8 23.0L2.6 23.0Q0.0 23.0 0.0 20.4zM15.2 2.6Q15.4 0.0 18.0 0.0L22.2 0.0Q24.8 0.0 24.9 2.6L26.1 20.4Q26.3 23.0 23.8 23.0L23.8 23.0Q21.3 23.0 21.2 20.7L21.2 20.7Q21.1 18.4 20.1 18.4L20.1 18.4Q19.1 18.4 19.0 20.7L19.0 20.7Q18.9 23.0 16.4 23.0L16.4 23.0Q13.9 23.0 14.1 20.4zM19.4 5.6Q19.5 4.6 20.1 4.6L20.1 4.6Q20.7 4.6 20.7 5.6L20.9 12.8Q21.0 13.8 20.1 13.8L20.1 13.8Q19.2 13.8 19.3 12.8zM28.9 2.6Q28.9 0.0 31.5 0.0L38.6 0.0Q41.2 0.0 41.2 2.6L41.2 8.9Q41.2 11.5 40.6 12.2L40.6 12.2Q40.1 12.9 40.6 13.6L40.6 13.6Q41.2 14.3 41.2 16.9L41.2 20.4Q41.2 23.0 38.6 23.0L38.3 23.0Q35.7 23.0 35.7 20.4L35.7 17.6Q35.7 15.0 35.1 15.0L35.1 15.0Q34.4 15.0 34.4 17.6L34.4 20.4Q34.4 23.0 31.8 23.0L31.5 23.0Q28.9 23.0 28.9 20.4zM34.4 5.6Q34.4 4.6 35.1 4.6L35.1 4.6Q35.7 4.6 35.7 5.6L35.7 9.6Q35.7 10.6 35.1 10.6L35.1 10.6Q34.4 10.6 34.4 9.6zM43.8 2.6Q43.8 0.0 46.4 0.0L46.8 0.0Q49.4 0.0 50.0 2.5L51.5 9.0Q52.0 11.5 52.6 9.0L54.0 2.5Q54.6 0.0 57.2 0.0L57.7 0.0Q60.3 0.0 60.3 2.6L60.3 20.4Q60.3 23.0 57.7 23.0L57.7 23.0Q55.1 23.0 55.1 20.4L55.1 13.6Q55.1 11.0 54.6 13.6L53.6 18.6Q53.1 21.2 52.0 21.2L52.0 21.2Q50.9 21.2 50.4 18.6L49.4 13.6Q48.9 11.0 48.9 13.6L48.9 20.4Q48.9 23.0 46.4 23.0L46.4 23.0Q43.8 23.0 43.8 20.4zM71.2 2.6Q71.4 0.0 74.0 0.0L78.1 0.0Q80.7 0.0 80.9 2.6L82.1 20.4Q82.2 23.0 79.8 23.0L79.8 23.0Q77.3 23.0 77.2 20.7L77.2 20.7Q77.1 18.4 76.1 18.4L76.1 18.4Q75.1 18.4 75.0 20.7L75.0 20.7Q74.8 23.0 72.4 23.0L72.4 23.0Q69.9 23.0 70.1 20.4zM75.4 5.6Q75.5 4.6 76.1 4.6L76.1 4.6Q76.7 4.6 76.7 5.6L76.9 12.8Q76.9 13.8 76.1 13.8L76.1 13.8Q75.2 13.8 75.2 12.8zM84.8 2.6Q84.8 0.0 87.4 0.0L87.4 0.0Q90.0 0.0 90.6 2.5L92.1 9.0Q92.7 11.5 92.7 8.9L92.7 2.6Q92.7 0.0 95.3 0.0L95.3 0.0Q97.9 0.0 97.9 2.6L97.9 20.4Q97.9 23.0 95.3 23.0L95.3 23.0Q92.7 23.0 92.1 20.5L90.6 14.0Q90.0 11.5 90.0 14.1L90.0 20.4Q90.0 23.0 87.4 23.0L87.4 23.0Q84.8 23.0 84.8 20.4zM100.5 2.6Q100.5 0.0 103.1 0.0L108.5 0.0Q111.1 0.0 111.9 1.4L111.9 1.4Q112.8 2.8 112.8 5.4L112.8 17.6Q112.8 20.2 111.9 21.6L111.9 21.6Q111.1 23.0 108.5 23.0L103.1 23.0Q100.5 23.0 100.5 20.4zM106.0 5.6Q106.0 4.6 106.7 4.6L106.7 4.6Q107.4 4.6 107.4 5.6L107.4 17.4Q107.4 18.4 106.7 18.4L106.7 18.4Q106.0 18.4 106.0 17.4zM122.4 2.6Q122.4 0.0 125.0 0.0L132.2 0.0Q134.8 0.0 134.8 2.6L134.8 8.9Q134.8 11.5 134.2 12.2L134.2 12.2Q133.6 12.9 134.2 13.6L134.2 13.6Q134.8 14.3 134.8 16.9L134.8 20.4Q134.8 23.0 132.2 23.0L131.9 23.0Q129.3 23.0 129.3 20.4L129.3 17.6Q129.3 15.0 128.7 15.0L128.7 15.0Q128.0 15.0 128.0 17.6L128.0 20.4Q128.0 23.0 125.4 23.0L125.0 23.0Q122.4 23.0 122.4 20.4zM128.0 5.6Q128.0 4.6 128.7 4.6L128.7 4.6Q129.3 4.6 129.3 5.6L129.3 9.6Q129.3 10.6 128.7 10.6L128.7 10.6Q128.0 10.6 128.0 9.6zM138.7 2.6Q138.8 0.0 141.4 0.0L145.6 0.0Q148.2 0.0 148.4 2.6L149.5 20.4Q149.7 23.0 147.2 23.0L147.2 23.0Q144.7 23.0 144.6 20.7L144.6 20.7Q144.5 18.4 143.5 18.4L143.5 18.4Q142.5 18.4 142.4 20.7L142.4 20.7Q142.3 23.0 139.8 23.0L139.8 23.0Q137.4 23.0 137.5 20.4zM142.9 5.6Q142.9 4.6 143.5 4.6L143.5 4.6Q144.1 4.6 144.2 5.6L144.3 12.8Q144.4 13.8 143.5 13.8L143.5 13.8Q142.7 13.8 142.7 12.8zM152.3 2.6Q152.3 0.0 154.9 0.0L162.0 0.0Q164.6 0.0 164.6 2.6L164.6 6.1Q164.6 8.7 162.0 8.7L162.0 8.7Q159.4 8.7 159.4 6.7L159.4 6.7Q159.4 4.6 158.6 4.6L158.6 4.6Q157.7 4.6 157.7 7.2L157.7 15.8Q157.7 18.4 158.6 18.4L158.6 18.4Q159.4 18.4 159.4 16.3L159.4 16.3Q159.4 14.3 162.0 14.3L162.0 14.3Q164.6 14.3 164.6 16.9L164.6 20.4Q164.6 23.0 162.0 23.0L154.9 23.0Q152.3 23.0 152.3 20.4zM167.2 2.6Q167.2 0.0 169.8 0.0L170.0 0.0Q172.6 0.0 172.6 2.6L172.6 5.7Q172.6 8.3 173.1 5.7L173.8 2.5Q174.3 0.0 176.9 0.0L177.4 0.0Q180.0 0.0 179.4 2.5L178.0 9.0Q177.4 11.5 178.0 14.0L179.4 20.5Q180.0 23.0 177.4 23.0L176.9 23.0Q174.3 23.0 173.8 20.5L173.1 17.3Q172.6 14.7 172.6 17.3L172.6 20.4Q172.6 23.0 170.0 23.0L169.8 23.0Q167.2 23.0 167.2 20.4z" transform="translate(392 700)"/><path class="hours" fill-rule="evenodd" d="M0.0 2.6Q0.0 0.0 2.6 0.0L5.1 0.0Q7.7 0.0 7.7 2.6L7.7 15.8Q7.7 18.4 8.8 18.4L8.8 18.4Q9.8 18.4 9.8 15.8L9.8 2.6Q9.8 0.0 12.4 0.0L14.9 0.0Q17.5 0.0 17.5 2.6L17.5 20.4Q17.5 23.0 14.9 23.0L2.6 23.0Q0.0 23.0 0.0 20.4zM20.1 2.6Q20.1 0.0 22.7 0.0L35.0 0.0Q37.6 0.0 37.6 2.6L37.6 11.7Q37.6 14.3 35.0 14.3L30.6 14.3Q28.0 14.3 28.0 16.9L28.0 20.4Q28.0 23.0 25.4 23.0L22.7 23.0Q20.1 23.0 20.1 20.4zM28.0 5.6Q28.0 4.6 28.9 4.6L28.9 4.6Q29.9 4.6 29.9 5.6L29.9 8.9Q29.9 9.9 28.9 9.9L28.9 9.9Q28.0 9.9 28.0 8.9zM51.0 2.6Q51.2 0.0 53.8 0.0L61.9 0.0Q64.5 0.0 64.7 2.6L66.4 20.4Q66.6 23.0 64.0 23.0L62.2 23.0Q59.6 23.0 59.4 20.7L59.4 20.7Q59.2 18.4 57.9 18.4L57.9 18.4Q56.5 18.4 56.3 20.7L56.3 20.7Q56.1 23.0 53.5 23.0L51.7 23.0Q49.1 23.0 49.3 20.4zM56.9 5.6Q57.0 4.6 57.9 4.6L57.9 4.6Q58.7 4.6 58.8 5.6L59.0 12.8Q59.1 13.8 58.1 13.8L57.6 13.8Q56.6 13.8 56.7 12.8zM78.1 2.6Q78.1 0.0 80.7 0.0L83.6 0.0Q86.2 0.0 86.2 2.6L86.2 15.8Q86.2 18.4 88.8 18.4L90.9 18.4Q93.5 18.4 93.5 20.7L93.5 20.7Q93.5 23.0 90.9 23.0L80.7 23.0Q78.1 23.0 78.1 20.4zM96.1 2.6Q96.1 0.0 98.7 0.0L111.0 0.0Q113.6 0.0 113.6 2.6L113.6 20.4Q113.6 23.0 111.0 23.0L98.7 23.0Q96.1 23.0 96.1 20.4zM103.8 5.6Q103.8 4.6 104.8 4.6L104.9 4.6Q105.9 4.6 105.9 5.6L105.9 17.4Q105.9 18.4 104.9 18.4L104.8 18.4Q103.8 18.4 103.8 17.4zM116.2 2.3Q116.2 0.0 118.8 0.0L129.7 0.0Q132.3 0.0 132.3 2.3L132.3 2.3Q132.3 4.6 130.2 4.6L130.2 4.6Q128.1 4.6 128.1 7.2L128.1 20.4Q128.1 23.0 125.5 23.0L123.0 23.0Q120.4 23.0 120.4 20.4L120.4 7.2Q120.4 4.6 118.3 4.6L118.3 4.6Q116.2 4.6 116.2 2.3zM143.8 2.6Q143.8 0.0 146.4 0.0L158.7 0.0Q161.3 0.0 161.3 2.6L161.3 20.4Q161.3 23.0 158.7 23.0L146.4 23.0Q143.8 23.0 143.8 20.4zM151.5 5.6Q151.5 4.6 152.5 4.6L152.6 4.6Q153.6 4.6 153.6 5.6L153.6 17.4Q153.6 18.4 152.6 18.4L152.5 18.4Q151.5 18.4 151.5 17.4zM163.9 2.6Q163.9 0.0 166.5 0.0L177.4 0.0Q180.0 0.0 180.0 2.3L180.0 2.3Q180.0 4.6 177.4 4.6L174.2 4.6Q171.6 4.6 171.6 7.0L171.6 7.0Q171.6 9.4 174.2 9.4L176.4 9.4Q179.0 9.4 179.0 11.7L179.0 11.7Q179.0 14.0 176.4 14.0L174.2 14.0Q171.6 14.0 171.6 16.6L171.6 20.4Q171.6 23.0 169.0 23.0L166.5 23.0Q163.9 23.0 163.9 20.4z" transform="translate(392 728)"/><path class="hours" fill-rule="evenodd" d="M0.0 2.3Q0.0 0.0 2.6 0.0L8.6 0.0Q11.2 0.0 11.2 2.3L11.2 2.3Q11.2 4.6 9.8 4.6L9.8 4.6Q8.3 4.6 8.3 7.2L8.3 20.4Q8.3 23.0 5.7 23.0L5.5 23.0Q2.9 23.0 2.9 20.4L2.9 7.2Q2.9 4.6 1.5 4.6L1.5 4.6Q0.0 4.6 0.0 2.3zM13.8 2.6Q13.8 0.0 16.4 0.0L23.4 0.0Q26.0 0.0 26.0 2.6L26.0 8.9Q26.0 11.5 25.5 12.2L25.5 12.2Q24.9 12.9 25.5 13.6L25.5 13.6Q26.0 14.3 26.0 16.9L26.0 20.4Q26.0 23.0 23.4 23.0L23.3 23.0Q20.7 23.0 20.7 20.4L20.7 17.6Q20.7 15.0 20.0 15.0L20.0 15.0Q19.3 15.0 19.3 17.6L19.3 20.4Q19.3 23.0 16.7 23.0L16.4 23.0Q13.8 23.0 13.8 20.4zM19.3 5.6Q19.3 4.6 20.0 4.6L20.0 4.6Q20.7 4.6 20.7 5.6L20.7 9.6Q20.7 10.6 20.0 10.6L20.0 10.6Q19.3 10.6 19.3 9.6zM29.9 2.6Q30.1 0.0 32.7 0.0L36.8 0.0Q39.4 0.0 39.5 2.6L40.6 20.4Q40.8 23.0 38.4 23.0L38.4 23.0Q35.9 23.0 35.8 20.7L35.8 20.7Q35.7 18.4 34.7 18.4L34.7 18.4Q33.7 18.4 33.6 20.7L33.6 20.7Q33.5 23.0 31.1 23.0L31.1 23.0Q28.6 23.0 28.8 20.4zM34.1 5.6Q34.1 4.6 34.7 4.6L34.7 4.6Q35.3 4.6 35.4 5.6L35.5 12.8Q35.6 13.8 34.7 13.8L34.7 13.8Q33.9 13.8 33.9 12.8zM43.4 2.6Q43.4 0.0 46.0 0.0L53.0 0.0Q55.6 0.0 55.6 2.6L55.6 6.1Q55.6 8.7 53.0 8.7L53.0 8.7Q50.5 8.7 50.5 6.7L50.5 6.7Q50.5 4.6 49.6 4.6L49.6 4.6Q48.8 4.6 48.8 7.2L48.8 15.8Q48.8 18.4 49.6 18.4L49.6 18.4Q50.5 18.4 50.5 16.3L50.5 16.3Q50.5 14.3 53.0 14.3L53.0 14.3Q55.6 14.3 55.6 16.9L55.6 20.4Q55.6 23.0 53.0 23.0L46.0 23.0Q43.4 23.0 43.4 20.4zM58.2 2.3Q58.2 0.0 60.8 0.0L66.8 0.0Q69.4 0.0 69.4 2.3L69.4 2.3Q69.4 4.6 68.0 4.6L68.0 4.6Q66.5 4.6 66.5 7.2L66.5 20.4Q66.5 23.0 63.9 23.0L63.7 23.0Q61.1 23.0 61.1 20.4L61.1 7.2Q61.1 4.6 59.7 4.6L59.7 4.6Q58.2 4.6 58.2 2.3zM72.0 2.6Q72.0 0.0 74.6 0.0L81.6 0.0Q84.2 0.0 84.2 2.6L84.2 20.4Q84.2 23.0 81.6 23.0L74.6 23.0Q72.0 23.0 72.0 20.4zM77.4 5.6Q77.4 4.6 78.1 4.6L78.1 4.6Q78.9 4.6 78.9 5.6L78.9 17.4Q78.9 18.4 78.1 18.4L78.1 18.4Q77.4 18.4 77.4 17.4zM86.8 2.6Q86.8 0.0 89.4 0.0L96.4 0.0Q99.0 0.0 99.0 2.6L99.0 8.9Q99.0 11.5 98.5 12.2L98.5 12.2Q97.9 12.9 98.5 13.6L98.5 13.6Q99.0 14.3 99.0 16.9L99.0 20.4Q99.0 23.0 96.4 23.0L96.3 23.0Q93.7 23.0 93.7 20.4L93.7 17.6Q93.7 15.0 93.0 15.0L93.0 15.0Q92.3 15.0 92.3 17.6L92.3 20.4Q92.3 23.0 89.7 23.0L89.4 23.0Q86.8 23.0 86.8 20.4zM92.3 5.6Q92.3 4.6 93.0 4.6L93.0 4.6Q93.7 4.6 93.7 5.6L93.7 9.6Q93.7 10.6 93.0 10.6L93.0 10.6Q92.3 10.6 92.3 9.6zM108.6 2.6Q108.6 0.0 111.2 0.0L111.4 0.0Q114.0 0.0 114.0 2.6L114.0 6.6Q114.0 9.2 114.7 9.2L114.7 9.2Q115.4 9.2 115.4 6.6L115.4 2.6Q115.4 0.0 118.0 0.0L118.2 0.0Q120.8 0.0 120.8 2.6L120.8 20.4Q120.8 23.0 118.2 23.0L118.0 23.0Q115.4 23.0 115.4 20.4L115.4 16.4Q115.4 13.8 114.7 13.8L114.7 13.8Q114.0 13.8 114.0 16.4L114.0 20.4Q114.0 23.0 111.4 23.0L111.2 23.0Q108.6 23.0 108.6 20.4zM123.4 2.6Q123.4 0.0 126.0 0.0L133.0 0.0Q135.6 0.0 135.6 2.6L135.6 20.4Q135.6 23.0 133.0 23.0L126.0 23.0Q123.4 23.0 123.4 20.4zM128.8 5.6Q128.8 4.6 129.5 4.6L129.5 4.6Q130.2 4.6 130.2 5.6L130.2 17.4Q130.2 18.4 129.5 18.4L129.5 18.4Q128.8 18.4 128.8 17.4zM138.2 2.6Q138.2 0.0 140.8 0.0L141.0 0.0Q143.6 0.0 143.6 2.6L143.6 15.8Q143.6 18.4 144.3 18.4L144.3 18.4Q145.0 18.4 145.0 15.8L145.0 2.6Q145.0 0.0 147.6 0.0L147.8 0.0Q150.4 0.0 150.4 2.6L150.4 20.4Q150.4 23.0 147.8 23.0L140.8 23.0Q138.2 23.0 138.2 20.4zM153.0 2.6Q153.0 0.0 155.6 0.0L162.6 0.0Q165.2 0.0 165.2 2.6L165.2 8.9Q165.2 11.5 164.7 12.2L164.7 12.2Q164.1 12.9 164.7 13.6L164.7 13.6Q165.2 14.3 165.2 16.9L165.2 20.4Q165.2 23.0 162.6 23.0L162.4 23.0Q159.8 23.0 159.8 20.4L159.8 17.6Q159.8 15.0 159.2 15.0L159.2 15.0Q158.5 15.0 158.5 17.6L158.5 20.4Q158.5 23.0 155.9 23.0L155.6 23.0Q153.0 23.0 153.0 20.4zM158.5 5.6Q158.5 4.6 159.2 4.6L159.2 4.6Q159.8 4.6 159.8 5.6L159.8 9.6Q159.8 10.6 159.2 10.6L159.2 10.6Q158.5 10.6 158.5 9.6zM167.8 2.6Q167.8 0.0 170.4 0.0L177.4 0.0Q180.0 0.0 180.0 2.6L180.0 5.2Q180.0 7.8 177.4 7.8L177.4 7.8Q174.9 7.8 174.9 6.2L174.9 6.2Q174.9 4.6 174.0 4.6L174.0 4.6Q173.2 4.6 173.2 6.9L173.2 6.9Q173.2 9.2 175.8 9.2L177.4 9.2Q180.0 9.2 180.0 11.8L180.0 20.4Q180.0 23.0 177.4 23.0L170.4 23.0Q167.8 23.0 167.8 20.4L167.8 17.8Q167.8 15.2 170.4 15.2L170.4 15.2Q172.9 15.2 172.9 16.8L172.9 16.8Q172.9 18.4 173.8 18.4L173.8 18.4Q174.6 18.4 174.6 16.1L174.6 16.1Q174.6 13.8 172.0 13.8L170.4 13.8Q167.8 13.8 167.8 11.2z" transform="translate(392 756)"/></g>
+                        <filter id="cut" primitiveUnits="objectBoundingBox"><feMorphology in="SourceAlpha" operator="erode" radius="0.026"/><feComposite in="SourceGraphic" operator="in"/></filter>
+                        <filter id="tone" color-interpolation-filters="sRGB"><feColorMatrix values=".42 .2 .04 0 -.02  .13 .72 .06 0 -.03  .1 .28 .3 0 -.02  0 0 0 1 0"/></filter>
+                        <path class="shade" transform="translate(-4 256)" d="M458 594l64 21 30-12 12 9-34 20-66-20z"/>
+                    </svg>
+                    <img class="cutout" src="img/posters/calf.webp" width="490" height="810" alt="A black and white calf looking into the camera" loading="lazy">
+                    <p class="about-text">In summer I help out at my parents’ farm and rack up a lot of tractor hours.</p>
+                    <span class="art art-tractor" data-sticker="tractor" aria-hidden="true"><i class="hit"></i></span>
+                </section>
+                <section class="theme japan">
+                    <h4>Japan</h4>
+                    <svg class="layout" viewBox="0 0 600 900" aria-hidden="true">
+                        <path class="ink" d="M576 61l24 -20v9l-24 20zM576 78l24 -20v9l-24 20zM576 95l24 -20v9l-24 20zM576 112l24 -20v9l-24 20zM576 129l24 -20v9l-24 20zM576 180l24 -20v9l-24 20zM576 197l24 -20v9l-24 20zM576 214l24 -20v9l-24 20zM576 231l24 -20v9l-24 20zM576 248l24 -20v9l-24 20zM576 299l24 -20v9l-24 20zM576 316l24 -20v9l-24 20zM576 333l24 -20v9l-24 20zM576 350l24 -20v9l-24 20zM576 367l24 -20v9l-24 20zM576 418l24 -20v9l-24 20zM576 435l24 -20v9l-24 20zM576 452l24 -20v9l-24 20zM576 469l24 -20v9l-24 20zM576 486l24 -20v9l-24 20zM576 537l24 -20v9l-24 20zM576 554l24 -20v9l-24 20zM576 571l24 -20v9l-24 20zM576 588l24 -20v9l-24 20zM576 605l24 -20v9l-24 20z"/>
+                        <filter id="cut-train" primitiveUnits="objectBoundingBox"><feMorphology in="SourceAlpha" operator="erode" radius="0.009 0.04"/><feComposite in="SourceGraphic" operator="in"/></filter>
+                        <path d="M368 877h194v4H368z"/>
+                        <g fill-rule="evenodd">
+                            <g class="bit"><path class="ink" transform="translate(94 344) rotate(90)" d="M0.8 3.9Q0.0 0.0 4.0 0.0L9.2 0.0Q13.2 0.0 13.7 4.0L15.3 17.8Q15.8 21.8 16.2 17.8L17.8 4.0Q18.3 0.0 22.3 0.0L27.5 0.0Q31.5 0.0 30.7 3.9L23.8 36.9Q23.0 40.8 23.0 44.8L23.0 64.0Q23.0 68.0 19.0 68.0L12.5 68.0Q8.5 68.0 8.5 64.0L8.5 44.8Q8.5 40.8 7.7 36.9zM35.5 4.0Q35.5 0.0 39.5 0.0L63.0 0.0Q67.0 0.0 67.0 4.0L67.0 64.0Q67.0 68.0 63.0 68.0L39.5 68.0Q35.5 68.0 35.5 64.0zM49.4 15.6Q49.4 13.6 51.3 13.6L51.3 13.6Q53.1 13.6 53.1 15.6L53.1 52.4Q53.1 54.4 51.3 54.4L51.3 54.4Q49.4 54.4 49.4 52.4zM71.0 4.0Q71.0 0.0 75.0 0.0L80.9 0.0Q84.9 0.0 84.9 4.0L84.9 20.5Q84.9 24.5 85.6 20.5L88.6 3.9Q89.3 0.0 93.3 0.0L99.8 0.0Q103.8 0.0 103.0 3.9L97.9 30.1Q97.2 34.0 97.9 37.9L103.0 64.1Q103.8 68.0 99.8 68.0L93.3 68.0Q89.3 68.0 88.6 64.1L85.6 47.5Q84.9 43.5 84.9 47.5L84.9 64.0Q84.9 68.0 80.9 68.0L75.0 68.0Q71.0 68.0 71.0 64.0zM107.8 4.0Q107.8 0.0 111.8 0.0L135.3 0.0Q139.3 0.0 139.3 4.0L139.3 64.0Q139.3 68.0 135.3 68.0L111.8 68.0Q107.8 68.0 107.8 64.0zM121.6 15.6Q121.6 13.6 123.5 13.6L123.5 13.6Q125.4 13.6 125.4 15.6L125.4 52.4Q125.4 54.4 123.5 54.4L123.5 54.4Q121.6 54.4 121.6 52.4zM143.3 4.0Q143.3 0.0 147.3 0.0L153.1 0.0Q157.1 0.0 157.1 4.0L157.1 23.2Q157.1 27.2 159.0 27.2L159.0 27.2Q160.9 27.2 160.9 23.2L160.9 4.0Q160.9 0.0 164.9 0.0L170.8 0.0Q174.8 0.0 174.8 4.0L174.8 64.0Q174.8 68.0 170.8 68.0L164.9 68.0Q160.9 68.0 160.9 64.0L160.9 44.8Q160.9 40.8 159.0 40.8L159.0 40.8Q157.1 40.8 157.1 44.8L157.1 64.0Q157.1 68.0 153.1 68.0L147.3 68.0Q143.3 68.0 143.3 64.0zM182.3 4.0Q182.6 0.0 186.6 0.0L202.5 0.0Q206.5 0.0 206.7 4.0L210.1 64.0Q210.3 68.0 206.3 68.0L201.7 68.0Q197.7 68.0 197.5 64.0L197.2 58.4Q197.1 54.4 194.5 54.4L194.5 54.4Q192.0 54.4 191.8 58.4L191.6 64.0Q191.4 68.0 187.4 68.0L182.8 68.0Q178.8 68.0 179.0 64.0zM192.9 15.6Q193.0 13.6 194.5 13.6L194.5 13.6Q196.1 13.6 196.2 15.6L196.7 38.8Q196.7 40.8 194.7 40.8L194.3 40.8Q192.3 40.8 192.4 38.8zM214.3 4.0Q214.3 0.0 218.3 0.0L224.8 0.0Q228.8 0.0 229.5 3.9L234.6 30.1Q235.4 34.0 236.2 30.1L241.2 3.9Q242.0 0.0 246.0 0.0L252.5 0.0Q256.5 0.0 256.5 4.0L256.5 64.0Q256.5 68.0 252.5 68.0L247.3 68.0Q243.3 68.0 243.3 64.0L243.3 36.6Q243.3 32.6 242.6 36.6L238.9 58.6Q238.2 62.6 235.4 62.6L235.4 62.6Q232.6 62.6 231.9 58.6L228.2 36.6Q227.5 32.6 227.5 36.6L227.5 64.0Q227.5 68.0 223.5 68.0L218.3 68.0Q214.3 68.0 214.3 64.0zM264.1 4.0Q264.3 0.0 268.3 0.0L284.2 0.0Q288.2 0.0 288.4 4.0L291.8 64.0Q292.0 68.0 288.0 68.0L283.4 68.0Q279.4 68.0 279.2 64.0L279.0 58.4Q278.8 54.4 276.2 54.4L276.2 54.4Q273.7 54.4 273.5 58.4L273.3 64.0Q273.1 68.0 269.1 68.0L264.5 68.0Q260.5 68.0 260.7 64.0zM274.6 15.6Q274.7 13.6 276.2 13.6L276.2 13.6Q277.8 13.6 277.9 15.6L278.4 38.8Q278.5 40.8 276.5 40.8L276.0 40.8Q274.0 40.8 274.1 38.8z"/><path transform="translate(90 340) rotate(90)" d="M0.8 3.9Q0.0 0.0 4.0 0.0L9.2 0.0Q13.2 0.0 13.7 4.0L15.3 17.8Q15.8 21.8 16.2 17.8L17.8 4.0Q18.3 0.0 22.3 0.0L27.5 0.0Q31.5 0.0 30.7 3.9L23.8 36.9Q23.0 40.8 23.0 44.8L23.0 64.0Q23.0 68.0 19.0 68.0L12.5 68.0Q8.5 68.0 8.5 64.0L8.5 44.8Q8.5 40.8 7.7 36.9zM35.5 4.0Q35.5 0.0 39.5 0.0L63.0 0.0Q67.0 0.0 67.0 4.0L67.0 64.0Q67.0 68.0 63.0 68.0L39.5 68.0Q35.5 68.0 35.5 64.0zM49.4 15.6Q49.4 13.6 51.3 13.6L51.3 13.6Q53.1 13.6 53.1 15.6L53.1 52.4Q53.1 54.4 51.3 54.4L51.3 54.4Q49.4 54.4 49.4 52.4zM71.0 4.0Q71.0 0.0 75.0 0.0L80.9 0.0Q84.9 0.0 84.9 4.0L84.9 20.5Q84.9 24.5 85.6 20.5L88.6 3.9Q89.3 0.0 93.3 0.0L99.8 0.0Q103.8 0.0 103.0 3.9L97.9 30.1Q97.2 34.0 97.9 37.9L103.0 64.1Q103.8 68.0 99.8 68.0L93.3 68.0Q89.3 68.0 88.6 64.1L85.6 47.5Q84.9 43.5 84.9 47.5L84.9 64.0Q84.9 68.0 80.9 68.0L75.0 68.0Q71.0 68.0 71.0 64.0zM107.8 4.0Q107.8 0.0 111.8 0.0L135.3 0.0Q139.3 0.0 139.3 4.0L139.3 64.0Q139.3 68.0 135.3 68.0L111.8 68.0Q107.8 68.0 107.8 64.0zM121.6 15.6Q121.6 13.6 123.5 13.6L123.5 13.6Q125.4 13.6 125.4 15.6L125.4 52.4Q125.4 54.4 123.5 54.4L123.5 54.4Q121.6 54.4 121.6 52.4zM143.3 4.0Q143.3 0.0 147.3 0.0L153.1 0.0Q157.1 0.0 157.1 4.0L157.1 23.2Q157.1 27.2 159.0 27.2L159.0 27.2Q160.9 27.2 160.9 23.2L160.9 4.0Q160.9 0.0 164.9 0.0L170.8 0.0Q174.8 0.0 174.8 4.0L174.8 64.0Q174.8 68.0 170.8 68.0L164.9 68.0Q160.9 68.0 160.9 64.0L160.9 44.8Q160.9 40.8 159.0 40.8L159.0 40.8Q157.1 40.8 157.1 44.8L157.1 64.0Q157.1 68.0 153.1 68.0L147.3 68.0Q143.3 68.0 143.3 64.0zM182.3 4.0Q182.6 0.0 186.6 0.0L202.5 0.0Q206.5 0.0 206.7 4.0L210.1 64.0Q210.3 68.0 206.3 68.0L201.7 68.0Q197.7 68.0 197.5 64.0L197.2 58.4Q197.1 54.4 194.5 54.4L194.5 54.4Q192.0 54.4 191.8 58.4L191.6 64.0Q191.4 68.0 187.4 68.0L182.8 68.0Q178.8 68.0 179.0 64.0zM192.9 15.6Q193.0 13.6 194.5 13.6L194.5 13.6Q196.1 13.6 196.2 15.6L196.7 38.8Q196.7 40.8 194.7 40.8L194.3 40.8Q192.3 40.8 192.4 38.8zM214.3 4.0Q214.3 0.0 218.3 0.0L224.8 0.0Q228.8 0.0 229.5 3.9L234.6 30.1Q235.4 34.0 236.2 30.1L241.2 3.9Q242.0 0.0 246.0 0.0L252.5 0.0Q256.5 0.0 256.5 4.0L256.5 64.0Q256.5 68.0 252.5 68.0L247.3 68.0Q243.3 68.0 243.3 64.0L243.3 36.6Q243.3 32.6 242.6 36.6L238.9 58.6Q238.2 62.6 235.4 62.6L235.4 62.6Q232.6 62.6 231.9 58.6L228.2 36.6Q227.5 32.6 227.5 36.6L227.5 64.0Q227.5 68.0 223.5 68.0L218.3 68.0Q214.3 68.0 214.3 64.0zM264.1 4.0Q264.3 0.0 268.3 0.0L284.2 0.0Q288.2 0.0 288.4 4.0L291.8 64.0Q292.0 68.0 288.0 68.0L283.4 68.0Q279.4 68.0 279.2 64.0L279.0 58.4Q278.8 54.4 276.2 54.4L276.2 54.4Q273.7 54.4 273.5 58.4L273.3 64.0Q273.1 68.0 269.1 68.0L264.5 68.0Q260.5 68.0 260.7 64.0zM274.6 15.6Q274.7 13.6 276.2 13.6L276.2 13.6Q277.8 13.6 277.9 15.6L278.4 38.8Q278.5 40.8 276.5 40.8L276.0 40.8Q274.0 40.8 274.1 38.8z"/></g>
+                            <g class="bit"><path class="ink" transform="translate(116 452)" d="M0.0 3.0Q0.0 0.0 3.0 0.0L24.5 0.0Q27.5 0.0 29.6 2.1L29.8 2.2Q31.9 4.3 31.9 7.3L31.9 28.7Q31.9 31.7 29.8 33.8L29.6 33.9Q27.5 36.0 24.5 36.0L3.0 36.0Q0.0 36.0 0.0 33.0zM14.4 9.2Q14.4 7.2 16.1 7.2L16.1 7.2Q17.9 7.2 17.9 9.2L17.9 26.8Q17.9 28.8 16.1 28.8L16.1 28.8Q14.4 28.8 14.4 26.8zM39.4 3.0Q39.8 0.0 42.8 0.0L61.0 0.0Q64.0 0.0 64.3 3.0L67.5 33.0Q67.9 36.0 64.9 36.0L58.1 36.0Q55.1 36.0 54.8 33.0L54.7 31.8Q54.4 28.8 51.9 28.8L51.9 28.8Q49.3 28.8 49.1 31.8L49.0 33.0Q48.7 36.0 45.7 36.0L38.9 36.0Q35.9 36.0 36.2 33.0zM50.2 9.2Q50.3 7.2 51.9 7.2L51.9 7.2Q53.5 7.2 53.6 9.2L54.0 19.6Q54.1 21.6 52.1 21.6L51.7 21.6Q49.7 21.6 49.7 19.6zM71.9 3.0Q71.9 0.0 74.9 0.0L83.5 0.0Q86.5 0.0 86.5 3.0L86.5 33.0Q86.5 36.0 83.5 36.0L74.9 36.0Q71.9 36.0 71.9 33.0zM90.5 3.0Q90.5 0.0 93.5 0.0L101.6 0.0Q104.6 0.0 104.6 3.0L104.6 10.0Q104.6 13.0 105.6 10.1L108.1 2.8Q109.1 0.0 112.1 0.0L120.8 0.0Q123.8 0.0 122.7 2.8L118.1 15.2Q117.0 18.0 118.1 20.8L122.7 33.2Q123.8 36.0 120.8 36.0L112.1 36.0Q109.1 36.0 108.1 33.2L105.6 25.9Q104.6 23.0 104.6 26.0L104.6 33.0Q104.6 36.0 101.6 36.0L93.5 36.0Q90.5 36.0 90.5 33.0zM127.8 3.0Q127.8 0.0 130.8 0.0L156.7 0.0Q159.7 0.0 159.7 3.0L159.7 33.0Q159.7 36.0 156.7 36.0L130.8 36.0Q127.8 36.0 127.8 33.0zM141.8 9.2Q141.8 7.2 143.7 7.2L143.7 7.2Q145.6 7.2 145.6 9.2L145.6 26.8Q145.6 28.8 143.7 28.8L143.7 28.8Q141.8 28.8 141.8 26.8zM163.7 3.0Q163.7 0.0 166.7 0.0L174.7 0.0Q177.7 0.0 177.7 3.0L177.7 10.0Q177.7 13.0 178.7 10.1L181.2 2.8Q182.2 0.0 185.2 0.0L193.9 0.0Q196.9 0.0 195.8 2.8L191.2 15.2Q190.2 18.0 191.2 20.8L195.8 33.2Q196.9 36.0 193.9 36.0L185.2 36.0Q182.2 36.0 181.2 33.2L178.7 25.9Q177.7 23.0 177.7 26.0L177.7 33.0Q177.7 36.0 174.7 36.0L166.7 36.0Q163.7 36.0 163.7 33.0zM200.9 3.0Q200.9 0.0 203.9 0.0L211.9 0.0Q214.9 0.0 214.9 3.0L214.9 25.8Q214.9 28.8 216.8 28.8L216.8 28.8Q218.8 28.8 218.8 25.8L218.8 3.0Q218.8 0.0 221.8 0.0L229.8 0.0Q232.8 0.0 232.8 3.0L232.8 33.0Q232.8 36.0 229.8 36.0L203.9 36.0Q200.9 36.0 200.9 33.0zM252.3 3.0Q252.3 0.0 255.3 0.0L262.7 0.0Q265.7 0.0 266.8 2.8L271.7 15.2Q272.7 18.0 272.7 15.0L272.7 3.0Q272.7 0.0 275.7 0.0L283.2 0.0Q286.2 0.0 286.2 3.0L286.2 33.0Q286.2 36.0 283.2 36.0L275.7 36.0Q272.7 36.0 271.7 33.2L266.8 20.8Q265.7 18.0 265.7 21.0L265.7 33.0Q265.7 36.0 262.7 36.0L255.3 36.0Q252.3 36.0 252.3 33.0zM290.2 3.0Q290.2 0.0 293.2 0.0L301.8 0.0Q304.8 0.0 304.8 3.0L304.8 33.0Q304.8 36.0 301.8 36.0L293.2 36.0Q290.2 36.0 290.2 33.0zM308.8 3.0Q308.8 0.0 311.8 0.0L337.8 0.0Q340.8 0.0 340.8 3.0L340.8 10.0Q340.8 13.0 337.8 13.0L330.4 13.0Q327.4 13.0 327.4 10.1L327.4 10.1Q327.4 7.2 325.1 7.2L325.1 7.2Q322.9 7.2 322.9 10.2L322.9 25.8Q322.9 28.8 325.1 28.8L325.1 28.8Q327.4 28.8 327.4 25.8L327.4 25.3Q327.4 22.3 326.4 22.3L326.4 22.3Q325.4 22.3 325.4 19.4L325.4 19.4Q325.4 16.6 328.4 16.6L337.8 16.6Q340.8 16.6 340.8 19.6L340.8 33.0Q340.8 36.0 337.8 36.0L311.8 36.0Q308.8 36.0 308.8 33.0zM344.8 3.0Q344.8 0.0 347.8 0.0L355.8 0.0Q358.8 0.0 358.8 3.0L358.8 11.4Q358.8 14.4 360.7 14.4L360.7 14.4Q362.6 14.4 362.6 11.4L362.6 3.0Q362.6 0.0 365.6 0.0L373.7 0.0Q376.7 0.0 376.7 3.0L376.7 33.0Q376.7 36.0 373.7 36.0L365.6 36.0Q362.6 36.0 362.6 33.0L362.6 24.6Q362.6 21.6 360.7 21.6L360.7 21.6Q358.8 21.6 358.8 24.6L358.8 33.0Q358.8 36.0 355.8 36.0L347.8 36.0Q344.8 36.0 344.8 33.0zM380.7 3.0Q380.7 0.0 383.7 0.0L407.1 0.0Q410.1 0.0 410.1 3.0L410.1 4.2Q410.1 7.2 407.1 7.2L405.4 7.2Q402.4 7.2 402.4 10.2L402.4 33.0Q402.4 36.0 399.4 36.0L391.4 36.0Q388.4 36.0 388.4 33.0L388.4 10.2Q388.4 7.2 385.4 7.2L383.7 7.2Q380.7 7.2 380.7 4.2zM414.1 3.0Q414.1 0.0 417.1 0.0L443.0 0.0Q446.0 0.0 446.0 3.0L446.0 9.2Q446.0 12.2 443.0 12.2L435.6 12.2Q432.6 12.2 432.6 9.7L432.6 9.7Q432.6 7.2 430.4 7.2L430.4 7.2Q428.1 7.2 428.1 10.2L428.1 11.4Q428.1 14.4 431.1 14.4L443.0 14.4Q446.0 14.4 446.0 17.4L446.0 33.0Q446.0 36.0 443.0 36.0L417.1 36.0Q414.1 36.0 414.1 33.0L414.1 26.8Q414.1 23.8 417.1 23.8L424.5 23.8Q427.5 23.8 427.5 26.3L427.5 26.3Q427.5 28.8 429.7 28.8L429.7 28.8Q432.0 28.8 432.0 25.8L432.0 24.6Q432.0 21.6 429.0 21.6L417.1 21.6Q414.1 21.6 414.1 18.6z"/></g>
+                            <g class="letters" transform="translate(304 500)"><path d="M14.2 7.0Q14.2 0.0 21.2 0.0L38.5 0.0Q45.5 0.0 45.5 7.0L45.5 127.0Q45.5 134.0 38.5 134.0L7.0 134.0Q0.0 134.0 0.0 127.0L0.0 84.7Q0.0 77.7 7.0 77.7L12.0 77.7Q19.0 77.7 19.0 84.7L19.0 100.2Q19.0 107.2 21.8 107.2L21.8 107.2Q24.7 107.2 24.7 100.2L24.7 33.8Q24.7 26.8 19.4 26.8L19.4 26.8Q14.2 26.8 14.2 19.8z"/><path d="M55.9 7.0Q56.2 0.0 63.2 0.0L85.2 0.0Q92.2 0.0 92.5 7.0L97.6 127.0Q97.9 134.0 90.9 134.0L86.0 134.0Q79.0 134.0 78.7 127.0L78.3 114.2Q78.0 107.2 74.2 107.2L74.2 107.2Q70.4 107.2 70.2 114.2L69.7 127.0Q69.5 134.0 62.5 134.0L57.5 134.0Q50.5 134.0 50.8 127.0zM71.8 29.8Q71.8 26.8 74.2 26.8L74.2 26.8Q76.6 26.8 76.6 29.8L77.5 77.4Q77.5 80.4 74.5 80.4L73.9 80.4Q70.9 80.4 71.0 77.4z"/><path d="M102.9 7.0Q102.9 0.0 109.9 0.0L143.3 0.0Q150.3 0.0 150.3 7.0L150.3 76.1Q150.3 83.1 143.3 83.1L131.3 83.1Q124.3 83.1 124.3 90.1L124.3 127.0Q124.3 134.0 117.3 134.0L109.9 134.0Q102.9 134.0 102.9 127.0zM124.3 29.8Q124.3 26.8 126.9 26.8L126.9 26.8Q129.5 26.8 129.5 29.8L129.5 54.6Q129.5 57.6 126.9 57.6L126.9 57.6Q124.3 57.6 124.3 54.6z"/><path d="M160.7 7.0Q161.0 0.0 168.0 0.0L190.1 0.0Q197.1 0.0 197.4 7.0L202.4 127.0Q202.7 134.0 195.7 134.0L190.8 134.0Q183.8 134.0 183.5 127.0L183.1 114.2Q182.8 107.2 179.0 107.2L179.0 107.2Q175.2 107.2 175.0 114.2L174.5 127.0Q174.3 134.0 167.3 134.0L162.3 134.0Q155.3 134.0 155.6 127.0zM176.6 29.8Q176.7 26.8 179.0 26.8L179.0 26.8Q181.4 26.8 181.5 29.8L182.3 77.4Q182.4 80.4 179.4 80.4L178.7 80.4Q175.7 80.4 175.8 77.4z"/><path d="M207.7 7.0Q207.7 0.0 214.7 0.0L220.7 0.0Q227.7 0.0 228.7 6.9L237.0 60.1Q238.1 67.0 238.1 60.0L238.1 7.0Q238.1 0.0 245.1 0.0L251.0 0.0Q258.0 0.0 258.0 7.0L258.0 127.0Q258.0 134.0 251.0 134.0L245.1 134.0Q238.1 134.0 237.0 127.1L228.7 73.9Q227.7 67.0 227.7 74.0L227.7 127.0Q227.7 134.0 220.7 134.0L214.7 134.0Q207.7 134.0 207.7 127.0z"/></g>
+                        </g>
+                        <pattern id="paper" width="84" height="112" patternUnits="userSpaceOnUse"><rect width="84" height="112" fill="#f3bd83"/><g fill="none" stroke="#fbdfba" stroke-width="2.600"><g id="mark"><circle cx="42" cy="28" r="25"/><circle cx="42" cy="28" r="20"/><path d="M42 43V16M42 34L30 22M42 34l12-12M42 42L27 32M42 42l15-10"/></g><use href="#mark" x="-42" y="56"/><use href="#mark" x="42" y="56"/><path d="M0 8h12M72 8h12M0 14h9M75 14h9M0 42h9M75 42h9M0 48h12M72 48h12"/></g></pattern>
+                        <g class="bit"><g class="ticket" lang="ja" transform="translate(116 500) scale(0.3017)">
+                            <path fill="url(#paper)" fill-rule="evenodd" d="M4 0h582a4 4 0 0 1 4 4v294a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4zM45 134a11 11 0 1 0 0 22a11 11 0 0 0 0-22z"/>
+                            <path class="box" d="M60 15h26v27H60zM108 60h80v150h-80z"/>
+                            <text x="62" y="37" style="font-size:22px" textLength="22" lengthAdjust="spacingAndGlyphs">東</text><text x="98" y="37" style="font-size:22px" textLength="92" lengthAdjust="spacingAndGlyphs" class="mono">SHIBUYA</text><text x="116" y="126" style="font-size:64px" textLength="64" lengthAdjust="spacingAndGlyphs">渋</text><text x="116" y="196" style="font-size:64px" textLength="64" lengthAdjust="spacingAndGlyphs">谷</text>
+                            <path d="M218 106l42 21-42 21z"/>
+                            <text x="243" y="80" style="font-size:31px" textLength="164" lengthAdjust="spacingAndGlyphs">東日本会社線</text><text x="290" y="168" style="font-size:96px" textLength="116" lengthAdjust="spacingAndGlyphs" class="num">140</text><text x="412" y="112" style="font-size:29px" textLength="30" lengthAdjust="spacingAndGlyphs">円</text><text x="412" y="141" style="font-size:29px" textLength="30" lengthAdjust="spacingAndGlyphs">区</text><text x="412" y="170" style="font-size:29px" textLength="30" lengthAdjust="spacingAndGlyphs">間</text><text x="287" y="205" style="font-size:30px" textLength="134" lengthAdjust="spacingAndGlyphs">小児70円</text><text x="74" y="262" style="font-size:27px" textLength="160" lengthAdjust="spacingAndGlyphs">発売当日限り有効</text><text x="256" y="262" style="font-size:27px" textLength="126" lengthAdjust="spacingAndGlyphs">下車前途無効</text>
+                            <g transform="translate(60 268) rotate(-90)"><text x="0" y="0" style="font-size:42px" textLength="86" lengthAdjust="spacingAndGlyphs" class="num">AMIS</text></g>
+                            <g transform="translate(566 268) rotate(-90)"><text x="0" y="0" style="font-size:50px" textLength="250" lengthAdjust="spacingAndGlyphs" class="num">1102 2008</text></g>
+                        </g></g>
+                        <g class="bit"><path fill="none" d="M116 599h178v35h-178z"/><path class="ink" fill-rule="evenodd" transform="translate(116 599)" d="M0.0 4.0Q0.0 0.0 4.0 0.0L36.8 0.0Q40.8 0.0 40.8 4.0L40.8 17.0Q40.8 21.0 36.8 21.0L21.9 21.0Q17.9 21.0 17.9 24.5L17.9 24.5Q17.9 28.0 21.9 28.0L36.8 28.0Q40.8 28.0 40.8 31.5L40.8 31.5Q40.8 35.0 36.8 35.0L4.0 35.0Q0.0 35.0 0.0 31.0L0.0 18.0Q0.0 14.0 4.0 14.0L18.8 14.0Q22.8 14.0 22.8 10.5L22.8 10.5Q22.8 7.0 20.0 7.0L20.0 7.0Q17.1 7.0 17.1 9.4L17.1 9.4Q17.1 11.9 13.1 11.9L4.0 11.9Q0.0 11.9 0.0 7.9zM45.8 4.0Q45.8 0.0 49.8 0.0L82.5 0.0Q86.5 0.0 86.5 4.0L86.5 31.0Q86.5 35.0 82.5 35.0L49.8 35.0Q45.8 35.0 45.8 31.0zM63.7 9.0Q63.7 7.0 65.7 7.0L66.6 7.0Q68.6 7.0 68.6 9.0L68.6 26.0Q68.6 28.0 66.6 28.0L65.7 28.0Q63.7 28.0 63.7 26.0zM91.5 4.0Q91.5 0.0 95.5 0.0L128.2 0.0Q132.2 0.0 132.2 4.0L132.2 17.0Q132.2 21.0 128.2 21.0L113.4 21.0Q109.4 21.0 109.4 24.5L109.4 24.5Q109.4 28.0 113.4 28.0L128.2 28.0Q132.2 28.0 132.2 31.5L132.2 31.5Q132.2 35.0 128.2 35.0L95.5 35.0Q91.5 35.0 91.5 31.0L91.5 18.0Q91.5 14.0 95.5 14.0L110.3 14.0Q114.3 14.0 114.3 10.5L114.3 10.5Q114.3 7.0 111.5 7.0L111.5 7.0Q108.6 7.0 108.6 9.4L108.6 9.4Q108.6 11.9 104.6 11.9L95.5 11.9Q91.5 11.9 91.5 7.9zM137.2 4.0Q137.2 0.0 141.2 0.0L174.0 0.0Q178.0 0.0 178.0 4.0L178.0 7.9Q178.0 11.9 174.0 11.9L164.9 11.9Q160.9 11.9 160.9 9.4L160.9 9.4Q160.9 7.0 158.0 7.0L158.0 7.0Q155.2 7.0 155.2 10.5L155.2 10.5Q155.2 14.0 159.2 14.0L174.0 14.0Q178.0 14.0 178.0 18.0L178.0 31.0Q178.0 35.0 174.0 35.0L141.2 35.0Q137.2 35.0 137.2 31.0zM155.2 23.0Q155.2 21.0 157.2 21.0L158.1 21.0Q160.1 21.0 160.1 23.0L160.1 26.0Q160.1 28.0 158.1 28.0L157.2 28.0Q155.2 28.0 155.2 26.0z"/></g>
+                    </svg>
+                    <img class="frame night" src="img/posters/night.jpg" width="640" height="430" alt="A night car meet under the ring road at Daikoku" loading="lazy">
+                    <img class="cutout skyline" src="img/posters/skyline.webp" width="440" height="390" alt="" loading="lazy">
+                    <p class="column" lang="ja" aria-hidden="true">夏の仕事の<br>あと、日本へ。</p>
+                    <p class="label" lang="ja">大黒ふ頭</p>
+                    <img class="frame gate" src="img/posters/gate.jpg" width="800" height="577" alt="A red torii gate standing in the water" loading="lazy">
+                    <p class="about-text"><span style="--s: 19.1">After a summer of work,</span> <span style="--s: 32.2">a trip to Japan</span> <span style="--s: 34.4">and a night at</span> <span style="--s: 58.1">Daikoku.</span></p>
+                    <span class="art art-cherry" data-sticker="cherry-branch" aria-hidden="true"><i class="hit"></i></span><span class="art art-train" data-sticker="train" aria-hidden="true"><i class="hit"></i></span>
+                </section>
+                <section class="theme celica">
+                    <h4>My Toyota Celica</h4>
+                    <svg class="word" viewBox="0 0 556 385" aria-hidden="true"><g fill-rule="evenodd"><path d="M0.0 9.0Q0.0 0.0 9.0 0.0L74.7 0.0Q83.7 0.0 83.7 9.0L83.7 29.0Q83.7 38.0 74.7 38.0L70.8 38.0Q61.8 38.0 61.8 47.0L61.8 181.0Q61.8 190.0 52.8 190.0L30.8 190.0Q21.8 190.0 21.8 181.0L21.8 47.0Q21.8 38.0 12.8 38.0L9.0 38.0Q0.0 38.0 0.0 29.0z"/><path d="M88.7 9.0Q88.7 0.0 97.7 0.0L170.6 0.0Q179.6 0.0 179.6 9.0L179.6 181.0Q179.6 190.0 170.6 190.0L97.7 190.0Q88.7 190.0 88.7 181.0zM128.7 42.0Q128.7 38.0 132.7 38.0L135.6 38.0Q139.6 38.0 139.6 42.0L139.6 148.0Q139.6 152.0 135.6 152.0L132.7 152.0Q128.7 152.0 128.7 148.0z"/><path d="M186.5 8.8Q184.6 0.0 193.6 0.0L213.8 0.0Q222.8 0.0 223.8 8.9L229.0 51.9Q230.0 60.8 231.1 51.9L236.2 8.9Q237.3 0.0 246.3 0.0L266.5 0.0Q275.5 0.0 273.6 8.8L252.8 105.2Q251.0 114.0 251.0 123.0L251.0 181.0Q251.0 190.0 242.0 190.0L218.1 190.0Q209.1 190.0 209.1 181.0L209.1 123.0Q209.1 114.0 207.2 105.2z"/><path d="M280.5 9.0Q280.5 0.0 289.5 0.0L362.4 0.0Q371.4 0.0 371.4 9.0L371.4 181.0Q371.4 190.0 362.4 190.0L289.5 190.0Q280.5 190.0 280.5 181.0zM320.5 42.0Q320.5 38.0 324.5 38.0L327.4 38.0Q331.4 38.0 331.4 42.0L331.4 148.0Q331.4 152.0 327.4 152.0L324.5 152.0Q320.5 152.0 320.5 148.0z"/><path d="M376.4 9.0Q376.4 0.0 385.4 0.0L451.1 0.0Q460.1 0.0 460.1 9.0L460.1 29.0Q460.1 38.0 451.1 38.0L447.3 38.0Q438.3 38.0 438.3 47.0L438.3 181.0Q438.3 190.0 429.3 190.0L407.2 190.0Q398.2 190.0 398.2 181.0L398.2 47.0Q398.2 38.0 389.2 38.0L385.4 38.0Q376.4 38.0 376.4 29.0z"/><path d="M475.5 9.0Q476.0 0.0 485.0 0.0L536.1 0.0Q545.1 0.0 545.6 9.0L555.5 181.0Q556.0 190.0 547.0 190.0L528.6 190.0Q519.6 190.0 519.2 181.0L518.2 161.0Q517.8 152.0 510.5 152.0L510.5 152.0Q503.3 152.0 502.8 161.0L501.9 181.0Q501.4 190.0 492.4 190.0L474.1 190.0Q465.1 190.0 465.6 181.0zM505.9 42.0Q506.0 38.0 510.0 38.0L511.1 38.0Q515.1 38.0 515.2 42.0L516.8 110.0Q516.9 114.0 512.9 114.0L508.2 114.0Q504.2 114.0 504.3 110.0z"/><path d="M0.0 204.0Q0.0 195.0 9.0 195.0L92.0 195.0Q101.0 195.0 101.0 204.0L101.0 258.2Q101.0 267.2 92.0 267.2L67.6 267.2Q58.6 267.2 58.6 258.2L58.6 242.0Q58.6 233.0 51.5 233.0L51.5 233.0Q44.4 233.0 44.4 242.0L44.4 338.0Q44.4 347.0 51.5 347.0L51.5 347.0Q58.6 347.0 58.6 338.0L58.6 321.8Q58.6 312.8 67.6 312.8L92.0 312.8Q101.0 312.8 101.0 321.8L101.0 376.0Q101.0 385.0 92.0 385.0L9.0 385.0Q0.0 385.0 0.0 376.0z"/><path d="M106.0 204.0Q106.0 195.0 115.0 195.0L189.8 195.0Q198.8 195.0 198.8 204.0L198.8 224.0Q198.8 233.0 189.8 233.0L159.4 233.0Q150.4 233.0 150.4 242.0L150.4 262.0Q150.4 271.0 159.4 271.0L183.8 271.0Q192.8 271.0 192.8 280.0L192.8 300.0Q192.8 309.0 183.8 309.0L159.4 309.0Q150.4 309.0 150.4 318.0L150.4 338.0Q150.4 347.0 159.4 347.0L189.8 347.0Q198.8 347.0 198.8 356.0L198.8 376.0Q198.8 385.0 189.8 385.0L115.0 385.0Q106.0 385.0 106.0 376.0z"/><path d="M203.8 204.0Q203.8 195.0 212.8 195.0L241.3 195.0Q250.3 195.0 250.3 204.0L250.3 338.0Q250.3 347.0 259.3 347.0L283.7 347.0Q292.7 347.0 292.7 356.0L292.7 376.0Q292.7 385.0 283.7 385.0L212.8 385.0Q203.8 385.0 203.8 376.0z"/><path d="M297.7 204.0Q297.7 195.0 306.7 195.0L335.1 195.0Q344.1 195.0 344.1 204.0L344.1 376.0Q344.1 385.0 335.1 385.0L306.7 385.0Q297.7 385.0 297.7 376.0z"/><path d="M349.1 204.0Q349.1 195.0 358.1 195.0L441.0 195.0Q450.0 195.0 450.0 204.0L450.0 258.2Q450.0 267.2 441.0 267.2L416.7 267.2Q407.7 267.2 407.7 258.2L407.7 242.0Q407.7 233.0 400.6 233.0L400.6 233.0Q393.5 233.0 393.5 242.0L393.5 338.0Q393.5 347.0 400.6 347.0L400.6 347.0Q407.7 347.0 407.7 338.0L407.7 321.8Q407.7 312.8 416.7 312.8L441.0 312.8Q450.0 312.8 450.0 321.8L450.0 376.0Q450.0 385.0 441.0 385.0L358.1 385.0Q349.1 385.0 349.1 376.0z"/><path d="M466.6 204.0Q467.2 195.0 476.2 195.0L534.9 195.0Q543.9 195.0 544.5 204.0L555.4 376.0Q556.0 385.0 547.0 385.0L524.6 385.0Q515.6 385.0 515.1 376.0L514.1 356.0Q513.6 347.0 505.5 347.0L505.5 347.0Q497.4 347.0 497.0 356.0L495.9 376.0Q495.4 385.0 486.4 385.0L464.0 385.0Q455.0 385.0 455.6 376.0zM500.4 237.0Q500.5 233.0 504.5 233.0L506.6 233.0Q510.6 233.0 510.7 237.0L512.5 305.0Q512.6 309.0 508.6 309.0L502.5 309.0Q498.5 309.0 498.6 305.0z"/></g></svg>
+                    <p class="script">Project car</p>
+                    <img class="cutout" src="img/posters/celica.webp" width="1060" height="480" alt="My black Toyota Celica with its pop-up headlights on" loading="lazy">
+                    <p class="label"><span lang="ja">トヨタ セリカ</span></p>
+                    <img class="print" src="img/posters/celica1.jpg" width="520" height="732" alt="The front of the Celica" loading="lazy">
+                    <img class="print" src="img/posters/celica2.jpg" width="720" height="326" alt="The bonnet of the Celica against the evening sun" loading="lazy">
+                    <dl class="specs"><div><dt>Chassis</dt><dd>T180</dd></div><div><dt>Built</dt><dd>1989–93</dd></div><div><dt>Lights</dt><dd>Pop-up</dd></div><div><dt>Colour</dt><dd>Black</dd></div></dl>
+                    <span class="art art-car" data-sticker="celica" aria-hidden="true"><i class="hit"></i></span>
+                </section>
+                <section class="theme spain">
+                    <h4>Spain</h4>
+                    <svg class="layout" viewBox="0 0 600 900" aria-hidden="true">
+                        <filter id="rough" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -14 0 0 9.8" result="holes"/><feComposite in="d" in2="holes" operator="in"/></filter>
+                        <g fill-rule="evenodd">
+                            <g class="letters ink rough" transform="translate(22 23)"><path d="M0.0 6.0Q0.0 0.0 6.0 0.0L111.7 0.0Q117.7 0.0 117.7 6.0L117.7 45.0Q117.7 51.0 111.7 51.0L74.3 51.0Q68.3 51.0 68.3 45.0L68.3 36.0Q68.3 30.0 62.3 30.0L57.8 30.0Q51.8 30.0 51.8 36.0L51.8 54.0Q51.8 60.0 57.8 60.0L111.7 60.0Q117.7 60.0 117.7 66.0L117.7 144.0Q117.7 150.0 111.7 150.0L6.0 150.0Q0.0 150.0 0.0 144.0L0.0 105.0Q0.0 99.0 6.0 99.0L43.4 99.0Q49.4 99.0 49.4 105.0L49.4 114.0Q49.4 120.0 55.4 120.0L59.9 120.0Q65.9 120.0 65.9 114.0L65.9 96.0Q65.9 90.0 59.9 90.0L6.0 90.0Q0.0 90.0 0.0 84.0z"/><path d="M123.7 6.0Q123.7 0.0 129.7 0.0L235.4 0.0Q241.4 0.0 241.4 6.0L241.4 87.0Q241.4 93.0 235.4 93.0L182.7 93.0Q176.7 93.0 176.7 99.0L176.7 144.0Q176.7 150.0 170.7 150.0L129.7 150.0Q123.7 150.0 123.7 144.0zM176.7 33.0Q176.7 30.0 179.7 30.0L186.6 30.0Q189.6 30.0 189.6 33.0L189.6 61.5Q189.6 64.5 186.6 64.5L179.7 64.5Q176.7 64.5 176.7 61.5z"/><path d="M261.0 6.0Q261.5 0.0 267.5 0.0L345.0 0.0Q351.0 0.0 351.5 6.0L364.5 144.0Q365.1 150.0 359.1 150.0L324.0 150.0Q318.0 150.0 317.5 144.0L316.1 126.0Q315.7 120.0 309.7 120.0L302.8 120.0Q296.8 120.0 296.4 126.0L294.9 144.0Q294.5 150.0 288.5 150.0L253.4 150.0Q247.4 150.0 248.0 144.0zM300.2 33.0Q300.4 30.0 303.4 30.0L309.1 30.0Q312.1 30.0 312.3 33.0L314.4 87.0Q314.5 90.0 311.5 90.0L301.0 90.0Q298.0 90.0 298.1 87.0z"/><path d="M371.1 6.0Q371.1 0.0 377.1 0.0L419.2 0.0Q425.2 0.0 425.2 6.0L425.2 144.0Q425.2 150.0 419.2 150.0L377.1 150.0Q371.1 150.0 371.1 144.0z"/><path d="M431.2 6.0Q431.2 0.0 437.2 0.0L474.7 0.0Q480.7 0.0 482.6 5.7L504.6 69.3Q506.6 75.0 506.6 69.0L506.6 6.0Q506.6 0.0 512.6 0.0L550.0 0.0Q556.0 0.0 556.0 6.0L556.0 144.0Q556.0 150.0 550.0 150.0L512.6 150.0Q506.6 150.0 504.6 144.3L482.6 80.7Q480.7 75.0 480.7 81.0L480.7 144.0Q480.7 150.0 474.7 150.0L437.2 150.0Q431.2 150.0 431.2 144.0z"/></g>
+                            <g class="bit"><path transform="translate(22 184)" d="M0.0 4.0Q0.0 0.0 4.0 0.0L21.3 0.0Q25.3 0.0 25.3 4.0L25.3 12.2Q25.3 16.2 24.4 17.1L24.4 17.1Q23.5 18.0 24.4 18.9L24.4 18.9Q25.3 19.8 25.3 23.8L25.3 32.0Q25.3 36.0 21.3 36.0L4.0 36.0Q0.0 36.0 0.0 32.0zM11.4 8.5Q11.4 6.5 12.8 6.5L12.8 6.5Q14.2 6.5 14.2 8.5L14.2 12.4Q14.2 14.4 12.8 14.4L12.8 14.4Q11.4 14.4 11.4 12.4zM11.4 23.6Q11.4 21.6 12.8 21.6L12.8 21.6Q14.2 21.6 14.2 23.6L14.2 27.5Q14.2 29.5 12.8 29.5L12.8 29.5Q11.4 29.5 11.4 27.5zM32.0 4.0Q32.3 0.0 36.3 0.0L47.5 0.0Q51.5 0.0 51.9 4.0L54.2 32.0Q54.6 36.0 50.6 36.0L48.5 36.0Q44.5 36.0 44.2 32.4L44.2 32.4Q43.9 28.8 41.9 28.8L41.9 28.8Q39.9 28.8 39.6 32.4L39.6 32.4Q39.4 36.0 35.4 36.0L33.3 36.0Q29.3 36.0 29.6 32.0zM40.6 9.2Q40.7 7.2 41.9 7.2L41.9 7.2Q43.2 7.2 43.3 9.2L43.6 19.6Q43.7 21.6 41.9 21.6L41.9 21.6Q40.2 21.6 40.2 19.6zM58.6 4.0Q58.6 0.0 62.6 0.0L79.8 0.0Q83.8 0.0 83.8 4.0L83.8 14.0Q83.8 18.0 82.7 19.1L82.7 19.1Q81.6 20.2 82.7 21.2L82.7 21.2Q83.8 22.3 83.8 26.3L83.8 32.0Q83.8 36.0 79.8 36.0L76.7 36.0Q72.7 36.0 72.7 32.0L72.7 27.4Q72.7 23.4 71.3 23.4L71.3 23.4Q69.9 23.4 69.9 27.4L69.9 32.0Q69.9 36.0 65.9 36.0L62.6 36.0Q58.6 36.0 58.6 32.0zM69.9 9.2Q69.9 7.2 71.3 7.2L71.3 7.2Q72.7 7.2 72.7 9.2L72.7 14.6Q72.7 16.6 71.3 16.6L71.3 16.6Q69.9 16.6 69.9 14.6zM87.8 4.0Q87.8 0.0 91.8 0.0L109.1 0.0Q113.1 0.0 113.1 4.0L113.1 9.7Q113.1 13.7 109.1 13.7L106.5 13.7Q102.5 13.7 102.5 10.4L102.5 10.4Q102.5 7.2 100.7 7.2L100.7 7.2Q99.0 7.2 99.0 11.2L99.0 24.8Q99.0 28.8 100.7 28.8L100.7 28.8Q102.5 28.8 102.5 25.6L102.5 25.6Q102.5 22.3 106.5 22.3L109.1 22.3Q113.1 22.3 113.1 26.3L113.1 32.0Q113.1 36.0 109.1 36.0L91.8 36.0Q87.8 36.0 87.8 32.0zM117.1 4.0Q117.1 0.0 121.1 0.0L136.4 0.0Q140.4 0.0 140.4 3.6L140.4 3.6Q140.4 7.2 136.4 7.2L132.3 7.2Q128.3 7.2 128.3 10.8L128.3 10.8Q128.3 14.4 132.3 14.4L134.9 14.4Q138.9 14.4 138.9 18.0L138.9 18.0Q138.9 21.6 134.9 21.6L132.3 21.6Q128.3 21.6 128.3 25.2L128.3 25.2Q128.3 28.8 132.3 28.8L136.4 28.8Q140.4 28.8 140.4 32.4L140.4 32.4Q140.4 36.0 136.4 36.0L121.1 36.0Q117.1 36.0 117.1 32.0zM144.4 4.0Q144.4 0.0 148.4 0.0L152.0 0.0Q156.0 0.0 156.0 4.0L156.0 24.8Q156.0 28.8 160.0 28.8L162.6 28.8Q166.6 28.8 166.6 32.4L166.6 32.4Q166.6 36.0 162.6 36.0L148.4 36.0Q144.4 36.0 144.4 32.0zM170.6 4.0Q170.6 0.0 174.6 0.0L191.9 0.0Q195.9 0.0 195.9 4.0L195.9 32.0Q195.9 36.0 191.9 36.0L174.6 36.0Q170.6 36.0 170.6 32.0zM181.8 9.2Q181.8 7.2 183.3 7.2L183.3 7.2Q184.8 7.2 184.8 9.2L184.8 26.8Q184.8 28.8 183.3 28.8L183.3 28.8Q181.8 28.8 181.8 26.8zM199.9 4.0Q199.9 0.0 203.9 0.0L206.5 0.0Q210.5 0.0 211.7 3.8L214.9 14.2Q216.1 18.0 216.1 14.0L216.1 4.0Q216.1 0.0 220.1 0.0L222.7 0.0Q226.7 0.0 226.7 4.0L226.7 32.0Q226.7 36.0 222.7 36.0L220.1 36.0Q216.1 36.0 214.9 32.2L211.7 21.8Q210.5 18.0 210.5 22.0L210.5 32.0Q210.5 36.0 206.5 36.0L203.9 36.0Q199.9 36.0 199.9 32.0zM233.4 4.0Q233.8 0.0 237.8 0.0L249.0 0.0Q253.0 0.0 253.3 4.0L255.7 32.0Q256.0 36.0 252.0 36.0L249.9 36.0Q245.9 36.0 245.6 32.4L245.6 32.4Q245.4 28.8 243.4 28.8L243.4 28.8Q241.3 28.8 241.1 32.4L241.1 32.4Q240.8 36.0 236.8 36.0L234.7 36.0Q230.7 36.0 231.1 32.0zM242.0 9.2Q242.1 7.2 243.4 7.2L243.4 7.2Q244.6 7.2 244.7 9.2L245.1 19.6Q245.1 21.6 243.4 21.6L243.4 21.6Q241.6 21.6 241.7 19.6z"/></g>
+                            <g class="trail"><rect x="402" y="290" width="184" height="384"/><path style="--n:0" transform="translate(420.0 297.0)" d="M0.0 4.0Q0.0 0.0 4.0 0.0L22.0 0.0Q26.0 0.0 26.0 4.0L26.0 11.8Q26.0 15.8 25.1 16.6L25.1 16.6Q24.2 17.5 25.1 18.4L25.1 18.4Q26.0 19.2 26.0 23.2L26.0 31.0Q26.0 35.0 22.0 35.0L4.0 35.0Q0.0 35.0 0.0 31.0zM11.7 8.3Q11.7 6.3 13.1 6.3L13.1 6.3Q14.6 6.3 14.6 8.3L14.6 12.0Q14.6 14.0 13.1 14.0L13.1 14.0Q11.7 14.0 11.7 12.0zM11.7 23.0Q11.7 21.0 13.1 21.0L13.1 21.0Q14.6 21.0 14.6 23.0L14.6 26.7Q14.6 28.7 13.1 28.7L13.1 28.7Q11.7 28.7 11.7 26.7zM32.8 4.0Q33.1 0.0 37.1 0.0L48.9 0.0Q52.9 0.0 53.2 4.0L55.6 31.0Q56.0 35.0 52.0 35.0L49.6 35.0Q45.6 35.0 45.3 31.5L45.3 31.5Q45.1 28.0 43.0 28.0L43.0 28.0Q40.9 28.0 40.7 31.5L40.7 31.5Q40.4 35.0 36.4 35.0L34.0 35.0Q30.0 35.0 30.4 31.0zM41.6 9.0Q41.7 7.0 43.0 7.0L43.0 7.0Q44.3 7.0 44.4 9.0L44.7 19.0Q44.8 21.0 43.0 21.0L43.0 21.0Q41.2 21.0 41.3 19.0zM60.0 4.0Q60.0 0.0 64.0 0.0L82.0 0.0Q86.0 0.0 86.0 4.0L86.0 13.5Q86.0 17.5 84.8 18.6L84.8 18.6Q83.7 19.6 84.8 20.6L84.8 20.6Q86.0 21.7 86.0 25.7L86.0 31.0Q86.0 35.0 82.0 35.0L78.6 35.0Q74.6 35.0 74.6 31.0L74.6 26.8Q74.6 22.8 73.1 22.8L73.1 22.8Q71.7 22.8 71.7 26.8L71.7 31.0Q71.7 35.0 67.7 35.0L64.0 35.0Q60.0 35.0 60.0 31.0zM71.7 9.0Q71.7 7.0 73.1 7.0L73.1 7.0Q74.6 7.0 74.6 9.0L74.6 14.1Q74.6 16.1 73.1 16.1L73.1 16.1Q71.7 16.1 71.7 14.1zM90.0 4.0Q90.0 0.0 94.0 0.0L112.0 0.0Q116.0 0.0 116.0 4.0L116.0 9.3Q116.0 13.3 112.0 13.3L109.1 13.3Q105.1 13.3 105.1 10.2L105.1 10.2Q105.1 7.0 103.3 7.0L103.3 7.0Q101.4 7.0 101.4 11.0L101.4 24.0Q101.4 28.0 103.3 28.0L103.3 28.0Q105.1 28.0 105.1 24.9L105.1 24.9Q105.1 21.7 109.1 21.7L112.0 21.7Q116.0 21.7 116.0 25.7L116.0 31.0Q116.0 35.0 112.0 35.0L111.2 35.0Q107.2 35.0 107.2 38.8L107.2 38.8Q107.2 42.7 103.2 42.7L102.8 42.7Q98.8 42.7 98.8 41.0L98.8 41.0Q98.8 39.2 100.4 39.2L100.4 39.2Q102.0 39.2 102.0 37.1L102.0 37.1Q102.0 35.0 98.0 35.0L94.0 35.0Q90.0 35.0 90.0 31.0zM122.8 4.0Q123.1 0.0 127.1 0.0L138.9 0.0Q142.9 0.0 143.2 4.0L145.6 31.0Q146.0 35.0 142.0 35.0L139.6 35.0Q135.6 35.0 135.3 31.5L135.3 31.5Q135.1 28.0 133.0 28.0L133.0 28.0Q130.9 28.0 130.7 31.5L130.7 31.5Q130.4 35.0 126.4 35.0L124.0 35.0Q120.0 35.0 120.4 31.0zM131.6 9.0Q131.7 7.0 133.0 7.0L133.0 7.0Q134.3 7.0 134.4 9.0L134.7 19.0Q134.8 21.0 133.0 21.0L133.0 21.0Q131.2 21.0 131.3 19.0z"/><path style="--n:1" transform="translate(430.2 330.4)" d="M0.0 4.0Q0.0 0.0 4.0 0.0L22.0 0.0Q26.0 0.0 26.0 4.0L26.0 11.8Q26.0 15.8 25.1 16.6L25.1 16.6Q24.2 17.5 25.1 18.4L25.1 18.4Q26.0 19.2 26.0 23.2L26.0 31.0Q26.0 35.0 22.0 35.0L4.0 35.0Q0.0 35.0 0.0 31.0zM11.7 8.3Q11.7 6.3 13.1 6.3L13.1 6.3Q14.6 6.3 14.6 8.3L14.6 12.0Q14.6 14.0 13.1 14.0L13.1 14.0Q11.7 14.0 11.7 12.0zM11.7 23.0Q11.7 21.0 13.1 21.0L13.1 21.0Q14.6 21.0 14.6 23.0L14.6 26.7Q14.6 28.7 13.1 28.7L13.1 28.7Q11.7 28.7 11.7 26.7zM32.8 4.0Q33.1 0.0 37.1 0.0L48.9 0.0Q52.9 0.0 53.2 4.0L55.6 31.0Q56.0 35.0 52.0 35.0L49.6 35.0Q45.6 35.0 45.3 31.5L45.3 31.5Q45.1 28.0 43.0 28.0L43.0 28.0Q40.9 28.0 40.7 31.5L40.7 31.5Q40.4 35.0 36.4 35.0L34.0 35.0Q30.0 35.0 30.4 31.0zM41.6 9.0Q41.7 7.0 43.0 7.0L43.0 7.0Q44.3 7.0 44.4 9.0L44.7 19.0Q44.8 21.0 43.0 21.0L43.0 21.0Q41.2 21.0 41.3 19.0zM60.0 4.0Q60.0 0.0 64.0 0.0L82.0 0.0Q86.0 0.0 86.0 4.0L86.0 13.5Q86.0 17.5 84.8 18.6L84.8 18.6Q83.7 19.6 84.8 20.6L84.8 20.6Q86.0 21.7 86.0 25.7L86.0 31.0Q86.0 35.0 82.0 35.0L78.6 35.0Q74.6 35.0 74.6 31.0L74.6 26.8Q74.6 22.8 73.1 22.8L73.1 22.8Q71.7 22.8 71.7 26.8L71.7 31.0Q71.7 35.0 67.7 35.0L64.0 35.0Q60.0 35.0 60.0 31.0zM71.7 9.0Q71.7 7.0 73.1 7.0L73.1 7.0Q74.6 7.0 74.6 9.0L74.6 14.1Q74.6 16.1 73.1 16.1L73.1 16.1Q71.7 16.1 71.7 14.1zM90.0 4.0Q90.0 0.0 94.0 0.0L112.0 0.0Q116.0 0.0 116.0 4.0L116.0 9.3Q116.0 13.3 112.0 13.3L109.1 13.3Q105.1 13.3 105.1 10.2L105.1 10.2Q105.1 7.0 103.3 7.0L103.3 7.0Q101.4 7.0 101.4 11.0L101.4 24.0Q101.4 28.0 103.3 28.0L103.3 28.0Q105.1 28.0 105.1 24.9L105.1 24.9Q105.1 21.7 109.1 21.7L112.0 21.7Q116.0 21.7 116.0 25.7L116.0 31.0Q116.0 35.0 112.0 35.0L111.2 35.0Q107.2 35.0 107.2 38.8L107.2 38.8Q107.2 42.7 103.2 42.7L102.8 42.7Q98.8 42.7 98.8 41.0L98.8 41.0Q98.8 39.2 100.4 39.2L100.4 39.2Q102.0 39.2 102.0 37.1L102.0 37.1Q102.0 35.0 98.0 35.0L94.0 35.0Q90.0 35.0 90.0 31.0zM122.8 4.0Q123.1 0.0 127.1 0.0L138.9 0.0Q142.9 0.0 143.2 4.0L145.6 31.0Q146.0 35.0 142.0 35.0L139.6 35.0Q135.6 35.0 135.3 31.5L135.3 31.5Q135.1 28.0 133.0 28.0L133.0 28.0Q130.9 28.0 130.7 31.5L130.7 31.5Q130.4 35.0 126.4 35.0L124.0 35.0Q120.0 35.0 120.4 31.0zM131.6 9.0Q131.7 7.0 133.0 7.0L133.0 7.0Q134.3 7.0 134.4 9.0L134.7 19.0Q134.8 21.0 133.0 21.0L133.0 21.0Q131.2 21.0 131.3 19.0z"/><path style="--n:2" transform="translate(435.0 363.8)" d="M0.0 4.0Q0.0 0.0 4.0 0.0L22.0 0.0Q26.0 0.0 26.0 4.0L26.0 11.8Q26.0 15.8 25.1 16.6L25.1 16.6Q24.2 17.5 25.1 18.4L25.1 18.4Q26.0 19.2 26.0 23.2L26.0 31.0Q26.0 35.0 22.0 35.0L4.0 35.0Q0.0 35.0 0.0 31.0zM11.7 8.3Q11.7 6.3 13.1 6.3L13.1 6.3Q14.6 6.3 14.6 8.3L14.6 12.0Q14.6 14.0 13.1 14.0L13.1 14.0Q11.7 14.0 11.7 12.0zM11.7 23.0Q11.7 21.0 13.1 21.0L13.1 21.0Q14.6 21.0 14.6 23.0L14.6 26.7Q14.6 28.7 13.1 28.7L13.1 28.7Q11.7 28.7 11.7 26.7zM32.8 4.0Q33.1 0.0 37.1 0.0L48.9 0.0Q52.9 0.0 53.2 4.0L55.6 31.0Q56.0 35.0 52.0 35.0L49.6 35.0Q45.6 35.0 45.3 31.5L45.3 31.5Q45.1 28.0 43.0 28.0L43.0 28.0Q40.9 28.0 40.7 31.5L40.7 31.5Q40.4 35.0 36.4 35.0L34.0 35.0Q30.0 35.0 30.4 31.0zM41.6 9.0Q41.7 7.0 43.0 7.0L43.0 7.0Q44.3 7.0 44.4 9.0L44.7 19.0Q44.8 21.0 43.0 21.0L43.0 21.0Q41.2 21.0 41.3 19.0zM60.0 4.0Q60.0 0.0 64.0 0.0L82.0 0.0Q86.0 0.0 86.0 4.0L86.0 13.5Q86.0 17.5 84.8 18.6L84.8 18.6Q83.7 19.6 84.8 20.6L84.8 20.6Q86.0 21.7 86.0 25.7L86.0 31.0Q86.0 35.0 82.0 35.0L78.6 35.0Q74.6 35.0 74.6 31.0L74.6 26.8Q74.6 22.8 73.1 22.8L73.1 22.8Q71.7 22.8 71.7 26.8L71.7 31.0Q71.7 35.0 67.7 35.0L64.0 35.0Q60.0 35.0 60.0 31.0zM71.7 9.0Q71.7 7.0 73.1 7.0L73.1 7.0Q74.6 7.0 74.6 9.0L74.6 14.1Q74.6 16.1 73.1 16.1L73.1 16.1Q71.7 16.1 71.7 14.1zM90.0 4.0Q90.0 0.0 94.0 0.0L112.0 0.0Q116.0 0.0 116.0 4.0L116.0 9.3Q116.0 13.3 112.0 13.3L109.1 13.3Q105.1 13.3 105.1 10.2L105.1 10.2Q105.1 7.0 103.3 7.0L103.3 7.0Q101.4 7.0 101.4 11.0L101.4 24.0Q101.4 28.0 103.3 28.0L103.3 28.0Q105.1 28.0 105.1 24.9L105.1 24.9Q105.1 21.7 109.1 21.7L112.0 21.7Q116.0 21.7 116.0 25.7L116.0 31.0Q116.0 35.0 112.0 35.0L111.2 35.0Q107.2 35.0 107.2 38.8L107.2 38.8Q107.2 42.7 103.2 42.7L102.8 42.7Q98.8 42.7 98.8 41.0L98.8 41.0Q98.8 39.2 100.4 39.2L100.4 39.2Q102.0 39.2 102.0 37.1L102.0 37.1Q102.0 35.0 98.0 35.0L94.0 35.0Q90.0 35.0 90.0 31.0zM122.8 4.0Q123.1 0.0 127.1 0.0L138.9 0.0Q142.9 0.0 143.2 4.0L145.6 31.0Q146.0 35.0 142.0 35.0L139.6 35.0Q135.6 35.0 135.3 31.5L135.3 31.5Q135.1 28.0 133.0 28.0L133.0 28.0Q130.9 28.0 130.7 31.5L130.7 31.5Q130.4 35.0 126.4 35.0L124.0 35.0Q120.0 35.0 120.4 31.0zM131.6 9.0Q131.7 7.0 133.0 7.0L133.0 7.0Q134.3 7.0 134.4 9.0L134.7 19.0Q134.8 21.0 133.0 21.0L133.0 21.0Q131.2 21.0 131.3 19.0z"/><path style="--n:3" transform="translate(431.7 397.2)" d="M0.0 4.0Q0.0 0.0 4.0 0.0L22.0 0.0Q26.0 0.0 26.0 4.0L26.0 11.8Q26.0 15.8 25.1 16.6L25.1 16.6Q24.2 17.5 25.1 18.4L25.1 18.4Q26.0 19.2 26.0 23.2L26.0 31.0Q26.0 35.0 22.0 35.0L4.0 35.0Q0.0 35.0 0.0 31.0zM11.7 8.3Q11.7 6.3 13.1 6.3L13.1 6.3Q14.6 6.3 14.6 8.3L14.6 12.0Q14.6 14.0 13.1 14.0L13.1 14.0Q11.7 14.0 11.7 12.0zM11.7 23.0Q11.7 21.0 13.1 21.0L13.1 21.0Q14.6 21.0 14.6 23.0L14.6 26.7Q14.6 28.7 13.1 28.7L13.1 28.7Q11.7 28.7 11.7 26.7zM32.8 4.0Q33.1 0.0 37.1 0.0L48.9 0.0Q52.9 0.0 53.2 4.0L55.6 31.0Q56.0 35.0 52.0 35.0L49.6 35.0Q45.6 35.0 45.3 31.5L45.3 31.5Q45.1 28.0 43.0 28.0L43.0 28.0Q40.9 28.0 40.7 31.5L40.7 31.5Q40.4 35.0 36.4 35.0L34.0 35.0Q30.0 35.0 30.4 31.0zM41.6 9.0Q41.7 7.0 43.0 7.0L43.0 7.0Q44.3 7.0 44.4 9.0L44.7 19.0Q44.8 21.0 43.0 21.0L43.0 21.0Q41.2 21.0 41.3 19.0zM60.0 4.0Q60.0 0.0 64.0 0.0L82.0 0.0Q86.0 0.0 86.0 4.0L86.0 13.5Q86.0 17.5 84.8 18.6L84.8 18.6Q83.7 19.6 84.8 20.6L84.8 20.6Q86.0 21.7 86.0 25.7L86.0 31.0Q86.0 35.0 82.0 35.0L78.6 35.0Q74.6 35.0 74.6 31.0L74.6 26.8Q74.6 22.8 73.1 22.8L73.1 22.8Q71.7 22.8 71.7 26.8L71.7 31.0Q71.7 35.0 67.7 35.0L64.0 35.0Q60.0 35.0 60.0 31.0zM71.7 9.0Q71.7 7.0 73.1 7.0L73.1 7.0Q74.6 7.0 74.6 9.0L74.6 14.1Q74.6 16.1 73.1 16.1L73.1 16.1Q71.7 16.1 71.7 14.1zM90.0 4.0Q90.0 0.0 94.0 0.0L112.0 0.0Q116.0 0.0 116.0 4.0L116.0 9.3Q116.0 13.3 112.0 13.3L109.1 13.3Q105.1 13.3 105.1 10.2L105.1 10.2Q105.1 7.0 103.3 7.0L103.3 7.0Q101.4 7.0 101.4 11.0L101.4 24.0Q101.4 28.0 103.3 28.0L103.3 28.0Q105.1 28.0 105.1 24.9L105.1 24.9Q105.1 21.7 109.1 21.7L112.0 21.7Q116.0 21.7 116.0 25.7L116.0 31.0Q116.0 35.0 112.0 35.0L111.2 35.0Q107.2 35.0 107.2 38.8L107.2 38.8Q107.2 42.7 103.2 42.7L102.8 42.7Q98.8 42.7 98.8 41.0L98.8 41.0Q98.8 39.2 100.4 39.2L100.4 39.2Q102.0 39.2 102.0 37.1L102.0 37.1Q102.0 35.0 98.0 35.0L94.0 35.0Q90.0 35.0 90.0 31.0zM122.8 4.0Q123.1 0.0 127.1 0.0L138.9 0.0Q142.9 0.0 143.2 4.0L145.6 31.0Q146.0 35.0 142.0 35.0L139.6 35.0Q135.6 35.0 135.3 31.5L135.3 31.5Q135.1 28.0 133.0 28.0L133.0 28.0Q130.9 28.0 130.7 31.5L130.7 31.5Q130.4 35.0 126.4 35.0L124.0 35.0Q120.0 35.0 120.4 31.0zM131.6 9.0Q131.7 7.0 133.0 7.0L133.0 7.0Q134.3 7.0 134.4 9.0L134.7 19.0Q134.8 21.0 133.0 21.0L133.0 21.0Q131.2 21.0 131.3 19.0z"/><path style="--n:4" transform="translate(422.1 430.6)" d="M0.0 4.0Q0.0 0.0 4.0 0.0L22.0 0.0Q26.0 0.0 26.0 4.0L26.0 11.8Q26.0 15.8 25.1 16.6L25.1 16.6Q24.2 17.5 25.1 18.4L25.1 18.4Q26.0 19.2 26.0 23.2L26.0 31.0Q26.0 35.0 22.0 35.0L4.0 35.0Q0.0 35.0 0.0 31.0zM11.7 8.3Q11.7 6.3 13.1 6.3L13.1 6.3Q14.6 6.3 14.6 8.3L14.6 12.0Q14.6 14.0 13.1 14.0L13.1 14.0Q11.7 14.0 11.7 12.0zM11.7 23.0Q11.7 21.0 13.1 21.0L13.1 21.0Q14.6 21.0 14.6 23.0L14.6 26.7Q14.6 28.7 13.1 28.7L13.1 28.7Q11.7 28.7 11.7 26.7zM32.8 4.0Q33.1 0.0 37.1 0.0L48.9 0.0Q52.9 0.0 53.2 4.0L55.6 31.0Q56.0 35.0 52.0 35.0L49.6 35.0Q45.6 35.0 45.3 31.5L45.3 31.5Q45.1 28.0 43.0 28.0L43.0 28.0Q40.9 28.0 40.7 31.5L40.7 31.5Q40.4 35.0 36.4 35.0L34.0 35.0Q30.0 35.0 30.4 31.0zM41.6 9.0Q41.7 7.0 43.0 7.0L43.0 7.0Q44.3 7.0 44.4 9.0L44.7 19.0Q44.8 21.0 43.0 21.0L43.0 21.0Q41.2 21.0 41.3 19.0zM60.0 4.0Q60.0 0.0 64.0 0.0L82.0 0.0Q86.0 0.0 86.0 4.0L86.0 13.5Q86.0 17.5 84.8 18.6L84.8 18.6Q83.7 19.6 84.8 20.6L84.8 20.6Q86.0 21.7 86.0 25.7L86.0 31.0Q86.0 35.0 82.0 35.0L78.6 35.0Q74.6 35.0 74.6 31.0L74.6 26.8Q74.6 22.8 73.1 22.8L73.1 22.8Q71.7 22.8 71.7 26.8L71.7 31.0Q71.7 35.0 67.7 35.0L64.0 35.0Q60.0 35.0 60.0 31.0zM71.7 9.0Q71.7 7.0 73.1 7.0L73.1 7.0Q74.6 7.0 74.6 9.0L74.6 14.1Q74.6 16.1 73.1 16.1L73.1 16.1Q71.7 16.1 71.7 14.1zM90.0 4.0Q90.0 0.0 94.0 0.0L112.0 0.0Q116.0 0.0 116.0 4.0L116.0 9.3Q116.0 13.3 112.0 13.3L109.1 13.3Q105.1 13.3 105.1 10.2L105.1 10.2Q105.1 7.0 103.3 7.0L103.3 7.0Q101.4 7.0 101.4 11.0L101.4 24.0Q101.4 28.0 103.3 28.0L103.3 28.0Q105.1 28.0 105.1 24.9L105.1 24.9Q105.1 21.7 109.1 21.7L112.0 21.7Q116.0 21.7 116.0 25.7L116.0 31.0Q116.0 35.0 112.0 35.0L111.2 35.0Q107.2 35.0 107.2 38.8L107.2 38.8Q107.2 42.7 103.2 42.7L102.8 42.7Q98.8 42.7 98.8 41.0L98.8 41.0Q98.8 39.2 100.4 39.2L100.4 39.2Q102.0 39.2 102.0 37.1L102.0 37.1Q102.0 35.0 98.0 35.0L94.0 35.0Q90.0 35.0 90.0 31.0zM122.8 4.0Q123.1 0.0 127.1 0.0L138.9 0.0Q142.9 0.0 143.2 4.0L145.6 31.0Q146.0 35.0 142.0 35.0L139.6 35.0Q135.6 35.0 135.3 31.5L135.3 31.5Q135.1 28.0 133.0 28.0L133.0 28.0Q130.9 28.0 130.7 31.5L130.7 31.5Q130.4 35.0 126.4 35.0L124.0 35.0Q120.0 35.0 120.4 31.0zM131.6 9.0Q131.7 7.0 133.0 7.0L133.0 7.0Q134.3 7.0 134.4 9.0L134.7 19.0Q134.8 21.0 133.0 21.0L133.0 21.0Q131.2 21.0 131.3 19.0z"/><path style="--n:5" transform="translate(411.4 464.0)" d="M0.0 4.0Q0.0 0.0 4.0 0.0L22.0 0.0Q26.0 0.0 26.0 4.0L26.0 11.8Q26.0 15.8 25.1 16.6L25.1 16.6Q24.2 17.5 25.1 18.4L25.1 18.4Q26.0 19.2 26.0 23.2L26.0 31.0Q26.0 35.0 22.0 35.0L4.0 35.0Q0.0 35.0 0.0 31.0zM11.7 8.3Q11.7 6.3 13.1 6.3L13.1 6.3Q14.6 6.3 14.6 8.3L14.6 12.0Q14.6 14.0 13.1 14.0L13.1 14.0Q11.7 14.0 11.7 12.0zM11.7 23.0Q11.7 21.0 13.1 21.0L13.1 21.0Q14.6 21.0 14.6 23.0L14.6 26.7Q14.6 28.7 13.1 28.7L13.1 28.7Q11.7 28.7 11.7 26.7zM32.8 4.0Q33.1 0.0 37.1 0.0L48.9 0.0Q52.9 0.0 53.2 4.0L55.6 31.0Q56.0 35.0 52.0 35.0L49.6 35.0Q45.6 35.0 45.3 31.5L45.3 31.5Q45.1 28.0 43.0 28.0L43.0 28.0Q40.9 28.0 40.7 31.5L40.7 31.5Q40.4 35.0 36.4 35.0L34.0 35.0Q30.0 35.0 30.4 31.0zM41.6 9.0Q41.7 7.0 43.0 7.0L43.0 7.0Q44.3 7.0 44.4 9.0L44.7 19.0Q44.8 21.0 43.0 21.0L43.0 21.0Q41.2 21.0 41.3 19.0zM60.0 4.0Q60.0 0.0 64.0 0.0L82.0 0.0Q86.0 0.0 86.0 4.0L86.0 13.5Q86.0 17.5 84.8 18.6L84.8 18.6Q83.7 19.6 84.8 20.6L84.8 20.6Q86.0 21.7 86.0 25.7L86.0 31.0Q86.0 35.0 82.0 35.0L78.6 35.0Q74.6 35.0 74.6 31.0L74.6 26.8Q74.6 22.8 73.1 22.8L73.1 22.8Q71.7 22.8 71.7 26.8L71.7 31.0Q71.7 35.0 67.7 35.0L64.0 35.0Q60.0 35.0 60.0 31.0zM71.7 9.0Q71.7 7.0 73.1 7.0L73.1 7.0Q74.6 7.0 74.6 9.0L74.6 14.1Q74.6 16.1 73.1 16.1L73.1 16.1Q71.7 16.1 71.7 14.1zM90.0 4.0Q90.0 0.0 94.0 0.0L112.0 0.0Q116.0 0.0 116.0 4.0L116.0 9.3Q116.0 13.3 112.0 13.3L109.1 13.3Q105.1 13.3 105.1 10.2L105.1 10.2Q105.1 7.0 103.3 7.0L103.3 7.0Q101.4 7.0 101.4 11.0L101.4 24.0Q101.4 28.0 103.3 28.0L103.3 28.0Q105.1 28.0 105.1 24.9L105.1 24.9Q105.1 21.7 109.1 21.7L112.0 21.7Q116.0 21.7 116.0 25.7L116.0 31.0Q116.0 35.0 112.0 35.0L111.2 35.0Q107.2 35.0 107.2 38.8L107.2 38.8Q107.2 42.7 103.2 42.7L102.8 42.7Q98.8 42.7 98.8 41.0L98.8 41.0Q98.8 39.2 100.4 39.2L100.4 39.2Q102.0 39.2 102.0 37.1L102.0 37.1Q102.0 35.0 98.0 35.0L94.0 35.0Q90.0 35.0 90.0 31.0zM122.8 4.0Q123.1 0.0 127.1 0.0L138.9 0.0Q142.9 0.0 143.2 4.0L145.6 31.0Q146.0 35.0 142.0 35.0L139.6 35.0Q135.6 35.0 135.3 31.5L135.3 31.5Q135.1 28.0 133.0 28.0L133.0 28.0Q130.9 28.0 130.7 31.5L130.7 31.5Q130.4 35.0 126.4 35.0L124.0 35.0Q120.0 35.0 120.4 31.0zM131.6 9.0Q131.7 7.0 133.0 7.0L133.0 7.0Q134.3 7.0 134.4 9.0L134.7 19.0Q134.8 21.0 133.0 21.0L133.0 21.0Q131.2 21.0 131.3 19.0z"/><path style="--n:6" transform="translate(405.3 497.4)" d="M0.0 4.0Q0.0 0.0 4.0 0.0L22.0 0.0Q26.0 0.0 26.0 4.0L26.0 11.8Q26.0 15.8 25.1 16.6L25.1 16.6Q24.2 17.5 25.1 18.4L25.1 18.4Q26.0 19.2 26.0 23.2L26.0 31.0Q26.0 35.0 22.0 35.0L4.0 35.0Q0.0 35.0 0.0 31.0zM11.7 8.3Q11.7 6.3 13.1 6.3L13.1 6.3Q14.6 6.3 14.6 8.3L14.6 12.0Q14.6 14.0 13.1 14.0L13.1 14.0Q11.7 14.0 11.7 12.0zM11.7 23.0Q11.7 21.0 13.1 21.0L13.1 21.0Q14.6 21.0 14.6 23.0L14.6 26.7Q14.6 28.7 13.1 28.7L13.1 28.7Q11.7 28.7 11.7 26.7zM32.8 4.0Q33.1 0.0 37.1 0.0L48.9 0.0Q52.9 0.0 53.2 4.0L55.6 31.0Q56.0 35.0 52.0 35.0L49.6 35.0Q45.6 35.0 45.3 31.5L45.3 31.5Q45.1 28.0 43.0 28.0L43.0 28.0Q40.9 28.0 40.7 31.5L40.7 31.5Q40.4 35.0 36.4 35.0L34.0 35.0Q30.0 35.0 30.4 31.0zM41.6 9.0Q41.7 7.0 43.0 7.0L43.0 7.0Q44.3 7.0 44.4 9.0L44.7 19.0Q44.8 21.0 43.0 21.0L43.0 21.0Q41.2 21.0 41.3 19.0zM60.0 4.0Q60.0 0.0 64.0 0.0L82.0 0.0Q86.0 0.0 86.0 4.0L86.0 13.5Q86.0 17.5 84.8 18.6L84.8 18.6Q83.7 19.6 84.8 20.6L84.8 20.6Q86.0 21.7 86.0 25.7L86.0 31.0Q86.0 35.0 82.0 35.0L78.6 35.0Q74.6 35.0 74.6 31.0L74.6 26.8Q74.6 22.8 73.1 22.8L73.1 22.8Q71.7 22.8 71.7 26.8L71.7 31.0Q71.7 35.0 67.7 35.0L64.0 35.0Q60.0 35.0 60.0 31.0zM71.7 9.0Q71.7 7.0 73.1 7.0L73.1 7.0Q74.6 7.0 74.6 9.0L74.6 14.1Q74.6 16.1 73.1 16.1L73.1 16.1Q71.7 16.1 71.7 14.1zM90.0 4.0Q90.0 0.0 94.0 0.0L112.0 0.0Q116.0 0.0 116.0 4.0L116.0 9.3Q116.0 13.3 112.0 13.3L109.1 13.3Q105.1 13.3 105.1 10.2L105.1 10.2Q105.1 7.0 103.3 7.0L103.3 7.0Q101.4 7.0 101.4 11.0L101.4 24.0Q101.4 28.0 103.3 28.0L103.3 28.0Q105.1 28.0 105.1 24.9L105.1 24.9Q105.1 21.7 109.1 21.7L112.0 21.7Q116.0 21.7 116.0 25.7L116.0 31.0Q116.0 35.0 112.0 35.0L111.2 35.0Q107.2 35.0 107.2 38.8L107.2 38.8Q107.2 42.7 103.2 42.7L102.8 42.7Q98.8 42.7 98.8 41.0L98.8 41.0Q98.8 39.2 100.4 39.2L100.4 39.2Q102.0 39.2 102.0 37.1L102.0 37.1Q102.0 35.0 98.0 35.0L94.0 35.0Q90.0 35.0 90.0 31.0zM122.8 4.0Q123.1 0.0 127.1 0.0L138.9 0.0Q142.9 0.0 143.2 4.0L145.6 31.0Q146.0 35.0 142.0 35.0L139.6 35.0Q135.6 35.0 135.3 31.5L135.3 31.5Q135.1 28.0 133.0 28.0L133.0 28.0Q130.9 28.0 130.7 31.5L130.7 31.5Q130.4 35.0 126.4 35.0L124.0 35.0Q120.0 35.0 120.4 31.0zM131.6 9.0Q131.7 7.0 133.0 7.0L133.0 7.0Q134.3 7.0 134.4 9.0L134.7 19.0Q134.8 21.0 133.0 21.0L133.0 21.0Q131.2 21.0 131.3 19.0z"/><path style="--n:7" transform="translate(407.1 530.8)" d="M0.0 4.0Q0.0 0.0 4.0 0.0L22.0 0.0Q26.0 0.0 26.0 4.0L26.0 11.8Q26.0 15.8 25.1 16.6L25.1 16.6Q24.2 17.5 25.1 18.4L25.1 18.4Q26.0 19.2 26.0 23.2L26.0 31.0Q26.0 35.0 22.0 35.0L4.0 35.0Q0.0 35.0 0.0 31.0zM11.7 8.3Q11.7 6.3 13.1 6.3L13.1 6.3Q14.6 6.3 14.6 8.3L14.6 12.0Q14.6 14.0 13.1 14.0L13.1 14.0Q11.7 14.0 11.7 12.0zM11.7 23.0Q11.7 21.0 13.1 21.0L13.1 21.0Q14.6 21.0 14.6 23.0L14.6 26.7Q14.6 28.7 13.1 28.7L13.1 28.7Q11.7 28.7 11.7 26.7zM32.8 4.0Q33.1 0.0 37.1 0.0L48.9 0.0Q52.9 0.0 53.2 4.0L55.6 31.0Q56.0 35.0 52.0 35.0L49.6 35.0Q45.6 35.0 45.3 31.5L45.3 31.5Q45.1 28.0 43.0 28.0L43.0 28.0Q40.9 28.0 40.7 31.5L40.7 31.5Q40.4 35.0 36.4 35.0L34.0 35.0Q30.0 35.0 30.4 31.0zM41.6 9.0Q41.7 7.0 43.0 7.0L43.0 7.0Q44.3 7.0 44.4 9.0L44.7 19.0Q44.8 21.0 43.0 21.0L43.0 21.0Q41.2 21.0 41.3 19.0zM60.0 4.0Q60.0 0.0 64.0 0.0L82.0 0.0Q86.0 0.0 86.0 4.0L86.0 13.5Q86.0 17.5 84.8 18.6L84.8 18.6Q83.7 19.6 84.8 20.6L84.8 20.6Q86.0 21.7 86.0 25.7L86.0 31.0Q86.0 35.0 82.0 35.0L78.6 35.0Q74.6 35.0 74.6 31.0L74.6 26.8Q74.6 22.8 73.1 22.8L73.1 22.8Q71.7 22.8 71.7 26.8L71.7 31.0Q71.7 35.0 67.7 35.0L64.0 35.0Q60.0 35.0 60.0 31.0zM71.7 9.0Q71.7 7.0 73.1 7.0L73.1 7.0Q74.6 7.0 74.6 9.0L74.6 14.1Q74.6 16.1 73.1 16.1L73.1 16.1Q71.7 16.1 71.7 14.1zM90.0 4.0Q90.0 0.0 94.0 0.0L112.0 0.0Q116.0 0.0 116.0 4.0L116.0 9.3Q116.0 13.3 112.0 13.3L109.1 13.3Q105.1 13.3 105.1 10.2L105.1 10.2Q105.1 7.0 103.3 7.0L103.3 7.0Q101.4 7.0 101.4 11.0L101.4 24.0Q101.4 28.0 103.3 28.0L103.3 28.0Q105.1 28.0 105.1 24.9L105.1 24.9Q105.1 21.7 109.1 21.7L112.0 21.7Q116.0 21.7 116.0 25.7L116.0 31.0Q116.0 35.0 112.0 35.0L111.2 35.0Q107.2 35.0 107.2 38.8L107.2 38.8Q107.2 42.7 103.2 42.7L102.8 42.7Q98.8 42.7 98.8 41.0L98.8 41.0Q98.8 39.2 100.4 39.2L100.4 39.2Q102.0 39.2 102.0 37.1L102.0 37.1Q102.0 35.0 98.0 35.0L94.0 35.0Q90.0 35.0 90.0 31.0zM122.8 4.0Q123.1 0.0 127.1 0.0L138.9 0.0Q142.9 0.0 143.2 4.0L145.6 31.0Q146.0 35.0 142.0 35.0L139.6 35.0Q135.6 35.0 135.3 31.5L135.3 31.5Q135.1 28.0 133.0 28.0L133.0 28.0Q130.9 28.0 130.7 31.5L130.7 31.5Q130.4 35.0 126.4 35.0L124.0 35.0Q120.0 35.0 120.4 31.0zM131.6 9.0Q131.7 7.0 133.0 7.0L133.0 7.0Q134.3 7.0 134.4 9.0L134.7 19.0Q134.8 21.0 133.0 21.0L133.0 21.0Q131.2 21.0 131.3 19.0z"/><path style="--n:8" transform="translate(415.8 564.2)" d="M0.0 4.0Q0.0 0.0 4.0 0.0L22.0 0.0Q26.0 0.0 26.0 4.0L26.0 11.8Q26.0 15.8 25.1 16.6L25.1 16.6Q24.2 17.5 25.1 18.4L25.1 18.4Q26.0 19.2 26.0 23.2L26.0 31.0Q26.0 35.0 22.0 35.0L4.0 35.0Q0.0 35.0 0.0 31.0zM11.7 8.3Q11.7 6.3 13.1 6.3L13.1 6.3Q14.6 6.3 14.6 8.3L14.6 12.0Q14.6 14.0 13.1 14.0L13.1 14.0Q11.7 14.0 11.7 12.0zM11.7 23.0Q11.7 21.0 13.1 21.0L13.1 21.0Q14.6 21.0 14.6 23.0L14.6 26.7Q14.6 28.7 13.1 28.7L13.1 28.7Q11.7 28.7 11.7 26.7zM32.8 4.0Q33.1 0.0 37.1 0.0L48.9 0.0Q52.9 0.0 53.2 4.0L55.6 31.0Q56.0 35.0 52.0 35.0L49.6 35.0Q45.6 35.0 45.3 31.5L45.3 31.5Q45.1 28.0 43.0 28.0L43.0 28.0Q40.9 28.0 40.7 31.5L40.7 31.5Q40.4 35.0 36.4 35.0L34.0 35.0Q30.0 35.0 30.4 31.0zM41.6 9.0Q41.7 7.0 43.0 7.0L43.0 7.0Q44.3 7.0 44.4 9.0L44.7 19.0Q44.8 21.0 43.0 21.0L43.0 21.0Q41.2 21.0 41.3 19.0zM60.0 4.0Q60.0 0.0 64.0 0.0L82.0 0.0Q86.0 0.0 86.0 4.0L86.0 13.5Q86.0 17.5 84.8 18.6L84.8 18.6Q83.7 19.6 84.8 20.6L84.8 20.6Q86.0 21.7 86.0 25.7L86.0 31.0Q86.0 35.0 82.0 35.0L78.6 35.0Q74.6 35.0 74.6 31.0L74.6 26.8Q74.6 22.8 73.1 22.8L73.1 22.8Q71.7 22.8 71.7 26.8L71.7 31.0Q71.7 35.0 67.7 35.0L64.0 35.0Q60.0 35.0 60.0 31.0zM71.7 9.0Q71.7 7.0 73.1 7.0L73.1 7.0Q74.6 7.0 74.6 9.0L74.6 14.1Q74.6 16.1 73.1 16.1L73.1 16.1Q71.7 16.1 71.7 14.1zM90.0 4.0Q90.0 0.0 94.0 0.0L112.0 0.0Q116.0 0.0 116.0 4.0L116.0 9.3Q116.0 13.3 112.0 13.3L109.1 13.3Q105.1 13.3 105.1 10.2L105.1 10.2Q105.1 7.0 103.3 7.0L103.3 7.0Q101.4 7.0 101.4 11.0L101.4 24.0Q101.4 28.0 103.3 28.0L103.3 28.0Q105.1 28.0 105.1 24.9L105.1 24.9Q105.1 21.7 109.1 21.7L112.0 21.7Q116.0 21.7 116.0 25.7L116.0 31.0Q116.0 35.0 112.0 35.0L111.2 35.0Q107.2 35.0 107.2 38.8L107.2 38.8Q107.2 42.7 103.2 42.7L102.8 42.7Q98.8 42.7 98.8 41.0L98.8 41.0Q98.8 39.2 100.4 39.2L100.4 39.2Q102.0 39.2 102.0 37.1L102.0 37.1Q102.0 35.0 98.0 35.0L94.0 35.0Q90.0 35.0 90.0 31.0zM122.8 4.0Q123.1 0.0 127.1 0.0L138.9 0.0Q142.9 0.0 143.2 4.0L145.6 31.0Q146.0 35.0 142.0 35.0L139.6 35.0Q135.6 35.0 135.3 31.5L135.3 31.5Q135.1 28.0 133.0 28.0L133.0 28.0Q130.9 28.0 130.7 31.5L130.7 31.5Q130.4 35.0 126.4 35.0L124.0 35.0Q120.0 35.0 120.4 31.0zM131.6 9.0Q131.7 7.0 133.0 7.0L133.0 7.0Q134.3 7.0 134.4 9.0L134.7 19.0Q134.8 21.0 133.0 21.0L133.0 21.0Q131.2 21.0 131.3 19.0z"/><path style="--n:9" transform="translate(426.8 597.6)" d="M0.0 4.0Q0.0 0.0 4.0 0.0L22.0 0.0Q26.0 0.0 26.0 4.0L26.0 11.8Q26.0 15.8 25.1 16.6L25.1 16.6Q24.2 17.5 25.1 18.4L25.1 18.4Q26.0 19.2 26.0 23.2L26.0 31.0Q26.0 35.0 22.0 35.0L4.0 35.0Q0.0 35.0 0.0 31.0zM11.7 8.3Q11.7 6.3 13.1 6.3L13.1 6.3Q14.6 6.3 14.6 8.3L14.6 12.0Q14.6 14.0 13.1 14.0L13.1 14.0Q11.7 14.0 11.7 12.0zM11.7 23.0Q11.7 21.0 13.1 21.0L13.1 21.0Q14.6 21.0 14.6 23.0L14.6 26.7Q14.6 28.7 13.1 28.7L13.1 28.7Q11.7 28.7 11.7 26.7zM32.8 4.0Q33.1 0.0 37.1 0.0L48.9 0.0Q52.9 0.0 53.2 4.0L55.6 31.0Q56.0 35.0 52.0 35.0L49.6 35.0Q45.6 35.0 45.3 31.5L45.3 31.5Q45.1 28.0 43.0 28.0L43.0 28.0Q40.9 28.0 40.7 31.5L40.7 31.5Q40.4 35.0 36.4 35.0L34.0 35.0Q30.0 35.0 30.4 31.0zM41.6 9.0Q41.7 7.0 43.0 7.0L43.0 7.0Q44.3 7.0 44.4 9.0L44.7 19.0Q44.8 21.0 43.0 21.0L43.0 21.0Q41.2 21.0 41.3 19.0zM60.0 4.0Q60.0 0.0 64.0 0.0L82.0 0.0Q86.0 0.0 86.0 4.0L86.0 13.5Q86.0 17.5 84.8 18.6L84.8 18.6Q83.7 19.6 84.8 20.6L84.8 20.6Q86.0 21.7 86.0 25.7L86.0 31.0Q86.0 35.0 82.0 35.0L78.6 35.0Q74.6 35.0 74.6 31.0L74.6 26.8Q74.6 22.8 73.1 22.8L73.1 22.8Q71.7 22.8 71.7 26.8L71.7 31.0Q71.7 35.0 67.7 35.0L64.0 35.0Q60.0 35.0 60.0 31.0zM71.7 9.0Q71.7 7.0 73.1 7.0L73.1 7.0Q74.6 7.0 74.6 9.0L74.6 14.1Q74.6 16.1 73.1 16.1L73.1 16.1Q71.7 16.1 71.7 14.1zM90.0 4.0Q90.0 0.0 94.0 0.0L112.0 0.0Q116.0 0.0 116.0 4.0L116.0 9.3Q116.0 13.3 112.0 13.3L109.1 13.3Q105.1 13.3 105.1 10.2L105.1 10.2Q105.1 7.0 103.3 7.0L103.3 7.0Q101.4 7.0 101.4 11.0L101.4 24.0Q101.4 28.0 103.3 28.0L103.3 28.0Q105.1 28.0 105.1 24.9L105.1 24.9Q105.1 21.7 109.1 21.7L112.0 21.7Q116.0 21.7 116.0 25.7L116.0 31.0Q116.0 35.0 112.0 35.0L111.2 35.0Q107.2 35.0 107.2 38.8L107.2 38.8Q107.2 42.7 103.2 42.7L102.8 42.7Q98.8 42.7 98.8 41.0L98.8 41.0Q98.8 39.2 100.4 39.2L100.4 39.2Q102.0 39.2 102.0 37.1L102.0 37.1Q102.0 35.0 98.0 35.0L94.0 35.0Q90.0 35.0 90.0 31.0zM122.8 4.0Q123.1 0.0 127.1 0.0L138.9 0.0Q142.9 0.0 143.2 4.0L145.6 31.0Q146.0 35.0 142.0 35.0L139.6 35.0Q135.6 35.0 135.3 31.5L135.3 31.5Q135.1 28.0 133.0 28.0L133.0 28.0Q130.9 28.0 130.7 31.5L130.7 31.5Q130.4 35.0 126.4 35.0L124.0 35.0Q120.0 35.0 120.4 31.0zM131.6 9.0Q131.7 7.0 133.0 7.0L133.0 7.0Q134.3 7.0 134.4 9.0L134.7 19.0Q134.8 21.0 133.0 21.0L133.0 21.0Q131.2 21.0 131.3 19.0z"/><path style="--n:10" class="last" transform="translate(434.1 631.0)" d="M0.0 4.0Q0.0 0.0 4.0 0.0L22.0 0.0Q26.0 0.0 26.0 4.0L26.0 11.8Q26.0 15.8 25.1 16.6L25.1 16.6Q24.2 17.5 25.1 18.4L25.1 18.4Q26.0 19.2 26.0 23.2L26.0 31.0Q26.0 35.0 22.0 35.0L4.0 35.0Q0.0 35.0 0.0 31.0zM11.7 8.3Q11.7 6.3 13.1 6.3L13.1 6.3Q14.6 6.3 14.6 8.3L14.6 12.0Q14.6 14.0 13.1 14.0L13.1 14.0Q11.7 14.0 11.7 12.0zM11.7 23.0Q11.7 21.0 13.1 21.0L13.1 21.0Q14.6 21.0 14.6 23.0L14.6 26.7Q14.6 28.7 13.1 28.7L13.1 28.7Q11.7 28.7 11.7 26.7zM32.8 4.0Q33.1 0.0 37.1 0.0L48.9 0.0Q52.9 0.0 53.2 4.0L55.6 31.0Q56.0 35.0 52.0 35.0L49.6 35.0Q45.6 35.0 45.3 31.5L45.3 31.5Q45.1 28.0 43.0 28.0L43.0 28.0Q40.9 28.0 40.7 31.5L40.7 31.5Q40.4 35.0 36.4 35.0L34.0 35.0Q30.0 35.0 30.4 31.0zM41.6 9.0Q41.7 7.0 43.0 7.0L43.0 7.0Q44.3 7.0 44.4 9.0L44.7 19.0Q44.8 21.0 43.0 21.0L43.0 21.0Q41.2 21.0 41.3 19.0zM60.0 4.0Q60.0 0.0 64.0 0.0L82.0 0.0Q86.0 0.0 86.0 4.0L86.0 13.5Q86.0 17.5 84.8 18.6L84.8 18.6Q83.7 19.6 84.8 20.6L84.8 20.6Q86.0 21.7 86.0 25.7L86.0 31.0Q86.0 35.0 82.0 35.0L78.6 35.0Q74.6 35.0 74.6 31.0L74.6 26.8Q74.6 22.8 73.1 22.8L73.1 22.8Q71.7 22.8 71.7 26.8L71.7 31.0Q71.7 35.0 67.7 35.0L64.0 35.0Q60.0 35.0 60.0 31.0zM71.7 9.0Q71.7 7.0 73.1 7.0L73.1 7.0Q74.6 7.0 74.6 9.0L74.6 14.1Q74.6 16.1 73.1 16.1L73.1 16.1Q71.7 16.1 71.7 14.1zM90.0 4.0Q90.0 0.0 94.0 0.0L112.0 0.0Q116.0 0.0 116.0 4.0L116.0 9.3Q116.0 13.3 112.0 13.3L109.1 13.3Q105.1 13.3 105.1 10.2L105.1 10.2Q105.1 7.0 103.3 7.0L103.3 7.0Q101.4 7.0 101.4 11.0L101.4 24.0Q101.4 28.0 103.3 28.0L103.3 28.0Q105.1 28.0 105.1 24.9L105.1 24.9Q105.1 21.7 109.1 21.7L112.0 21.7Q116.0 21.7 116.0 25.7L116.0 31.0Q116.0 35.0 112.0 35.0L111.2 35.0Q107.2 35.0 107.2 38.8L107.2 38.8Q107.2 42.7 103.2 42.7L102.8 42.7Q98.8 42.7 98.8 41.0L98.8 41.0Q98.8 39.2 100.4 39.2L100.4 39.2Q102.0 39.2 102.0 37.1L102.0 37.1Q102.0 35.0 98.0 35.0L94.0 35.0Q90.0 35.0 90.0 31.0zM122.8 4.0Q123.1 0.0 127.1 0.0L138.9 0.0Q142.9 0.0 143.2 4.0L145.6 31.0Q146.0 35.0 142.0 35.0L139.6 35.0Q135.6 35.0 135.3 31.5L135.3 31.5Q135.1 28.0 133.0 28.0L133.0 28.0Q130.9 28.0 130.7 31.5L130.7 31.5Q130.4 35.0 126.4 35.0L124.0 35.0Q120.0 35.0 120.4 31.0zM131.6 9.0Q131.7 7.0 133.0 7.0L133.0 7.0Q134.3 7.0 134.4 9.0L134.7 19.0Q134.8 21.0 133.0 21.0L133.0 21.0Q131.2 21.0 131.3 19.0z"/></g>
+                        </g>
+                        <path class="ink" d="M352 175Q357.4 199.6 412 202Q357.4 204.4 352 229Q346.6 204.4 292 202Q346.6 199.6 352 175z"/>
+                        <g class="ball" transform="translate(493 265)"><g class="spin"><circle r="35"/><clipPath id="ball"><circle r="35"/></clipPath><g clip-path="url(#ball)"><path class="patch" d="M1.2 -20.9Q0.0 -20.0 -1.2 -20.9L-11.2 -28.1Q-12.4 -29.0 -11.9 -30.4L-8.1 -42.1Q-7.6 -43.5 -6.1 -43.5L6.1 -43.5Q7.6 -43.5 8.1 -42.1L11.9 -30.4Q12.4 -29.0 11.2 -28.1zM20.2 -5.3Q19.0 -6.2 19.5 -7.6L23.3 -19.3Q23.7 -20.7 25.2 -20.7L37.5 -20.7Q39.0 -20.7 39.5 -19.3L43.3 -7.6Q43.7 -6.2 42.5 -5.3L32.6 1.9Q31.4 2.8 30.2 1.9zM11.3 17.6Q11.8 16.2 13.3 16.2L25.5 16.2Q27.0 16.2 27.5 17.6L31.3 29.3Q31.8 30.7 30.5 31.6L20.6 38.8Q19.4 39.7 18.2 38.8L8.2 31.6Q7.0 30.7 7.5 29.3zM-13.3 16.2Q-11.8 16.2 -11.3 17.6L-7.5 29.3Q-7.0 30.7 -8.2 31.6L-18.2 38.8Q-19.4 39.7 -20.6 38.8L-30.5 31.6Q-31.8 30.7 -31.3 29.3L-27.5 17.6Q-27.0 16.2 -25.5 16.2zM-19.5 -7.6Q-19.0 -6.2 -20.2 -5.3L-30.2 1.9Q-31.4 2.8 -32.6 1.9L-42.5 -5.3Q-43.7 -6.2 -43.3 -7.6L-39.5 -19.3Q-39.0 -20.7 -37.5 -20.7L-25.2 -20.7Q-23.7 -20.7 -23.3 -19.3zM-1.2 -12.1Q0.0 -13.0 1.2 -12.1L11.2 -4.9Q12.4 -4.0 11.9 -2.6L8.1 9.1Q7.6 10.5 6.1 10.5L-6.1 10.5Q-7.6 10.5 -8.1 9.1L-11.9 -2.6Q-12.4 -4.0 -11.2 -4.9z"/><path class="seam" d="M0.0 -12.0L0.0 -21.0M8.7 -24.5L20.6 -15.8M11.4 -3.7L20.0 -6.5M26.0 0.7L21.4 14.7M7.1 9.7L12.3 17.0M7.4 24.9L-7.4 24.9M-7.1 9.7L-12.3 17.0M-21.4 14.7L-26.0 0.7M-11.4 -3.7L-20.0 -6.5M-20.6 -15.8L-8.7 -24.5"/></g></g></g>
+                        <rect class="line" x="24" y="636" width="330" height="242" rx="14"/>
+                    </svg>
+                    <p class="script" lang="es">España</p>
+                    <p class="label" lang="es">estelas en la mar</p>
+                    <img class="frame church" src="img/posters/church.jpg" width="780" height="595" alt="The Sagrada Família in Barcelona" loading="lazy">
+                    <img class="frame church colour" src="img/posters/church-colour.jpg" width="780" height="595" alt="" loading="lazy">
+                    <img class="cutout" src="img/posters/sagrada.webp" width="830" height="728" alt="" loading="lazy">
+                    <img class="frame camp" src="img/posters/campnou.jpg" width="400" height="508" alt="Camp Nou before a Champions League match" loading="lazy">
+                    <img class="frame terrace" src="img/posters/terrace.jpg" width="640" height="708" alt="A terrace with a bench, flowers and palms by the sea" loading="lazy">
+                    <p class="about-text">The Sagrada Família, a terrace by the sea and a Champions League match at Camp Nou.</p>
+                    <span class="art art-hotel" data-sticker="w-hotel" aria-hidden="true"><i class="hit"></i></span>
+                </section>
             </div>
         </div>
     </section>
+
+    <section class="section contact" id="contact">
+        <div class="container contact-content">
+            <div class="contact-info">
+                <h2>Let's work together</h2>
+                <p>Email is the quickest way to reach me.</p>
+                <a href="mailto:ristotoiv.rt@gmail.com" class="contact-mail">ristotoiv.rt@gmail.com</a>
+                <a href="tel:+358449787395">+358 44 978 7395</a>
+                <p>Kuopio, Finland</p>
+                <a href="https://drive.google.com/file/d/1HNokIxW33pqDkPE_8aDiDTU9VhhWn1jz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View CV</a>
+            </div>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="project">Subject</label>
+                    <input type="text" id="project" name="title" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required autocomplete="off"></textarea>
+                </div>
+                <button type="submit" class="submit-button">Send message</button>
+            </form>
+        </div>
+    </section>
+    </main>
 
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-section footer-brand">
                 <h3>risto toivanen</h3>
-                <p>Third-year student at Sakky in Kuopio, studying software development. Developing practical skills in
-                    programming and software design.</p>
+                <p>Software developer in Kuopio, Finland.</p>
                 <div class="social-links">
-                    <a href="https://www.instagram.com/risto_toivanenn/" target="_blank" rel="noopener noreferrer"
-                        class="social-link"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.linkedin.com/in/risto-toivanen/" target="_blank" rel="noopener noreferrer"
-                        class="social-link"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/RistoT1" target="_blank" rel="noopener noreferrer"
-                        class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="https://github.com/RistoT1" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/risto-toivanen/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.instagram.com/risto_toivanenn/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
             <div class="footer-section">
                 <h3>navigation</h3>
                 <ul class="footer-links">
-                    <li><a href="#home">home</a></li>
-                    <li><a href="#about">about</a></li>
-                    <li><a href="#projects">work</a></li>
-                    <li><a href="#contact">contact</a></li>
-                    <li><a href="/readmore">Read more</a></li>
-                    <li><a href="/taitaja">Taitaja</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="/readmore">About me</a></li>
+                    <li><a href="/taitaja">Taitaja 2026</a></li>
                 </ul>
             </div>
             <div class="footer-section">
                 <h3>connect</h3>
                 <ul class="footer-links">
-                    <li><a href="mailto:ristotoiv.rt@gmail.com">email</a></li>
-                    <li><a href="tel:+358449787395">phone</a></li>
-                    <li><a href="https://drive.google.com/file/d/1HNokIxW33pqDkPE_8aDiDTU9VhhWn1jz/view?usp=sharing" target="_blank" rel="noopener noreferrer"
-                            download>resume</a></li>
-                    <li><a href="https://www.linkedin.com/in/risto-toivanen/" target="_blank"
-                            rel="noopener noreferrer">linkedin</a></li>
+                    <li><a href="https://drive.google.com/file/d/1HNokIxW33pqDkPE_8aDiDTU9VhhWn1jz/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></li>
+                    <li><a href="mailto:ristotoiv.rt@gmail.com">Email</a></li>
+                    <li><a href="tel:+358449787395">Phone</a></li>
+                    <li><a href="https://www.linkedin.com/in/risto-toivanen/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a href="https://www.instagram.com/risto_toivanenn/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
                 </ul>
             </div>
         </div>

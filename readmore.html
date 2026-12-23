@@ -49,25 +49,26 @@
 </head>
 
 <body>
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main">
         <div class="nav-container">
             <a href="/" class="logo">risto.rt</a>
 
             <ul class="nav-menu" id="nav-menu">
-                <li><a href="/" class="nav-link">Home</a></li>
-                <li><a href="/?s=about" class="nav-link">About</a></li>
-                <li><a href="/?s=projects" class="nav-link">Work</a></li>
+                <li><a href="/?s=experience" class="nav-link">Experience</a></li>
+                <li><a href="/?s=projects" class="nav-link">Projects</a></li>
+                <li><a href="/?s=skills" class="nav-link">Skills</a></li>
+                <li><a href="/readmore" class="nav-link active">About me</a></li>
                 <li><a href="/?s=contact" class="nav-link">Contact</a></li>
-                <li><a href="#" class="nav-link active">Read more</a></li>
-                <li><a href="/taitaja" class="nav-link">Taitaja</a></li>
-                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+                <li><button class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark"><i class="fas fa-moon"></i></button></li>
             </ul>
 
-            <div class="mobile-toggle" id="mobile-toggle">
+            <a href="https://drive.google.com/file/d/1HNokIxW33pqDkPE_8aDiDTU9VhhWn1jz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="nav-cv">CV</a>
+
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </nav>
 
@@ -76,9 +77,9 @@
             <div class="breadcrumb">
                 <a href="/">home</a>
                 <span>/</span>
-                <span>more about me</span>
+                <span>about me</span>
             </div>
-            <h1>getting to know risto</h1>
+            <h1>More about me</h1>
             <div class="hero-description-container">
                 <p class="hero-description">A deeper dive into my journey, passions, and what drives me as a developer
                 </p>
@@ -89,7 +90,7 @@
     <section class="journey-section">
         <div class="container">
             <div class="section-header">
-                <h2>my journey</h2>
+                <h2>My journey</h2>
                 <div class="section-line"></div>
             </div>
             <div class="journey-content-wrapper">
@@ -97,7 +98,7 @@
                     <div class="timeline-item">
                         <div class="timeline-year">2022</div>
                         <div class="timeline-content">
-                            <h3>the beginning</h3>
+                            <h3>The beginning</h3>
                             <p>I started my coding journey with simple Python and C# YouTube tutorials. My main
                                 attention
                                 was on creating games. Back then, my projects were small and my code was often very
@@ -120,7 +121,7 @@
                     </div>
                     <div class="risto-pic-container">
                         <div class="risto-pic">
-                            <img src="img/myFace.jpg" alt="Risto Toivanen" loading="lazy">
+                            <img src="img/me/about.jpg" alt="Risto Toivanen" loading="lazy">
                         </div>
                         <p class="img-alt"> -Risto Toivanen</p>
                     </div>
@@ -145,10 +146,8 @@
                     <div class="timeline-item">
                         <div class="timeline-year">2026</div>
                         <div class="timeline-content">
-                            <h3>present day</h3>
-                            <p>Right now, I'm doing an apprenticeship at TCD consulting and research oy working remotely at Kuopio. I'll graduate this November, and after that I'll be
-                                heading off to complete my military service. Once that's behind me, my plan is to earn
-                                an Azure certification and find full-time work as a developer. I also went and won the Taitaja competition.</p>
+                            <h3>Taitaja gold and first developer job</h3>
+                            <p>I won the Taitaja web development competition, and after an internship I started an apprenticeship at TCD Consulting and Research Oy in June. It led to an employment contract in November. In October I built a voice agent with two classmates at the SOTE AI Hackathon in Espoo. Over the summer I worked close to 60 hours a week between software and retail, helped on my parents' farm, and then used my holiday days for a trip to Japan. My work at TCD ended in December because of military service from January 2027. After my service I plan to earn an Azure certification.</p>
                         </div>
                     </div>
                 </div>
@@ -161,25 +160,25 @@
             <div class="philosophy-grid">
                 <div class="philosophy-text">
                     <div class="section-header">
-                        <h2>my approach</h2>
+                        <h2>My approach</h2>
                         <div class="section-line"></div>
                     </div>
                     <div class="philosophy-content">
                         <div class="philosophy-item">
-                            <h3>simplicity first</h3>
+                            <h3>Simplicity first</h3>
                             <p>I believe the best solutions are often the simplest ones. Clean, readable code is more
                                 valuable than clever complexity. If it works and others can understand it, that's a win
                                 in my opinion.
                             </p>
                         </div>
                         <div class="philosophy-item">
-                            <h3>practical learning</h3>
+                            <h3>Practical learning</h3>
                             <p>I learn best by building things. In every project I create, I try to learn something new.
                                 Theory is important, but for me practice makes it stick.
                             </p>
                         </div>
                         <div class="philosophy-item">
-                            <h3>user-centered thinking</h3>
+                            <h3>User-centered thinking</h3>
                             <p>Technology should make life easier, not more complicated. I always try to think from the
                                 user's perspective—what do they actually need, and how can I deliver that in the most
                                 straightforward way? For example, many websites have far too many steps or unnecessary
@@ -187,38 +186,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- <div class="philosophy-visual">
-                    <div class="code-snippet">
-                        <div class="code-header">
-                            <span class="code-title">my_philosophy.js</span>
-                            <div class="code-dots">
-                                <span></span>
-                                <span></span>
-                                <span></span>
-                            </div>
-                        </div>
-                        <div class="code-content">
-                            <pre><code><span class="comment">// My development philosophy</span>
-                                <span class="keyword">const</span> <span class="variable">myApproach</span> = {
-                                <span class="property">simplicity</span>: <span class="string">'over complexity'</span>,
-                                <span class="property">learning</span>: <span class="string">'through building'</span>,
-                                <span class="property">focus</span>: <span class="string">'user needs first'</span>,
-                                <span class="property">code</span>: <span class="string">'clean and readable'</span>
-                                };
-
-                                <span class="comment">// Always remember</span>
-                                <span class="keyword">function</span> <span class="function">developWithPurpose</span>() {
-                                <span class="keyword">return</span> <span class="string">'solve real problems'</span>;
-                                
-                                }
-                                <span class="comment">// Mistakes happen.</span>
-                                <span class="comment">// But this is never valid:</span>
-                                <span class="keyword">throw <span class="error-line">giveup;</span></span>
-                                </code></pre>
-                        </div>
-                    </div>
-                </div>
-                -->
             </div>
         </div>
     </section>
@@ -226,7 +193,7 @@
     <section class="interests-section">
         <div class="container">
             <div class="section-header">
-                <h2>beyond code</h2>
+                <h2>Beyond code</h2>
                 <div class="section-line"></div>
             </div>
             <div class="interests-container">
@@ -235,12 +202,12 @@
                         <div class="interest-icon">
                             <i class="fas fa-dumbbell"></i>
                         </div>
-                        <h3>fitness & health</h3>
-                        <p>Regular gym sessions help me stay focused and energized. I also do indoor climbing</p>
+                        <h3>Fitness & health</h3>
+                        <p>Regular gym sessions help me stay focused and energized. I also climb indoors and run, usually 10 to 20 km. In April 2026 one of those runs turned into my first full marathon.</p>
                         <p>I have played competitive football for KuPS (Kuopion
                             Palloseura), Boys U17 first division at highest⚽</p>
                         <p class="img-alt"> -In the photo me and my friends. The one on the left is Justus. Also, go
-                            check out his <a style="color: purple;" href="https://github.com/Justus45">GitHub</a>!</p>
+                            check out his <a href="https://github.com/Justus45">GitHub</a>!</p>
                     </div>
                 </div>
                 <div class="interest-card">
@@ -254,10 +221,30 @@
                         <div class="interest-icon">
                             <i class="fas fa-users"></i>
                         </div>
-                        <h3>social connections</h3>
+                        <h3>Social connections</h3>
                         <p>Spending time with friends and family keeps me motivated. Meaningful conversations and shared
                             experiences are some of life's greatest joys for me.</p>
                         <p class="img-alt"> -In the photo me and my family</p>
+                    </div>
+                </div>
+                <div class="interest-card">
+                    <div class="interest-text">
+                        <div class="interest-icon"><i class="fas fa-car"></i></div>
+                        <h3>Cars & photos</h3>
+                        <p>I love cars, and in summer 2026 I got one of my own to work on. I also love photo editing.</p>
+                    </div>
+                </div>
+                <div class="interest-card">
+                    <img class="interest-img" src="img/life/car.jpg" alt="My black project car at sunset" loading="lazy">
+                </div>
+                <div class="interest-card">
+                    <img class="interest-img" src="img/life/calf.jpg" alt="A calf at the farm" loading="lazy">
+                </div>
+                <div class="interest-card">
+                    <div class="interest-text">
+                        <div class="interest-icon"><i class="fas fa-tractor"></i></div>
+                        <h3>Life on the farm</h3>
+                        <p>I've worked on my parents' farm, and I still help whenever I have time. In summer that means hay season and a lot of tractor hours.</p>
                     </div>
                 </div>
             </div>
@@ -268,7 +255,7 @@
         <div class="container future-container">
             <div class="future-content">
                 <div class="section-header">
-                    <h2>looking ahead</h2>
+                    <h2>Looking ahead</h2>
                     <div class="section-line"></div>
                 </div>
                 <div class="future-text">
@@ -282,11 +269,11 @@
                         better way to solve a problem, and always an opportunity to build something.</p>
                 </div>
                 <div class="future-goals">
-                    <h3>current focus areas</h3>
+                    <h3>Current focus areas</h3>
                     <ul class="goals-list">
                         <li>Keep building real projects</li>
                         <li>Learning Azure (Microsoft's cloud) and server management</li>
-                        <li>Learn .NET (C# framework)</li>
+                        <li>Going deeper into .NET</li>
                         <li>Learning system design & architecture fundamentals</li>
                     </ul>
                 </div>
@@ -297,12 +284,12 @@
     <section class="connect-section">
         <div class="container">
             <div class="connect-content">
-                <h2>let's connect</h2>
+                <h2>Let's connect</h2>
                 <p>Thanks for taking the time to learn more about me. If you'd like to chat about development,
                     collaborate on a project, or just say hello, I'd love to hear from you✌🏻</p>
                 <div class="connect-actions">
-                    <a href="/?s=contact" class="connect-button primary">get in touch</a>
-                    <a href="/?s=projects" class="connect-button secondary">view my work</a>
+                    <a href="/?s=contact" class="connect-button primary">Get in touch</a>
+                    <a href="/?s=projects" class="connect-button secondary">View my work</a>
                 </div>
             </div>
         </div>
@@ -312,42 +299,36 @@
         <div class="footer-content">
             <div class="footer-section footer-brand">
                 <h3>risto toivanen</h3>
-                <p>Third-year student at Sakky in Kuopio, studying software development. Developing practical skills in
-                    programming and software design.</p>
+                <p>Software developer in Kuopio, Finland.</p>
                 <div class="social-links">
-                    <a href="https://www.instagram.com/risto_toivanenn/" target="_blank" rel="noopener noreferrer"
-                        class="social-link"><i class="fab fa-instagram"></i></a>
-                    <a href="https://github.com/RistoT1" target="_blank" rel="noopener noreferrer"
-                        class="social-link"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.linkedin.com/in/risto-toivanen/" target="_blank" rel="noopener noreferrer"
-                        class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="https://github.com/RistoT1" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/risto-toivanen/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.instagram.com/risto_toivanenn/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
             <div class="footer-section">
                 <h3>navigation</h3>
                 <ul class="footer-links">
-                    <li><a href="/">home</a></li>
-                    <li><a href="/?s=about">about</a></li>
-                    <li><a href="/?s=projects">work</a></li>
-                    <li><a href="/?s=contact">contact</a></li>
-                    <li><a href="/readmore">Read more</a></li>
-                    <li><a href="/taitaja">Taitaja</a></li>
+                    <li><a href="/?s=experience">Experience</a></li>
+                    <li><a href="/?s=projects">Projects</a></li>
+                    <li><a href="/?s=skills">Skills</a></li>
+                    <li><a href="/readmore">About me</a></li>
+                    <li><a href="/taitaja">Taitaja 2026</a></li>
                 </ul>
             </div>
             <div class="footer-section">
                 <h3>connect</h3>
                 <ul class="footer-links">
-                    <li><a href="mailto:ristotoiv.rt@gmail.com">email</a></li>
-                    <li><a href="tel:+358449787395">phone</a></li>
-                    <li><a href="https://drive.google.com/file/d/1XuYLmmuJxTBfRFIynlO6PkMmMc1jsiw5/view?usp=sharing"
-                            download>resume</a></li>
-                    <li><a href="https://www.linkedin.com/in/risto-toivanen/" target="_blank"
-                            rel="noopener noreferrer">linkedin</a></li>
+                    <li><a href="https://drive.google.com/file/d/1HNokIxW33pqDkPE_8aDiDTU9VhhWn1jz/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></li>
+                    <li><a href="mailto:ristotoiv.rt@gmail.com">Email</a></li>
+                    <li><a href="tel:+358449787395">Phone</a></li>
+                    <li><a href="https://www.linkedin.com/in/risto-toivanen/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a href="https://www.instagram.com/risto_toivanenn/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© 2025 risto toivanen. all rights reserved.</p>
+            <p>© 2026 risto toivanen. all rights reserved.</p>
         </div>
     </footer>
     <script type="module">

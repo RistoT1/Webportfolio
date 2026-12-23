@@ -1,6 +1,7 @@
 // Imports
 import { MainUI } from './main.js';
 import { Animations } from './animations.js';
+import { Stickers } from './stickers.js';
 import { Theme } from './theme.js';
 import { initContactForm } from './contact.js';
 import { NowPlaying } from './currentSong.js';
@@ -11,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     new MainUI(() => {
         // Initialize optional UI modules
         new Animations();
+        new Stickers();
         new Theme();
         initContactForm();
 
