@@ -1,0 +1,295 @@
+/* About page: photos first, words second */
+.about-hero,
+.orbit { background: #0d0b0e; color: #fff; }
+
+.about-hero h1,
+.orbit h2,
+.orbit-now,
+.build h2,
+.album-list h2,
+.journey h2,
+.journey b,
+.work-style h2 {
+    font-family: 'Anton', 'Arial Narrow', sans-serif;
+    font-weight: 400;
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+
+.build h2,
+.album-list h2,
+.journey h2,
+.work-style h2 { font-size: clamp(2.4rem, 6vw, 4.5rem); color: var(--color-text-main); }
+
+.journey,
+.work-style { padding: 7rem 2rem; }
+
+.build p, .journey p, .work-style p, .work-style li, .album p { font-size: 1rem; line-height: 1.65; }
+.journey p, .work-style p, .work-style li, .build p { color: var(--color-text-body); }
+
+/* top photo */
+.about-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: 100svh;
+    min-height: 520px;
+    padding: 0 2rem 2.5rem;
+    overflow: hidden;
+}
+
+.about-hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 16%;
+    filter: brightness(0.8);
+}
+
+.about-hero .container { position: relative; width: 100%; }
+.about-hero h1 { font-size: clamp(3.4rem, 13vw, 11rem); }
+.about-hero p { margin-top: 0.8rem; }
+
+/* ring of photo cards, placed by js/orbit.js */
+.orbit {
+    position: relative;
+    height: min(100svh, 860px);
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.orbit.dragging { cursor: grabbing; }
+
+.card {
+    --w: clamp(150px, 21vw, 300px);
+    position: absolute;
+    left: 50%;
+    top: 47%;
+    display: block;
+    width: var(--w);
+    aspect-ratio: 4 / 3;
+    margin: calc(var(--w) * -0.375) 0 0 calc(var(--w) * -0.5);
+    padding: 0;
+    border: 0;
+    background: var(--mount);
+    clip-path: url(#bend);
+    cursor: pointer;
+    will-change: transform;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #0d0b0e;
+    opacity: var(--shade, 0);
+}
+
+.card.mount-celica { --mount: #d9782d; }
+.card.mount-training { --mount: #2c8a4b; }
+.card.mount-japan { --mount: #c93a2e; }
+.card.mount-barcelona { --mount: #2f6db5; }
+.card.mount-farm { --mount: #d8ad3a; }
+
+.card img {
+    position: absolute;
+    inset: 0 0 0 18%;
+    width: 82%;
+    height: 100%;
+    object-fit: cover;
+    border: solid var(--mount);
+    border-width: calc(var(--w) * 0.06) calc(var(--w) * 0.025) calc(var(--w) * 0.06) 0;
+    pointer-events: none;
+}
+
+.card strong {
+    position: absolute;
+    left: calc(var(--w) * 0.025);
+    bottom: calc(var(--w) * 0.09);
+    font: 400 calc(var(--w) * 0.13) / 1 'Anton', 'Arial Narrow', sans-serif;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    text-align: left;
+    color: #fff;
+}
+
+.card:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+
+.orbit-title {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.orbit-title h2 { font-size: clamp(2rem, 5.4vw, 4.6rem); }
+.orbit-title p { font-size: 0.85rem; }
+
+.orbit-now {
+    position: absolute;
+    left: max(2rem, calc(50vw - 560px));
+    bottom: 1.5rem;
+    z-index: 300;
+    font-size: clamp(2.6rem, 7vw, 6rem);
+    pointer-events: none;
+}
+
+.row :is(img, video) { display: block; width: 100%; height: auto; }
+
+.row figcaption,
+.family figcaption { margin-top: 0.6rem; font-size: 0.85rem; line-height: 1.5; color: var(--color-text-body); }
+
+/* list of albums */
+.album-list { padding: 6rem 2rem 0; }
+.album-list ul { margin-top: 1.5rem; list-style: none; }
+.album-list li { border-bottom: 1px solid var(--color-line); }
+.album-list li:first-child { border-top: 1px solid var(--color-line); }
+
+.album-list button {
+    display: grid;
+    grid-template-columns: 1fr 11rem auto;
+    gap: 1.5rem;
+    align-items: center;
+    width: 100%;
+    padding: 1rem 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-main);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.album-list strong { font: 400 clamp(1.8rem, 3.4vw, 2.6rem) / 1.1 'Anton', 'Arial Narrow', sans-serif; text-transform: uppercase; }
+.album-list button:hover strong { color: var(--color-accent-text); }
+.count { font-size: 0.85rem; color: var(--color-text-body); }
+.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: clamp(20rem, 36vw, 29rem); }
+.thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+
+/* album intro: one photo, and the steps that change it (js/build.js) */
+.build .container { display: grid; grid-template-columns: 7fr 4fr; gap: 3.5rem; align-items: center; }
+.build-stage { position: relative; height: min(80svh, 46rem); }
+.build-stage > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.35s; }
+.build-stage .on { opacity: 1; }
+.build-story p { margin-top: 1rem; }
+.build-story ol { margin: 1.5rem 0 1rem; list-style: none; }
+
+.build-story li button {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0 0.5rem 0.9rem;
+    border: 0;
+    border-left: 2px solid var(--color-line);
+    background: none;
+    color: var(--color-text-body);
+    font: inherit;
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.build-story li b { display: block; font-size: 0.8rem; font-weight: 400; }
+.build-story li button:hover { color: var(--color-text-main); }
+.build-story li [aria-current] { border-color: var(--color-accent-text); color: var(--color-text-main); }
+
+@media (prefers-reduced-motion: reduce) { .build-stage > * { transition: none; } }
+
+/* years */
+.journey .container { display: grid; grid-template-columns: 4fr 7fr; gap: 4rem; align-items: start; }
+.journey-side { position: sticky; top: 6rem; }
+.journey-side img { display: block; width: 100%; max-width: 300px; margin-top: 1.5rem; }
+.journey ol { list-style: none; }
+.journey li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.5rem; padding: 1.8rem 0; border-top: 1px solid var(--color-line); }
+.journey li b { font-size: 2.4rem; color: var(--color-text-main); }
+
+.journey h3,
+.work-style h3 { margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600; color: var(--color-text-main); }
+
+.thirds { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 2.5rem; margin: 2rem 0 6rem; }
+.ahead { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; align-items: start; margin-top: 2rem; }
+.ahead ul { margin-top: 2rem; list-style: none; }
+.ahead li { padding: 0.6rem 0; border-top: 1px solid var(--color-line); }
+.family { max-width: 420px; }
+.family img { display: block; width: 100%; }
+
+/* albums */
+.album {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 4.5rem max(1.25rem, calc(50vw - 600px)) 4rem;
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-bg-end);
+    color: var(--color-text-main);
+}
+
+body:has(.album[open]) { overflow: hidden; }
+
+.album .build { padding: 0 0 4rem; }
+.album .build .container { max-width: none; padding: 0; }
+
+.row { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+.row figure { min-width: 0; }
+.album a { color: inherit; }
+
+.album-close,
+.album-next {
+    min-height: 44px;
+    padding: 0 1.2rem;
+    border: 1px solid currentColor;
+    background: var(--color-bg-end);
+    color: inherit;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.album-next { margin-top: 2rem; }
+.album-close { position: fixed; top: 1rem; right: 1.25rem; z-index: 3; }
+
+@media (max-width: 768px) {
+    .journey,
+    .work-style { padding: 5rem 1.25rem; }
+    .about-hero { padding: 0 1.25rem 2rem; }
+    .about-hero h1 { font-size: 21vw; }
+
+    .orbit { height: min(86svh, 700px); }
+    .card { --w: 46vw; top: 55%; }
+    .orbit-title { align-content: start; padding-top: 2.5rem; }
+    .orbit-title h2 { font-size: 3rem; }
+    .orbit-now { left: 1.25rem; }
+
+    .album-list { padding: 4rem 1.25rem 0; }
+    .album-list button { grid-template-columns: 1fr auto; gap: 0.8rem; }
+    .thumbs { grid-column: 1 / -1; width: 100%; }
+
+    /* heading, photo, dates: the photo and the dates fit on the screen together */
+    .build .container { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .build-stage { height: 52svh; }
+    .build-story { display: contents; }
+    .build-story :is(h2, p) { order: -1; margin: 0; }
+    .build-story ol { margin: 0; }
+
+    .journey .container,
+    .thirds,
+    .ahead { grid-template-columns: 1fr; gap: 2rem; }
+    .journey-side { position: static; }
+    .journey-side img { max-width: 220px; }
+    .journey li { grid-template-columns: 1fr; gap: 0.4rem; }
+    .row { gap: 8px; margin-bottom: 8px; }
+    .row:has(> :nth-child(3)) { flex-wrap: wrap; }
+    .row:has(> :nth-child(3)) figure:first-child { flex: 1 0 100% !important; }
+    .row:has(> :nth-child(4)) figure:nth-child(n) { flex: 1 0 calc(50% - 4px) !important; }
+}

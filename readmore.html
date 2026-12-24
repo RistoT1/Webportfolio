@@ -23,7 +23,9 @@
     <link rel="canonical" href="https://ristotoivanen.com/readmore">
     <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon.ico">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap">
     <link rel="stylesheet" href="../style/main.css">
+    <link rel="stylesheet" href="../style/about.css">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -72,211 +74,108 @@
         </div>
     </nav>
 
-    <section class="readmore-hero">
+    <header class="about-hero">
+        <img src="img/albums/tokyo-tower.jpg" width="1844" height="3200" alt="Risto next to a car, looking at Tokyo Tower at night" fetchpriority="high">
         <div class="container">
-            <div class="breadcrumb">
-                <a href="/">home</a>
-                <span>/</span>
-                <span>about me</span>
-            </div>
             <h1>More about me</h1>
-            <div class="hero-description-container">
-                <p class="hero-description">A deeper dive into my journey, passions, and what drives me as a developer
-                </p>
-            </div>
+            <p>I write code, fix an old Celica, train, and travel when I can.</p>
         </div>
+    </header>
+
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+        <clipPath id="bend" clipPathUnits="objectBoundingBox"><path d="M0 0 Q.5 .09 1 0 V.93 Q.5 1.02 0 .93Z"/></clipPath>
+    </svg>
+    <section class="orbit" aria-label="Beyond code">
+        <div class="ring">
+            <button type="button" class="card mount-celica" data-album="celica" aria-haspopup="dialog"><img src="img/albums/celica-edit.jpg" width="2000" height="1638" alt="" loading="lazy" style="object-position: 50% 60%"><strong>Celica</strong></button>
+            <button type="button" class="card mount-japan" data-album="japan" aria-haspopup="dialog"><img src="img/albums/tokyo-tower.jpg" width="1844" height="3200" alt="" loading="lazy" style="object-position: 50% 42%"><strong>Japan</strong></button>
+            <button type="button" class="card mount-training" data-album="training" aria-haspopup="dialog"><img src="img/albums/gym-dark.jpg" width="900" height="2324" alt="" loading="lazy" style="object-position: 50% 26%"><strong>Training</strong></button>
+            <button type="button" class="card mount-barcelona" data-album="barcelona" aria-haspopup="dialog"><img src="img/albums/sagrada.jpg" width="1400" height="3112" alt="" loading="lazy" style="object-position: 50% 30%"><strong>Barcelona</strong></button>
+            <button type="button" class="card mount-farm" data-album="farm" aria-haspopup="dialog"><img src="img/life/calf.jpg" width="900" height="1200" alt="" loading="lazy" style="object-position: 50% 30%"><strong>Farm</strong></button>
+            <button type="button" class="card mount-celica" data-album="celica" aria-haspopup="dialog"><img src="img/albums/build-garage.jpg" width="1500" height="938" alt="" loading="lazy" style="object-position: 50% 50%"><strong>Celica</strong></button>
+            <button type="button" class="card mount-japan" data-album="japan" aria-haspopup="dialog"><img src="img/albums/torii.jpg" width="900" height="1954" alt="" loading="lazy" style="object-position: 50% 50%"><strong>Japan</strong></button>
+            <button type="button" class="card mount-barcelona" data-album="barcelona" aria-haspopup="dialog"><img src="img/albums/beach.jpg" width="800" height="1776" alt="" loading="lazy" style="object-position: 50% 48%"><strong>Barcelona</strong></button>
+            <button type="button" class="card mount-training" data-album="training" aria-haspopup="dialog"><img src="img/albums/bench-poster.jpg" width="720" height="1280" alt="" loading="lazy" style="object-position: 50% 68%"><strong>Training</strong></button>
+            <button type="button" class="card mount-farm" data-album="farm" aria-haspopup="dialog"><img src="img/albums/tractor.jpg" width="800" height="450" alt="" loading="lazy" style="object-position: 50% 60%"><strong>Farm</strong></button>
+            <button type="button" class="card mount-celica" data-album="celica" aria-haspopup="dialog"><img src="img/albums/celica-wheel.jpg" width="900" height="1952" alt="" loading="lazy" style="object-position: 50% 45%"><strong>Celica</strong></button>
+            <button type="button" class="card mount-japan" data-album="japan" aria-haspopup="dialog"><img src="img/albums/daikoku.jpg" width="640" height="1388" alt="" loading="lazy" style="object-position: 50% 66%"><strong>Japan</strong></button>
+        </div>
+        <div class="orbit-title">
+            <h2>Beyond code</h2>
+            <p>Drag to spin, click to open</p>
+        </div>
+        <p class="orbit-now" aria-hidden="true"></p>
     </section>
 
-    <section class="journey-section">
+    <section class="journey">
         <div class="container">
-            <div class="section-header">
+            <div class="journey-side">
                 <h2>My journey</h2>
-                <div class="section-line"></div>
+                <img src="img/me/about.jpg" width="1000" height="1000" alt="Risto Toivanen" loading="lazy">
             </div>
-            <div class="journey-content-wrapper">
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-year">2022</div>
-                        <div class="timeline-content">
-                            <h3>The beginning</h3>
-                            <p>I started my coding journey with simple Python and C# YouTube tutorials. My main
-                                attention
-                                was on creating games. Back then, my projects were small and my code was often very
-                                inconsistent, but I loved figuring things out in my own way.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-year">2023</div>
-                        <div class="timeline-content">
-                            <h3>Started finding interest in Web Development</h3>
-                            <p>I started getting the hang of coding, but my interest in game-making decreased, so I
-                                shifted
-                                to learning web development. Around this time, my code started getting a bit cleaner,
-                                and I
-                                learned a lot of HTML and basic CSS. I didn't code as much during this period, but it
-                                laid a
-                                solid foundation for me.</p>
-                        </div>
-                    </div>
-                    <div class="risto-pic-container">
-                        <div class="risto-pic">
-                            <img src="img/me/about.jpg" alt="Risto Toivanen" loading="lazy">
-                        </div>
-                        <p class="img-alt"> -Risto Toivanen</p>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-year">2024</div>
-                        <div class="timeline-content">
-                            <h3>Started studies at Sakky</h3>
-                            <p>During this time, I already had a strong foundation in coding, so while we studied C# and
-                                HTML at school, I had already shifted my interests to JavaScript and PHP</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-year">2025</div>
-                        <div class="timeline-content">
-                            <h3>Second Year</h3>
-                            <p>I was in my second year at Sakky, I learned a lot of SQL and how to integrate front-end with
-                                AJAX. At then, I was coding more than I ever have before. I often tried to code at least two
-                                hours
-                                every day on top of school work.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-year">2026</div>
-                        <div class="timeline-content">
-                            <h3>Taitaja gold and first developer job</h3>
-                            <p>I won the Taitaja web development competition, and after an internship I started an apprenticeship at TCD Consulting and Research Oy in June. It led to an employment contract in November. In October I built a voice agent with two classmates at the SOTE AI Hackathon in Espoo. Over the summer I worked close to 60 hours a week between software and retail, helped on my parents' farm, and then used my holiday days for a trip to Japan. My work at TCD ended in December because of military service from January 2027. After my service I plan to earn an Azure certification.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <ol>
+                <li><b>2022</b><div><h3>The beginning</h3><p>I started my coding journey with simple Python and C# YouTube tutorials. My main attention was on creating games. Back then, my projects were small and my code was often very inconsistent, but I loved figuring things out in my own way.</p></div></li>
+                <li><b>2023</b><div><h3>Started finding interest in Web Development</h3><p>I started getting the hang of coding, but my interest in game-making decreased, so I shifted to learning web development. Around this time, my code started getting a bit cleaner, and I learned a lot of HTML and basic CSS. I didn't code as much during this period, but it laid a solid foundation for me.</p></div></li>
+                <li><b>2024</b><div><h3>Started studies at Sakky</h3><p>During this time, I already had a strong foundation in coding, so while we studied C# and HTML at school, I had already shifted my interests to JavaScript and PHP</p></div></li>
+                <li><b>2025</b><div><h3>Second Year</h3><p>I was in my second year at Sakky, I learned a lot of SQL and how to integrate front-end with AJAX. At then, I was coding more than I ever have before. I often tried to code at least two hours every day on top of school work.</p></div></li>
+                <li><b>2026</b><div><h3>Taitaja gold and first developer job</h3><p>I won the Taitaja web development competition, and after an internship I started an apprenticeship at TCD Consulting and Research Oy in June. It led to an employment contract in November. In October I built a voice agent with two classmates at the SOTE AI Hackathon in Espoo. Over the summer I worked close to 60 hours a week between software and retail, helped on my parents' farm, and then used my holiday days for a trip to Japan. My work at TCD ended in December because of military service from January 2027. After my service I plan to earn an Azure certification and keep working in software. I also aim to study electrical and automation engineering at a university of applied sciences, expanding my expertise from software to larger-scale systems and projects.</p></div></li>
+            </ol>
         </div>
     </section>
 
-    <section class="philosophy-section">
+    <section class="album-list" aria-labelledby="albums-title">
         <div class="container">
-            <div class="philosophy-grid">
-                <div class="philosophy-text">
-                    <div class="section-header">
-                        <h2>My approach</h2>
-                        <div class="section-line"></div>
-                    </div>
-                    <div class="philosophy-content">
-                        <div class="philosophy-item">
-                            <h3>Simplicity first</h3>
-                            <p>I believe the best solutions are often the simplest ones. Clean, readable code is more
-                                valuable than clever complexity. If it works and others can understand it, that's a win
-                                in my opinion.
-                            </p>
-                        </div>
-                        <div class="philosophy-item">
-                            <h3>Practical learning</h3>
-                            <p>I learn best by building things. In every project I create, I try to learn something new.
-                                Theory is important, but for me practice makes it stick.
-                            </p>
-                        </div>
-                        <div class="philosophy-item">
-                            <h3>User-centered thinking</h3>
-                            <p>Technology should make life easier, not more complicated. I always try to think from the
-                                user's perspective—what do they actually need, and how can I deliver that in the most
-                                straightforward way? For example, many websites have far too many steps or unnecessary
-                                sections, making simple tasks like changing an order unnecessarily complicated.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <h2 id="albums-title">Albums</h2>
+            <ul>
+                <li><button type="button" data-album="celica" aria-haspopup="dialog">
+                    <strong>Celica</strong>
+                    <span class="count">8 photos, 1 video</span>
+                    <span class="thumbs"><img src="img/albums/celica-field.jpg" width="720" height="660" alt="" loading="lazy"><img src="img/albums/build-sanded.jpg" width="1000" height="1050" alt="" loading="lazy"><img src="img/albums/build-black.jpg" width="1500" height="866" alt="" loading="lazy"><img src="img/albums/celica-edit.jpg" width="2000" height="1638" alt="" loading="lazy"></span>
+                </button></li>
+                <li><button type="button" data-album="japan" aria-haspopup="dialog">
+                    <strong>Japan</strong>
+                    <span class="count">34 photos</span>
+                    <span class="thumbs"><img src="img/albums/tokyo-tower.jpg" width="1844" height="3200" alt="" loading="lazy" style="object-position: 50% 35%"><img src="img/albums/daikoku.jpg" width="640" height="1388" alt="" loading="lazy" style="object-position: 50% 70%"><img src="img/albums/ramen.jpg" width="800" height="1422" alt="" loading="lazy"><img src="img/albums/torii.jpg" width="900" height="1954" alt="" loading="lazy"></span>
+                </button></li>
+                <li><button type="button" data-album="barcelona" aria-haspopup="dialog">
+                    <strong>Barcelona</strong>
+                    <span class="count">12 photos, 1 video</span>
+                    <span class="thumbs"><img src="img/albums/sagrada.jpg" width="1400" height="3112" alt="" loading="lazy" style="object-position: 50% 30%"><img src="img/albums/beach.jpg" width="800" height="1776" alt="" loading="lazy" style="object-position: 50% 50%"><img src="img/albums/campnou.jpg" width="640" height="1388" alt="" loading="lazy"><img src="img/albums/bcn-cascada.jpg" width="1200" height="1200" alt="" loading="lazy"></span>
+                </button></li>
+                <li><button type="button" data-album="training" aria-haspopup="dialog">
+                    <strong>Training</strong>
+                    <span class="count">3 photos, 2 videos</span>
+                    <span class="thumbs"><img src="img/albums/gym-dark.jpg" width="900" height="2324" alt="" loading="lazy" style="object-position: 50% 22%"><img src="img/albums/bench-poster.jpg" width="720" height="1280" alt="" loading="lazy" style="object-position: 50% 68%"><img src="img/albums/gym-friends.jpg" width="800" height="1240" alt="" loading="lazy"><img src="img/albums/gym-food.jpg" width="800" height="1066" alt="" loading="lazy"></span>
+                </button></li>
+                <li><button type="button" data-album="farm" aria-haspopup="dialog">
+                    <strong>Farm</strong>
+                    <span class="count">3 photos</span>
+                    <span class="thumbs"><img src="img/life/calf.jpg" width="900" height="1200" alt="" loading="lazy"><img src="img/albums/celica-farm.jpg" width="1000" height="1100" alt="" loading="lazy"><img src="img/albums/tractor.jpg" width="800" height="450" alt="" loading="lazy"></span>
+                </button></li>
+            </ul>
         </div>
     </section>
 
-    <section class="interests-section">
+    <section class="work-style">
         <div class="container">
-            <div class="section-header">
-                <h2>Beyond code</h2>
-                <div class="section-line"></div>
+            <h2>My approach</h2>
+            <div class="thirds">
+                <div><h3>Simplicity first</h3><p>I believe the best solutions are often the simplest ones. Clean, readable code is more valuable than clever complexity. If it works and others can understand it, that's a win in my opinion.</p></div>
+                <div><h3>Practical learning</h3><p>I learn best by building things. In every project I create, I try to learn something new. Theory is important, but for me practice makes it stick.</p></div>
+                <div><h3>User-centered thinking</h3><p>Technology should make life easier, not more complicated. I always try to think from the user's perspective—what do they actually need, and how can I deliver that in the most straightforward way? For example, many websites have far too many steps or unnecessary sections, making simple tasks like changing an order unnecessarily complicated.</p></div>
             </div>
-            <div class="interests-container">
-                <div class="interest-card">
-                    <div class="interest-text">
-                        <div class="interest-icon">
-                            <i class="fas fa-dumbbell"></i>
-                        </div>
-                        <h3>Fitness & health</h3>
-                        <p>Regular gym sessions help me stay focused and energized. I also climb indoors and run, usually 10 to 20 km. In April 2026 one of those runs turned into my first full marathon.</p>
-                        <p>I have played competitive football for KuPS (Kuopion
-                            Palloseura), Boys U17 first division at highest⚽</p>
-                        <p class="img-alt"> -In the photo me and my friends. The one on the left is Justus. Also, go
-                            check out his <a href="https://github.com/Justus45">GitHub</a>!</p>
-                    </div>
-                </div>
-                <div class="interest-card">
-                    <img class="interest-img" src="../img/gym2.jpg" alt="Me and The boys On the gym" loading="lazy">
-                </div>
-                <div class="interest-card left">
-                    <img class="interest-img" src="../img/Family.jpg" alt="Me and my family" loading="lazy">
-                </div>
-                <div class="interest-card">
-                    <div class="interest-text">
-                        <div class="interest-icon">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <h3>Social connections</h3>
-                        <p>Spending time with friends and family keeps me motivated. Meaningful conversations and shared
-                            experiences are some of life's greatest joys for me.</p>
-                        <p class="img-alt"> -In the photo me and my family</p>
-                    </div>
-                </div>
-                <div class="interest-card">
-                    <div class="interest-text">
-                        <div class="interest-icon"><i class="fas fa-car"></i></div>
-                        <h3>Cars & photos</h3>
-                        <p>I love cars, and in summer 2026 I got one of my own to work on. I also love photo editing.</p>
-                    </div>
-                </div>
-                <div class="interest-card">
-                    <img class="interest-img" src="img/life/car.jpg" alt="My black project car at sunset" loading="lazy">
-                </div>
-                <div class="interest-card">
-                    <img class="interest-img" src="img/life/calf.jpg" alt="A calf at the farm" loading="lazy">
-                </div>
-                <div class="interest-card">
-                    <div class="interest-text">
-                        <div class="interest-icon"><i class="fas fa-tractor"></i></div>
-                        <h3>Life on the farm</h3>
-                        <p>I've worked on my parents' farm, and I still help whenever I have time. In summer that means hay season and a lot of tractor hours.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="future-section">
-        <div class="container future-container">
-            <div class="future-content">
-                <div class="section-header">
-                    <h2>Looking ahead</h2>
-                    <div class="section-line"></div>
-                </div>
-                <div class="future-text">
-                    <p>I'm genuinely excited about where my development journey is heading. My focus is on building
-                        solid, lasting fundamentals while staying curious about new technologies and different ways
-                        of working.</p>
-                    <p>More than anything, I'm looking for a long-term place to grow — a team where I can keep
-                        learning, take on real and increasingly complex projects, and become a better developer over
-                        time.</p>
-                    <p>The best part about being a developer is that there's always something new to learn, always a
-                        better way to solve a problem, and always an opportunity to build something.</p>
-                </div>
-                <div class="future-goals">
-                    <h3>Current focus areas</h3>
-                    <ul class="goals-list">
-                        <li>Keep building real projects</li>
-                        <li>Learning Azure (Microsoft's cloud) and server management</li>
-                        <li>Going deeper into .NET</li>
-                        <li>Learning system design & architecture fundamentals</li>
+            <h2>Looking ahead</h2>
+            <div class="ahead">
+                <div>
+                    <p>After my military service, I'm looking for a long-term place to grow: a team where I can keep learning, take on increasingly complex projects and broaden my expertise from software to larger systems.</p>
+                    <ul>
+                        <li>Deepen my Azure expertise and earn a certification</li>
+                        <li>Study electrical and automation engineering at a university of applied sciences</li>
+                        <li>Understand AI more deeply and build features that people use in their daily work</li>
+                        <li>Continue building projects from system design to production</li>
                     </ul>
                 </div>
+                <figure class="family"><img src="img/Family.jpg" width="1200" height="1600" alt="Me and my family" loading="lazy"><figcaption>Spending time with friends and family keeps me motivated.</figcaption></figure>
             </div>
         </div>
     </section>
@@ -285,8 +184,7 @@
         <div class="container">
             <div class="connect-content">
                 <h2>Let's connect</h2>
-                <p>Thanks for taking the time to learn more about me. If you'd like to chat about development,
-                    collaborate on a project, or just say hello, I'd love to hear from you✌🏻</p>
+                <p>Now you know everything you need to know about me, and probably a bit more. Now it's your turn! Tell me about your project, ask me anything, or just say hello✌🏻</p>
                 <div class="connect-actions">
                     <a href="/?s=contact" class="connect-button primary">Get in touch</a>
                     <a href="/?s=projects" class="connect-button secondary">View my work</a>
@@ -294,6 +192,252 @@
             </div>
         </div>
     </section>
+
+    <dialog class="album" id="album-celica" aria-labelledby="album-celica-title">
+        <button type="button" class="album-close">Close</button>
+        <div class="build">
+            <div class="container">
+                <div class="build-stage">
+                    <img src="img/albums/celica-field.jpg" width="720" height="660" alt="The Celica by a field at sunset" loading="lazy">
+                    <img src="img/albums/build-door.jpg" width="900" height="1124" alt="The Celica in the garage doorway with its boot open" loading="lazy">
+                    <img src="img/albums/build-sanded.jpg" width="1000" height="1050" alt="The back of the Celica with its paint sanded grey" loading="lazy">
+                    <img src="img/albums/build-taped.jpg" width="900" height="1950" alt="The Celica with its windows and wheels covered for painting" loading="lazy">
+                    <img src="img/albums/build-black.jpg" width="1500" height="866" alt="The freshly painted black Celica" loading="lazy">
+                    <img src="img/albums/celica-edit.jpg" width="2000" height="1638" alt="The black Celica on snow at sunset with its lights up" loading="lazy" class="on">
+                </div>
+                <div class="build-story">
+                    <h2 id="album-celica-title">The Celica</h2>
+                    <p>A T180 Toyota with pop-up lights, and my project car. In 2026 I sanded it down and painted it black again.</p>
+                    <ol>
+                        <li><button type="button"><b>Summer</b> How it looked before I started.</button></li>
+                        <li><button type="button"><b>27 September</b> Into the garage.</button></li>
+                        <li><button type="button"><b>25 October</b> Sanded down.</button></li>
+                        <li><button type="button"><b>November</b> Taped up for paint.</button></li>
+                        <li><button type="button"><b>November</b> Black again.</button></li>
+                        <li><button type="button" aria-current="true"><b>14 December</b> Back outside.</button></li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <figure style="flex: 1.091"><img src="img/albums/celica-field.jpg" width="720" height="660" alt="The Celica by a field at sunset" loading="lazy"></figure>
+            <figure style="flex: 0.801"><img src="img/albums/build-door.jpg" width="900" height="1124" alt="The Celica in the garage doorway" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 1.599"><img src="img/albums/build-garage.jpg" width="1500" height="938" alt="The Celica in the garage with its lights on" loading="lazy"></figure>
+            <figure style="flex: 0.952"><img src="img/albums/build-sanded.jpg" width="1000" height="1050" alt="The back of the Celica sanded grey" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 0.462"><img src="img/albums/build-taped.jpg" width="900" height="1950" alt="The Celica covered for painting" loading="lazy"></figure>
+            <figure style="flex: 1.732"><img src="img/albums/build-black.jpg" width="1500" height="866" alt="The freshly painted black Celica" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 1.778"><video src="img/albums/celica.mp4" poster="img/albums/celica-poster.jpg" width="1280" height="720" aria-label="The black Celica driving on snow" muted loop playsinline preload="none"></video></figure>
+            <figure style="flex: 0.461"><img src="img/albums/celica-wheel.jpg" width="900" height="1952" alt="Steering wheel and purple footwell lights" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 1.221"><img src="img/albums/celica-edit.jpg" width="2000" height="1638" alt="The black Celica on snow at sunset" loading="lazy"></figure>
+        </div>
+        <button type="button" class="album-next" data-album="training">Next: Training</button>
+    </dialog>
+    <dialog class="album" id="album-training" aria-labelledby="album-training-title">
+        <button type="button" class="album-close">Close</button>
+        <div class="build">
+            <div class="container">
+                <div class="build-stage">
+                    <img src="img/albums/gym-dark.jpg" width="900" height="2324" alt="Risto taking a mirror photo at the gym" loading="lazy" class="on">
+                    <video src="img/albums/bench.mp4" poster="img/albums/bench-poster.jpg" width="720" height="1280" aria-label="Risto bench pressing 100 kg" muted loop playsinline preload="none"></video>
+                    <video src="img/albums/muscle-up.mp4" poster="img/albums/muscle-up-poster.jpg" width="720" height="1280" aria-label="Risto doing a muscle-up" muted loop playsinline preload="none"></video>
+                    <img src="img/albums/gym-friends.jpg" width="800" height="1240" alt="Risto and two friends at the gym" loading="lazy">
+                    <img src="img/albums/gym-food.jpg" width="800" height="1066" alt="Vegetables and strips of meat in two pans" loading="lazy">
+                </div>
+                <div class="build-story">
+                    <h2 id="album-training-title">Training</h2>
+                    <p>Regular gym sessions help me stay focused and energized. I also climb indoors and run, usually 10 to 20 km. In April 2026 I ran my first full marathon. I have also played football in KuPS Boys U17, in the first division.</p>
+                    <ol>
+                        <li><button type="button" aria-current="true"><b>Gym</b> Regular sessions.</button></li>
+                        <li><button type="button"><b>100 kg bench</b> Moves better now ;)</button></li>
+                        <li><button type="button"><b>"Muscle-up"</b> Not my prettiest one.</button></li>
+                        <li><button type="button"><b>Friends</b> Justus is on the left.</button></li>
+                        <li><button type="button"><b>Food</b> Love cooking.</button></li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <figure style="flex: 0.387"><img src="img/albums/gym-dark.jpg" width="900" height="2324" alt="Risto taking a mirror photo at the gym" loading="lazy"></figure>
+            <figure style="flex: 0.562"><video src="img/albums/muscle-up.mp4" poster="img/albums/muscle-up-poster.jpg" width="720" height="1280" aria-label="Risto doing a muscle-up" muted loop playsinline preload="none"></video></figure>
+            <figure style="flex: 0.562"><video src="img/albums/bench.mp4" poster="img/albums/bench-poster.jpg" width="720" height="1280" aria-label="Risto bench pressing 100 kg" muted loop playsinline preload="none"></video></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 0.645"><img src="img/albums/gym-friends.jpg" width="800" height="1240" alt="Risto and two friends at the gym" loading="lazy"><figcaption>On the left is Justus. Go check out his <a href="https://github.com/Justus45" target="_blank" rel="noopener noreferrer">GitHub</a>!</figcaption></figure>
+            <figure style="flex: 0.75"><img src="img/albums/gym-food.jpg" width="800" height="1066" alt="Vegetables and strips of meat in two pans" loading="lazy"></figure>
+        </div>
+        <button type="button" class="album-next" data-album="japan">Next: Japan</button>
+    </dialog>
+
+    <dialog class="album" id="album-japan" aria-labelledby="album-japan-title">
+        <button type="button" class="album-close">Close</button>
+        <div class="build">
+            <div class="container">
+                <div class="build-stage">
+                    <img src="img/albums/jp-wing.jpg" width="900" height="1950" alt="Airplane wing above green fields" loading="lazy">
+                    <img src="img/albums/jp-alley.jpg" width="900" height="1954" alt="A narrow alley with small bars" loading="lazy">
+                    <img src="img/albums/torii.jpg" width="900" height="1954" alt="A red torii gate standing in Lake Ashi" loading="lazy">
+                    <img src="img/albums/jp-neon.jpg" width="900" height="1952" alt="Neon signs reflected in the Dotonbori canal" loading="lazy">
+                    <img src="img/albums/jp-gates.jpg" width="900" height="1954" alt="A tunnel of orange torii gates" loading="lazy">
+                    <img src="img/albums/jp-rx7.jpg" width="900" height="1954" alt="An orange and black Mazda RX-7 on display" loading="lazy">
+                    <img src="img/albums/tokyo-tower.jpg" width="1844" height="3200" alt="Risto next to a car with Tokyo Tower behind" loading="lazy" class="on">
+                </div>
+                <div class="build-story">
+                    <h2 id="album-japan-title">Japan</h2>
+                    <p>My holiday after a summer of work: Tokyo, Hakone, Osaka and Kyoto. Temples by day, cars and ramen by night.</p>
+                    <ol>
+                        <li><button type="button"><b>3 September</b> Almost there.</button></li>
+                        <li><button type="button"><b>5 September</b> Side streets of Tokyo.</button></li>
+                        <li><button type="button"><b>6 September</b> The gate at Lake Ashi, Hakone.</button></li>
+                        <li><button type="button"><b>7 September</b> Osaka at night.</button></li>
+                        <li><button type="button"><b>8 September</b> Fushimi Inari, Kyoto.</button></li>
+                        <li><button type="button"><b>9 September</b> Cars, of course.</button></li>
+                        <li><button type="button" aria-current="true"><b>Tokyo</b> Tokyo Tower at night.</button></li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <figure style="flex: 13.33"><img src="img/albums/jp-skywalk.jpg" width="1600" height="1200" alt="Risto on a glass walkway high above the city lights" loading="lazy"></figure>
+            <figure style="flex: 5.76"><img src="img/albums/tokyo-tower.jpg" width="1844" height="3200" alt="Risto next to a car with Tokyo Tower behind" loading="lazy"></figure>
+            <figure style="flex: 4.62"><img src="img/albums/jp-wing.jpg" width="900" height="1950" alt="Airplane wing above green fields" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 4.61"><img src="img/albums/jp-rain.jpg" width="900" height="1952" alt="A wet street at night" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-arcade.jpg" width="900" height="1954" alt="A row of claw machines" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-alley.jpg" width="900" height="1954" alt="A narrow alley with small bars" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-path.jpg" width="900" height="1952" alt="A stone path to a red torii gate" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 21.68"><img src="img/albums/jp-pier.jpg" width="1600" height="738" alt="A long pier on a misty lake" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/torii.jpg" width="900" height="1954" alt="A red torii gate standing in Lake Ashi" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-forest.jpg" width="900" height="1952" alt="An old stone path in a forest" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 4.61"><img src="img/albums/jp-train.jpg" width="900" height="1952" alt="A red train passing a house on a hill" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-osaka-day.jpg" width="900" height="1952" alt="A shopping street in Osaka" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-taxi.jpg" width="900" height="1952" alt="A black Japanese taxi" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-canal.jpg" width="900" height="1952" alt="A canal between lit buildings at night" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 4.61"><img src="img/albums/jp-castle.jpg" width="900" height="1952" alt="Osaka Castle" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-neon.jpg" width="900" height="1952" alt="Neon signs reflected in the Dotonbori canal" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-mall.jpg" width="900" height="1952" alt="A covered shopping street" loading="lazy"></figure>
+            <figure style="flex: 5.62"><img src="img/albums/osaka.jpg" width="900" height="1600" alt="Risto under a lit tower in Osaka" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 4.61"><img src="img/albums/jp-pagoda.jpg" width="900" height="1952" alt="A pagoda against dark clouds" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-steps.jpg" width="900" height="1952" alt="Stone steps up to a temple" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-gates.jpg" width="900" height="1954" alt="A tunnel of orange torii gates" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-bamboo.jpg" width="900" height="1952" alt="A bamboo forest" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 4.61"><img src="img/albums/jp-gates-small.jpg" width="900" height="1952" alt="Small torii gates by a forest path" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-shrine.jpg" width="900" height="1954" alt="A small shrine behind an orange gate" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-lights.jpg" width="900" height="1952" alt="A path between glowing patterned pillars" loading="lazy"></figure>
+            <figure style="flex: 5.63"><img src="img/albums/ramen.jpg" width="800" height="1422" alt="A bowl of ramen" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 4.61"><img src="img/albums/jp-dolphin.jpg" width="900" height="1952" alt="A dolphin under water" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-fish.jpg" width="900" height="1952" alt="A blue tang in an aquarium" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-penguins.jpg" width="900" height="1952" alt="Penguins on rocks" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-seal.jpg" width="900" height="1952" alt="A seal resting by the water" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 4.61"><img src="img/albums/jp-skyline-front.jpg" width="900" height="1952" alt="A blue Nissan Skyline with blue underglow" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-rx7.jpg" width="900" height="1954" alt="An orange and black Mazda RX-7 on display" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/jp-skyline-back.jpg" width="900" height="1952" alt="The round tail lights of a blue Nissan Skyline" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/daikoku.jpg" width="640" height="1388" alt="A night car meet at Daikoku" loading="lazy"></figure>
+        </div>
+        <button type="button" class="album-next" data-album="barcelona">Next: Barcelona</button>
+    </dialog>
+
+    <dialog class="album" id="album-barcelona" aria-labelledby="album-barcelona-title">
+        <button type="button" class="album-close">Close</button>
+        <div class="build">
+            <div class="container">
+                <div class="build-stage">
+                    <img src="img/albums/campnou.jpg" width="640" height="1388" alt="The pitch at Camp Nou before a match" loading="lazy" class="on">
+                    <img src="img/albums/bcn-shore.jpg" width="1200" height="1200" alt="A sandy beach with the city behind" loading="lazy">
+                    <img src="img/albums/bcn-cascada.jpg" width="1200" height="1200" alt="The Cascada fountain and its pond in Ciutadella Park" loading="lazy">
+                    <img src="img/albums/sagrada.jpg" width="1400" height="3112" alt="The Sagrada Família against a blue sky" loading="lazy">
+                    <img src="img/albums/bcn-pergola.jpg" width="1000" height="1332" alt="Benches under a pergola with pink flowers" loading="lazy">
+                </div>
+                <div class="build-story">
+                    <h2 id="album-barcelona-title">Barcelona</h2>
+                    <p>A Champions League night at Camp Nou, and a few days around the city. ¡Visca el Barça!</p>
+                    <ol>
+                        <li><button type="button" aria-current="true"><b>3 November</b> A Champions League night at Camp Nou.</button></li>
+                        <li><button type="button"><b>4 November</b> Morning by the sea.</button></li>
+                        <li><button type="button"><b>4 November</b> A walk in Ciutadella Park.</button></li>
+                        <li><button type="button"><b>4 November</b> Sagrada Família.</button></li>
+                        <li><button type="button"><b>5 November</b> The gardens.</button></li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <figure style="flex: 4.5"><img src="img/albums/sagrada.jpg" width="1400" height="3112" alt="The Sagrada Família against a blue sky" loading="lazy"></figure>
+            <figure style="flex: 4.5"><img src="img/albums/beach.jpg" width="800" height="1776" alt="Risto on a beach with arms spread" loading="lazy"></figure>
+            <figure style="flex: 4.61"><img src="img/albums/campnou.jpg" width="640" height="1388" alt="The pitch at Camp Nou before a match" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 0.957"><img src="img/albums/bcn-arc.jpg" width="1200" height="1254" alt="The red brick Arc de Triomf" loading="lazy"></figure>
+            <figure style="flex: 0.562"><video src="img/albums/bcn-warmup.mp4" poster="img/albums/bcn-warmup-poster.jpg" width="720" height="1280" aria-label="Players warming up at Camp Nou" muted loop playsinline preload="none"></video></figure>
+            <figure style="flex: 0.751"><img src="img/albums/bcn-port.jpg" width="1000" height="1332" alt="An ornate white building by the port" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 1.000"><img src="img/albums/bcn-cascada.jpg" width="1200" height="1200" alt="The Cascada fountain and its pond" loading="lazy"></figure>
+            <figure style="flex: 0.751"><img src="img/albums/bcn-stairs.jpg" width="1000" height="1332" alt="Stone stairs up to the Cascada fountain" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 1.911"><img src="img/albums/goose.jpg" width="1078" height="564" alt="A goose standing in a pond" loading="lazy"></figure>
+            <figure style="flex: 0.75"><img src="img/albums/pond.jpg" width="800" height="1066" alt="Risto leaning on a railing by a pond" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 1.000"><img src="img/albums/bcn-shore.jpg" width="1200" height="1200" alt="A sandy beach with the city behind" loading="lazy"></figure>
+            <figure style="flex: 0.751"><img src="img/albums/bcn-pergola.jpg" width="1000" height="1332" alt="Benches under a pergola with pink flowers" loading="lazy"></figure>
+            <figure style="flex: 1.000"><img src="img/albums/bcn-dinner.jpg" width="1200" height="1200" alt="A large pan of food and two glasses on a restaurant table" loading="lazy"></figure>
+        </div>
+        <button type="button" class="album-next" data-album="farm">Next: Farm</button>
+    </dialog>
+
+    <dialog class="album" id="album-farm" aria-labelledby="album-farm-title">
+        <button type="button" class="album-close">Close</button>
+        <div class="build">
+            <div class="container">
+                <div class="build-stage">
+                    <img src="img/life/calf.jpg" width="900" height="1200" alt="Evita the calf at the farm" loading="lazy" class="on">
+                    <img src="img/albums/tractor.jpg" width="800" height="450" alt="Hay bales on a field, seen from the tractor" loading="lazy">
+                    <img src="img/albums/celica-farm.jpg" width="1000" height="1100" alt="The sanded Celica in a muddy yard in front of a green tractor" loading="lazy">
+                </div>
+                <div class="build-story">
+                    <h2 id="album-farm-title">Farm</h2>
+                    <p>I've worked on my parents' farm, and I still help whenever I have time. In summer that means hay season and a lot of tractor hours.</p>
+                    <ol>
+                        <li><button type="button" aria-current="true">Evita</button></li>
+                        <li><button type="button">Hay season</button></li>
+                        <li><button type="button">Cellu X John Deere</button></li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <figure style="flex: 0.75"><img src="img/life/calf.jpg" width="900" height="1200" alt="Evita the calf at the farm" loading="lazy"></figure>
+            <figure style="flex: 0.909"><img src="img/albums/celica-farm.jpg" width="1000" height="1100" alt="The sanded Celica in a muddy yard in front of a green tractor" loading="lazy"></figure>
+        </div>
+        <div class="row">
+            <figure style="flex: 1.778"><img src="img/albums/tractor.jpg" width="800" height="450" alt="Hay bales on a field, seen from the tractor" loading="lazy"></figure>
+        </div>
+        <button type="button" class="album-next" data-album="celica">Next: Celica</button>
+    </dialog>
 
     <footer class="footer">
         <div class="footer-content">
@@ -334,9 +478,15 @@
     <script type="module">
         import { Theme } from '../js/theme.js';
         import { MainUI } from '../js/main.js';
+        import { Albums } from '../js/albums.js';
+        import { Orbit } from '../js/orbit.js';
+        import { Build } from '../js/build.js';
 
         new Theme();
         new MainUI();
+        new Albums();
+        new Orbit(document.querySelector('.orbit'));
+        document.querySelectorAll('.build').forEach((intro) => new Build(intro));
     </script>
 </body>
 

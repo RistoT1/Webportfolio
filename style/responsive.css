@@ -217,12 +217,8 @@
     html {
         scroll-behavior: auto;
     }
-
     .story-chapter,
-    .story-summary,
-    .timeline-item,
-    .interest-card,
-    .philosophy-item {
+    .story-summary {
         opacity: 1 !important;
         transform: none !important;
     }
