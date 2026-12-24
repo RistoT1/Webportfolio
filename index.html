@@ -5,32 +5,65 @@
 <head>
     <script type="application/ld+json">
     {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Risto Toivanen",
-    "url": "https://ristotoivanen.com",
-    "jobTitle": "Software Developer",
-    "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Kuopio",
-    "addressCountry": "Finland"
-    },
-    "sameAs": [
-    "https://github.com/RistoT1",
-    "https://www.linkedin.com/in/risto-toivanen/",
-    "https://www.instagram.com/risto_toivanenn/"
-    ]
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://ristotoivanen.com/#website",
+                "name": "Risto Toivanen",
+                "url": "https://ristotoivanen.com/",
+                "inLanguage": "en"
+            },
+            {
+                "@type": "Person",
+                "@id": "https://ristotoivanen.com/#risto",
+                "name": "Risto Toivanen",
+                "url": "https://ristotoivanen.com/",
+                "image": "https://ristotoivanen.com/img/myFace.jpg",
+                "jobTitle": "Software Developer",
+                "description": "Software developer from Kuopio, Finland. I build data and web applications with .NET, Azure and JavaScript. Taitaja 2026 gold medalist in web development.",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Kuopio",
+                    "addressCountry": "FI"
+                },
+                "alumniOf": {
+                    "@type": "EducationalOrganization",
+                    "name": "Savon ammattiopisto"
+                },
+                "award": "Taitaja 2026 gold medal, web development",
+                "knowsAbout": [
+                    "C#",
+                    ".NET",
+                    "Azure",
+                    "MS SQL",
+                    "JavaScript",
+                    "TypeScript",
+                    "React",
+                    "Vue",
+                    "Node.js",
+                    "Python",
+                    "PostgreSQL",
+                    "Docker"
+                ],
+                "sameAs": [
+                    "https://github.com/RistoT1",
+                    "https://www.linkedin.com/in/risto-toivanen/",
+                    "https://www.instagram.com/risto_toivanenn/"
+                ]
+            }
+        ]
     }
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Risto Toivanen - Software developer from Kuopio, Finland. Portfolio, projects and experience in JavaScript, React, Vue and .NET / Microsoft ecosystem full-stack development.">
+        content="Software developer from Kuopio, Finland. I build data and web applications with .NET, Azure and JavaScript. Taitaja 2026 gold medalist in web development.">
     <meta name="author" content="Risto Toivanen">
     <meta name="keywords"
         content="Risto Toivanen, software developer, web developer, full-stack developer, Kuopio, portfolio, JavaScript, React, Vue, .NET, C#, Azure, MS SQL">
     <meta property="og:title" content="Risto Toivanen - Software Developer">
-    <meta property="og:description" content="Software developer from Kuopio specializing in full-stack web apps with React, Vue and the .NET / Microsoft ecosystem.">
+    <meta property="og:description" content="Software developer from Kuopio, Finland. I build data and web applications with .NET, Azure and JavaScript. Taitaja 2026 gold medalist in web development.">
     <meta property="og:image" content="https://ristotoivanen.com/img/myFace.jpg">
     <meta property="og:image:width" content="1600">
     <meta property="og:image:height" content="1600">
@@ -38,7 +71,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Risto Toivanen - Software Developer">
-    <meta name="twitter:description" content="Software developer from Kuopio specializing in full-stack web apps with React, Vue and the .NET / Microsoft ecosystem.">
+    <meta name="twitter:description" content="Software developer from Kuopio, Finland. I build data and web applications with .NET, Azure and JavaScript. Taitaja 2026 gold medalist in web development.">
     <meta name="twitter:image" content="https://ristotoivanen.com/img/myFace.jpg">
     <meta name="robots" content="index, follow">
     <title>Risto Toivanen | Software Developer Portfolio</title>
