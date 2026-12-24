@@ -213,6 +213,7 @@
 
 .journey h3,
 .work-style h3 { margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600; color: var(--color-text-main); }
+.journey p + p { text-indent: 3ch; }
 
 .thirds { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 2.5rem; margin: 2rem 0 6rem; }
 .ahead { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; align-items: start; margin-top: 2rem; }
